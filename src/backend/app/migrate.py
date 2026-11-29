@@ -28,6 +28,7 @@ def run_migrations():
     add_column_if_not_exist(cursor, "users", "avatar_url", "VARCHAR")
     add_column_if_not_exist(cursor, "users", "reset_token", "VARCHAR")
     add_column_if_not_exist(cursor, "users", "reset_token_expiry", "DATETIME")
+    add_column_if_not_exist(cursor, "users", "nickname", "VARCHAR")
 
     # Якщо завтра додаси нову колонку, просто допиши сюди ще один рядок:
     # add_column_if_not_exists(cursor, "users", "bio", "TEXT")

@@ -58,8 +58,15 @@ def update_user_me(
             raise HTTPException(status_code=400, detail="Вкажіть поточний пароль")
         if not verify_password(payload.current_password, str(current_user.hashed_password)):
             raise HTTPException(status_code=400, detail="Невірний поточний пароль")
-
         current_user.hashed_password = get_password_hash(payload.new_password)
+
+    # Зміна нікнейму
+    if "nickname" in payload.model_fields_set:  # Перевіряємо, чи взагалі передали це поле
+        clean_nickname = payload.nickname.strip() if payload.nickname else ""
+        if clean_nickname:
+            current_user.nickname = clean_nickname # Зберігаємо новий
+        else:
+            current_user.nickname = None # Видаляємо (буде показуватися логін)
 
     db.commit()
     db.refresh(current_user)

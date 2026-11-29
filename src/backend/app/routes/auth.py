@@ -35,6 +35,7 @@ def register(request: Request, user:UserCreate, db: Session = Depends(get_db)) -
 
     new_user = User(
         username=user.username,
+        nickname=user.nickname.strip() if user.nickname and user.nickname.strip() else None,
         email=user.email,
         hashed_password=get_password_hash(user.password)
     )
