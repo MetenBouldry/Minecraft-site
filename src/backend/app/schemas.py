@@ -3,10 +3,11 @@ from typing import Optional, Annotated
 
 UsernameType = Annotated[str,Field(min_length=3, max_length=20, pattern="^[a-zA-Z0-9_]+$")]
 PasswordType = Annotated[str, Field(min_length=8, max_length=128)]
+NicknameType = Annotated[str, Field(max_lenght=20)]
 
 class UserCreate(BaseModel):
     username: UsernameType
-    nickname: Optional[str] = Field(None, max_length=20)
+    nickname: Optional[NicknameType] = None
     email: EmailStr
     password: PasswordType
 
@@ -18,7 +19,6 @@ class UserResponse(BaseModel):
     id: int
     username: str
     nickname: Optional[str] = None
-    email: EmailStr
     email: str
     role: str
     avatar_url: Optional[str] = None
@@ -31,7 +31,7 @@ class Token(BaseModel):
 
 class ProfileUpdate(BaseModel):
     username: Optional[UsernameType] = None
-    nickname: Optional[str] = None
+    nickname: Optional[NicknameType] = None
     email: Optional[EmailStr] = None
     current_password: Optional[str] = None
     new_password: Optional[PasswordType] = None
@@ -41,4 +41,4 @@ class PasswordResetRequest(BaseModel):
 
 class PasswordResetConfirm(BaseModel):
     token: str
-    new_password: str
+    new_password: PasswordType

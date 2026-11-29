@@ -13,7 +13,7 @@ class User(Base):
     hashed_password: Mapped[str] = mapped_column(String)
     role: Mapped[str] = mapped_column(String, default='user')
     avatar_url: Mapped[Optional[str]] = mapped_column(String, nullable=True)
-    nickname: Mapped[str] = mapped_column(String, nullable=True)
+    nickname: Mapped[Optional[str]] = mapped_column(String, nullable=True)
 
      # Токен та час його життя
     reset_token: Mapped[Optional[str]] = mapped_column(String, nullable=True)
