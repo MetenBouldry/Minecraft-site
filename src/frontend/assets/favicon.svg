@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <defs>
+        <!-- Планета: верхня половина синя, нижня жовта (прапор України) -->
+        <linearGradient id="flag" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0.5" stop-color="#0057B7"/>
+            <stop offset="0.5" stop-color="##FFD700"/>
+        </linearGradient>
+        <!-- Нижня половина кільця — вона проходить ПЕРЕД планетою -->
+        <clipPath id="ring-front">
+            <rect x="0" y="32" width="64" height="32"/>
+        </clipPath>
+    </defs>
+
+    <!-- 1. Кільце позаду планети -->
+    <ellipse cx="32" cy="32" rx="29" transform="rotate(-20 32 32)"
+             fill="none" stroke="#0057B7" stroke-width="4"/>
+
+    <!-- 2. Планета -->
+    <circle cx="32" cy="32" r="18" fill="url(#flag)" stroke="#003D80" stroke-width="1.5"/>
+
+    <!-- 3. Кільце перед планетою (лише нижня половина) -->
+    <g transform="rotate(-20 32 32)">
+        <ellipse cx="32" cy="32" rx="29" ry="9" clip-path="url(#ring-front)"
+                 fill="none" stroke="#0057B7" stroke-width="4"/>
+    </g>
+</svg>
