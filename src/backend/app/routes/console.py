@@ -30,7 +30,7 @@ class ConsoleCommand(BaseModel):
 
 # Виконати команду на сервері (адмін і вище)
 @router.post("/console/{server_name}")
-@limiter.limit("30/minutes")
+@limiter.limit("30/minute")
 def run_command(
         request: Request,
         server_name: str,
