@@ -3,7 +3,7 @@
         <!-- Планета: верхня половина синя, нижня жовта (прапор України) -->
         <linearGradient id="flag" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0.5" stop-color="#0057B7"/>
-            <stop offset="0.5" stop-color="##FFD700"/>
+            <stop offset="0.5" stop-color="#FFD700"/>
         </linearGradient>
         <!-- Нижня половина кільця — вона проходить ПЕРЕД планетою -->
         <clipPath id="ring-front">
@@ -12,7 +12,7 @@
     </defs>
 
     <!-- 1. Кільце позаду планети -->
-    <ellipse cx="32" cy="32" rx="29" transform="rotate(-20 32 32)"
+    <ellipse cx="32" cy="32" rx="29" ry="9" transform="rotate(-20 32 32)"
              fill="none" stroke="#0057B7" stroke-width="4"/>
 
     <!-- 2. Планета -->
