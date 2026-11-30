@@ -19,7 +19,7 @@ get_admin = require_role("admin")
 # "Execute" і "function" теж тут: через них можна запустити будь-яку команду
 OWNER_ONLY_COMMANDS = {
     "stop", "op", "deop", "execute", "function",
-    "reloaded", "save-off", "whitelist",
+    "reload", "save-off", "whitelist",
 }
 
 # Кольорові коди Minecraft (§a, §l...) — у браузері не потрібні

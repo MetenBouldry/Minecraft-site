@@ -82,7 +82,7 @@ def list_logs(server_name: str, _: User = Depends(get_moderator)) -> list[dict[s
 @router.get("/logs/{server_name}/live")
 def live_log(
     server_name: str,
-    offset: int = Query(-1, ge=1),
+    offset: int = Query(-1, ge=-1),
     _: User = Depends(get_moderator),
 ) -> dict[str, Any]:
     path = get_log_path(server_name, LATEST_LOG)
@@ -102,7 +102,7 @@ def live_log(
     # Почали з середини файлу — перший рядок обрізаний, пропускаємо його
     if reset and start >0:
         first_newline = chunk.find(b"\n")
-        skip = first_newline + 1 if  first_newline != -1 else len[chunk]
+        skip = first_newline + 1 if  first_newline != -1 else len(chunk)
         chunk = chunk[skip:]
         start += skip
 
@@ -115,7 +115,7 @@ def live_log(
 
     text = chunk.decode("utf-8", errors="replace")
     return {
-        "offcet": start + len(chunk), # звідки читати наступного разу
+        "offset": start + len(chunk), # звідки читати наступного разу
         "reset": reset,
         "lines": text.splitlines(),
     }
