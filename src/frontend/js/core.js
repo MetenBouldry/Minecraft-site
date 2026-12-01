@@ -86,6 +86,56 @@ function authHeaders() {
 }
 
 // ═══════════════════════════════════════
+//     2.1. ДОСТУП І РОЛІ
+// ═══════════════════════════════════════
+
+// Рівні ролей — ТАКІ САМІ, як у backend/app/roles.py.
+// На фронтенді лише для показу/приховування кнопок; справжню перевірку робить сервер
+const ROLE_LEVELS = { user: 0, moderator: 1, admin: 2, owner: 3 };
+
+// Чи має роль права не нижче за minRole: hasRole('admin', 'moderator') → true
+function hasRole(role, minRole) {
+    return (ROLE_LEVELS[role] ?? 0) >= ROLE_LEVELS[minRole];
+}
+
+// Ім'я для показу: нікнейм, а якщо його немає — логін
+function displayName(user) {
+    return user.nickname || user.username;
+}
+
+// Обробка 401/403. Повертає true, якщо доступу немає і користувача вже перенаправлено.
+// (Використовується на сторінках у /pages)
+function handleAccessError(response) {
+    if (response.status === 401) {
+        // Токен застарів або недійсний — на вхід
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+        return true;
+    }
+    if (response.status === 403) {
+        showToast(t('alert.access_denied', 'У вас немає прав на цю сторінку'), 'error');
+        setTimeout(() => { window.location.href = '../index.html'; }, 1500);
+        return true;
+    }
+    return false;
+}
+
+// Завантаження файлу з токеном.
+// Звичайне посилання <a href> не підійде: воно не передає заголовок Authorization
+async function downloadWithAuth(url, filename) {
+    const response = await fetch(url, { headers: authHeaders() });
+    if (handleAccessError(response)) return;
+    if (!response.ok) throw new Error('HTTP' + response.status);
+
+    const blob = await response.blob();
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+// ═══════════════════════════════════════
 //     3. ПЕРЕКЛАДИ (i18n)
 // ═══════════════════════════════════════
 

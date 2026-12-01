@@ -32,7 +32,8 @@
         "role": "Role",
         "actions": "Actions",
         "admin": "Admin",
-        "user": "Username"
+        "user": "Username",
+        "confirm_role": "Change role"
     },
 
     "reset": {
@@ -88,6 +89,12 @@
         "email": "Email",
         "new_password": "New password (leave empty to keep current)" ,
         "avatar": "Avatar"     
+    },
+    "roles": {
+    "user": "User",
+    "moderator": "Moderator",
+    "admin": "Administration",
+    "owner": "Owner"
     },
 
     "alert": {
