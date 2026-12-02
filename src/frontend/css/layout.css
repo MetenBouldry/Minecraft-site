@@ -63,3 +63,34 @@
 .back-link:hover {
     background: rgba(0, 0, 0, 0.9);
 }
+
+/* ═══════════════════════════════════════ */
+/*          ТЕЛЕФОН                        */
+/* ═══════════════════════════════════════ */
+
+@media (max-width: 768px) {   
+    /* Шапка */
+    .site-header {
+        height: 60px;
+        padding: 0 15px;
+        justify-content: space-between;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    .header-right a {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+
+    /* Кнопка назад в мобільних */
+    .back-link {
+        top: 70px;
+        left: 15px;
+        font-size: 12px;
+        padding: 4px 10px;
+        z-index: 90;
+    }
+}

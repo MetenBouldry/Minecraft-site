@@ -2,58 +2,9 @@
 /*          БАЗОВІ СТИЛІ (BODY)            */
 /* ═══════════════════════════════════════ */
 
-body{
-    /* Фон сторінки */
-    background-image: url("../assets/background/background.jpg"); /* Шлях на jpg для фону */
-    background-size: cover; /* Масштаб картинки */
-    background-position: center 50px; /* Розміщення картинки, де cover центру є по горизонталі,а px - по вертикалі */
-    background-repeat: no-repeat; /* Чи повторюватиметься картинка */
 
-    /* Розміри та відступи */
-    min-height: 100vh; /* Мінімальна висота 'body',щоб висота сторінки була на максимум */
-    margin: 0; /* Прибирає відступи по краях,якщо 0 */
 
-    /* Вирівнювання */
-    display: flex; /* flex для легкого центрування об'єктів */
-    align-items: flex-start; /* Контент зверху сторінки, працює разом зі flex */
-    justify-content: center; /* Теж саме тільки по горизонталі */
-}
 
-/* ═══════════════════════════════════════ */
-/*          ГОЛОВНИЙ КОНТЕЙНЕР             */
-/* ═══════════════════════════════════════ */
-
-.content {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 70px 20px 20px;
-}
-
-/* ═══════════════════════════════════════ */
-/*          ГОЛОВНИЙ ЗАГОЛОВОК (H1)        */
-/* ═══════════════════════════════════════ */
-
-.content h1 {
-    margin: 0 0 30px; /* Відступ знизу */
-    transform: skewX(-15deg); /* Нахил заголовка */
-    z-index: 1000; /* Поверх інших елементів */
-
-    /* Шрифт */
-    font-family: 'Arial Black', sans-serif; /* Або піксельний шрифт */
-    text-transform: uppercase; /* Всі літери великі */
-    font-size: clamp(32px, 9vw, 55px); /* Адаптивний розмір шрифту */
-    font-weight: bold;
-    letter-spacing: 3px; /* Відстань між літерами */
-    text-align: center;
-
-    /* Ефект градієнту та обводки */
-    background: linear-gradient(180deg,#ff5555,#d92020,#a31010,#6b0a0a,#3d0000);
-    -webkit-background-clip: text; /* Вирізає фон по літерах */
-    background-clip: text;
-    -webkit-text-fill-color: transparent; /* Робить текст прозорим, щоб було видно градієнт */
-    -webkit-text-stroke: 3px #000; /* Чорна обводка навколо літер */
-    color: #971010; /* Запасний колір (якщо градієнт не спрацює) */
-}
 
 
 /* ═══════════════════════════════════════ */
@@ -64,10 +15,7 @@ body{
 
 
 
-@keyframes pulse {
-    0%, 100% { opacity: 1; } /* Ефект "дихання" для статусу перевірки */
-    50% { opacity: 0.4; }
-}
+
 
 
 
@@ -194,10 +142,7 @@ body{
     display: block; /* Показує активну вкладку */
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+
 
 .profile-content h3 {
     margin: 0 0 22px 0;
@@ -223,24 +168,7 @@ body{
     background: #222;
 }
 
-/* Кнопка збереження (як у auth-form button) */
-.btn-primary {
-    padding: 12px 24px;
-    background: #d92020;
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background 0.3s;
-    font-family: inherit;
-    margin-top: 15px;
-    width: 100%; /* На всю ширину форми */
-}
 
-.btn-primary:hover {
-    background: #ff5555;
-}
 
 /* ═══════════════════════════════════════ */
 /*          СТОРІНКА АДМІНКИ               */
@@ -285,20 +213,7 @@ body{
 /*          ДОДАТКОВІ КНОПКИ               */
 /* ═══════════════════════════════════════ */
 
-.btn-small {
-    padding: 8px 16px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background 0.3s;
-}
 
-.btn-small:hover {
-    background: rgba(255, 255, 255, 0.2);
-}
 
 /* ═══════════════════════════════════════ */
 /*          АДАТАПТИВНІСТЬ ДО ТЕЛЕФОНУ     */
@@ -306,55 +221,12 @@ body{
 
 @media (max-width: 768px) {
 
-    /* Базові елементи */
-    .content {
-        padding-top: 100px; /* місце під перемикач мов */
-    }
+   
 
-    .content h1 {
-        letter-spacing: 1px;
-        -webkit-text-stroke-width: 2px;
-    }
+    
 
-    .server-info {
-        font-size: 17px;
-    }
 
-    /* Шапка */
-    .site-header {
-        height: 60px;
-        padding: 0 15px;
-        justify-content: space-between;
-    }
-
-    .header-right {
-        gap: 10px;
-    }
-
-    .header-right a {
-        font-size: 12px;
-        padding: 4px 8px;
-    }
-
-    /* Кнопка назад в мобільних */
-    .back-link {
-        top: 70px;
-        left: 15px;
-        font-size: 12px;
-        padding: 4px 10px;
-        z-index: 90;
-    }
-
-    /* Вхід/Реєстрація */
-    .auth-form {
-        margin: 80px 15px 20px;
-        padding: 15px 20px;
-    }
-
-    .auth-form h1 {
-        font-size: 24px;
-        letter-spacing: 1px;
-    }
+    
 
     /* Профіль */
     .profile-container {
@@ -397,63 +269,4 @@ body{
         width: 70px;
         height: 70px;
     }
-}
-
-/* ═══════════════════════════════════════ */
-/*          СИСТЕМА СПОВІЩЕНЬ (TOASTS)     */
-/* ═══════════════════════════════════════ */
-#toast-container {
-    position: fixed;
-    top: 60px; /* Трохи нижче шапки */
-    right: 20px;
-    z-index: 9999;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.toast {
-    background: rgba(20, 20, 20, 0.95);
-    color: #fff;
-    padding: 15px 20px;
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 250px;
-    max-width: 350px;
-    font-size: 14px;
-    border-left: 5px solid #888;
-    transform: translateX(120%); /* Спочатку за екраном */
-    animation: slideIn 0.3s forwards;
-    font-family: 'Arial', sans-serif;
-}
-
-.toast.hide {
-    animation: slideOut 0.3s forwards;
-}
-
-.toast.success {
-    border-left-color: #4ade80;
-}
-
-.toast.error {
-    border-left-color: #ef4444;
-}
-
-.toast.info {
-    border-left-color: #60a5fa;
-}
-
-.toast-icon {
-    font-size: 20px;
-}
-
-@keyframes slideIn {
-    to {transform: translateX(0);}
-}
-
-@keyframes slideOut {
-    to {transform: translateX(120%); opacity: 0;}
 }
