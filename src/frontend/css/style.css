@@ -55,336 +55,42 @@ body{
     color: #971010; /* Запасний колір (якщо градієнт не спрацює) */
 }
 
-/* ═══════════════════════════════════════ */
-/*          ПЕРЕМИКАЧ МОВ                  */
-/* ═══════════════════════════════════════ */
-
-.lang-switch {
-    position: fixed; /* Фіксується на екрані, не рухається при скролі */
-    top: 8px;
-    right: 25px;
-    z-index: 110; /* Поверх інших елементів */
-}
-
-.lang-toggle {
-    background: rgba(0, 0, 0, 0.6); /* Напівпрозорий чорний */
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    padding: 6px; /* Внутрішні відступи*/
-    border-radius: 20px; /* Округлість іконки, до 20*/
-    font-size: 10px; /* Розмір тексту */
-    cursor: pointer; /* Зміна курсора на "руку" */
-    min-width: 40px; /* Мінімальна ширина */
-    font-family: inherit;
-}
-
-.lang-toggle:hover{
-    background: rgba(0, 0, 0, 0.9); /* Темнішає при наведенні */
-}
-
-/* Міняє параметри на шторці */
-.lang-toggle img { 
-    width: 20px;
-    height: 15px;
-    vertical-align: middle;
-    border-radius: 2px;
-}
-
-/* Випадаюче меню мов */
-.lang-menu {
-    display: none; /* Спочатку приховане */
-    position: absolute;
-    top: 100%; /* З'являється під кнопкою */
-    right: 0;
-    margin-top: 5px;
-    background: rgba(0, 0, 0, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 10px;
-    overflow: hidden;
-    min-width: 100%;
-}
-
-.lang-menu.show {
-    display: block; /* Показується, коли додано клас .show через JS */
-}
-
-.lang-menu button {
-    display: block;
-    width: 100%;
-    background: transparent;
-    color: #fff;
-    border: none;
-    padding: 16px 20px;
-    font-size: 14px;
-    cursor: pointer;
-    text-align: left;
-    font-family: inherit;
-}
-
-.lang-menu button:hover{
-    background: rgba(255, 255, 255, 0.15); /* Підсвітка при наведенні */
-}
-
-/* Міняє параметри в середині шторки */
-.lang-menu button img { 
-    width: 20px;
-    height: 15px;
-    vertical-align: middle;
-    margin-right: 6px;
-    border-radius: 2px;
-}
 
 /* ═══════════════════════════════════════ */
 /*         СТАТУС MINECRAFT-СЕРВЕРІВ       */
 /* ═══════════════════════════════════════ */
 
-.server-info {
-    margin: 0 0 10px 0;
-    display: flex;
-    align-items: center;
-    gap: 8px; /* Відстань між кружечком і текстом */
-    font-size: 20px;
-}
 
-#server-info0 { color: darkred; } /* Колір тексту для першого сервера */
-#server-info1 { color: white; } /* Колір тексту для другого сервера */
 
-.status-icon {
-    display: inline-block; /* Розмір кружечка */
-    width: 12px;
-    height: 12px;
-    border-radius: 50%; /* Робить його круглим */
-    margin-right: 8px;
-    vertical-align: middle;
-    background: #888; /* Сірий колір за типово (невідомо) */
-    transition: all 0.3s; /* Плавна зміна кольору */
-}
 
-/* Класи, які додає JS залежно від статусу */
-.status-icon.checking { background: #fbbf24; animation: pulse 1s infinite; } /* Жовтий, блимає */
-.status-icon.online { background: #4ade80; box-shadow: 0 0 8px #4ade80; } /* Зелений, світиться */
-.status-icon.offline { background: #ef4444; box-shadow: 0 0 8px #ef4444; } /* Червоний, світиться */
 
 @keyframes pulse {
     0%, 100% { opacity: 1; } /* Ефект "дихання" для статусу перевірки */
     50% { opacity: 0.4; }
 }
 
-/* ═══════════════════════════════════════ */
-/*               ШАПКА САЙТУ               */
-/* ═══════════════════════════════════════ */
 
-.site-header {
-    position: fixed; /* Приліплена до верху екрана */
-    top: 0; right: 0; left: 0;
-    height: 50px;
-    background: rgba(0, 0, 0, 0.8);
-    display: flex;
-    align-items: center;
-    justify-content: flex-end; /* Кнопки притискаються до правого краю */
-    padding: 0 120px 0 25px; /* Відступ справа, щоб не закривати перемикач мов */
-    z-index: 100;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
 
-.header-right {
-    display: flex;
-    gap: 15px;
-}
 
-.header-right a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 14px;
-    padding: 6px 12px;
-    border-radius: 5px;
-    transition: background 0.3s;
-}
-
-.header-right a:hover {
-    background: rgba(255, 255, 255, 0.1); /* Легка підсвітка при наведенні */
-}
-
-/* ═══════════════════════════════════════ */
-/*          КНОПКА «НАЗАД»                 */
-/* ═══════════════════════════════════════ */
-
-.back-link {
-    position: fixed;
-    top: 8px;
-    left: 25px;
-    z-index: 110;
-    background: rgba(0, 0, 0, 0.6);
-    color: #fff;
-    text-decoration: none;
-    padding: 6px 15px;
-    border-radius: 20px;
-    font-size: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    transition: background 0.3s;
-}
-
-.back-link:hover {
-    background: rgba(0, 0, 0, 0.9);
-}
 
 /* ═══════════════════════════════════════ */
 /*          ФОРМИ АВТОРИЗАЦІЇ              */
 /* ═══════════════════════════════════════ */
 
-.auth-form {
-    background: rgba(0, 0, 0, 0.7); /* Темний напівпрозорий фон */
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 10px;
-    padding: 40px;
-    max-width: 400px; /* Максимальна ширина форми */
-    margin: 100px auto; /* Центрування по горизонталі з відступом зверху */
-    color: #fff;
-    box-sizing: border-box;
-}
 
-.auth-form form {
-    display: flex;
-    flex-direction: column; /* Елементи форми йдуть один під одним */
-    gap: 15px; /* Відстань між полями */
-}
 
-/* Заголовок всередині форми — менший */
-.auth-form h1 {
-    font-size: 32px;      /* менший розмір */
-    margin-bottom: 20px;  /* менший відступ */
-    transform: none;      /* Прибирає нахил, який є у головного заголовка */
-    -webkit-text-stroke: 2px #000; /* тонша обвідка */
-    letter-spacing: 2px;  /* менший інтервал */
-
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.form-group label {
-    font-size: 14px;
-    color: #ddd;
-}
-
-.form-group input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 5px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    font-size: 16px;
-    box-sizing: border-box;
-}
-
-.form-group input:focus {
-    outline: none;
-    border-color: #ff5555; /* Червона рамка при кліку на поле */
-}
-
-.auth-form button {
-    padding: 12px;
-    background: #d92020;
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background 0.3s;
-}  
-
-.auth-form button:hover {
-    background: #ff5555;
-}
-
-.auth-link {
-    text-align: center;
-    margin-top: 10px;
-    font-size: 14px;
-}
-
-.auth-link a {
-    color: #ff5555;
-    text-decoration: none;
-}
-
-.auth-link a:hover {
-    text-decoration: underline;
-}
 
 /* ═══════════════════════════════════════ */
 /*          ПОЛЕ ПАРОЛЮ (ВІЧКО)            */
 /* ═══════════════════════════════════════ */
 
-.password-wrapper {
-    position: relative; /* Щоб іконка могла бути поверх поля */
-    width: 100%;
-}
 
-.password-wrapper input {
-    padding-right: 40px; /* Місце для іконки */
-}
-
-/* Іконка "вічко" */
-.toggle-password {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%); /* Вирівнювання по центру вертикалі */
-    cursor: pointer;
-    color: #aaa;
-    user-select: none; /* Забороняє виділяти іконку як текст */
-    font-size: 18px;
-}
-
-.toggle-password:hover {
-    color: #fff;
-}
 
 /* ═══════════════════════════════════════ */
 /*          СТОРІНКА ВІДНОВЛЕННЯ ПАРОЛЮ    */
 /* ═══════════════════════════════════════ */
 
-.reset-title {
-    font-size: 24px;
-    text-align: center;
-    margin-bottom: 20px;
-}
 
-.reset-message {
-    color: #4ade80; /* Зелений колір для успіху */
-    text-align: center;
-    margin-top: 10px;
-    display: none; /* Приховано типово */
-}
-
-#resetForm {
-    display: none; /* Приховано, поки не буде токена */
-    margin-top: 20px;
-    border-top: 1px solid #444;
-    padding-top: 20px;
-}
-
-/* Посилання "Забули пароль?" */
-.forgot-link {
-    text-align: right;
-    margin-top: 5px;
-    margin-bottom: 10px;
-}
-
-.forgot-link a {
-    color: #ff5555;
-    font-size: 14px;
-    text-decoration: none;
-}
-
-.forgot-link a:hover {
-    text-decoration: underline;
-}
 
 /* ═══════════════════════════════════════ */
 /*          СТОРІНКА ПРОФІЛЮ               */

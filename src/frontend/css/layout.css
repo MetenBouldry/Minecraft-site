@@ -1,0 +1,65 @@
+/* ═══════════════════════════════════════════════════════════
+   LAYOUT.CSS — каркас сторінки: шапка, кнопка «Назад»
+   (на етапі навігації сюди додамо праву панель)
+   ═══════════════════════════════════════════════════════════ */
+
+
+/* ═══════════════════════════════════════ */
+/*               ШАПКА САЙТУ               */
+/* ═══════════════════════════════════════ */
+
+.site-header {
+    position: fixed; /* Приліплена до верху екрана */
+    top: 0; 
+    right: 0; 
+    left: 0;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Кнопки притискаються до правого краю */
+    padding: 0 120px 0 25px; /* Відступ справа, щоб не закривати перемикач мов */
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-right {
+    display: flex;
+    gap: 15px;
+}
+
+.header-right a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.header-right a:hover {
+    background: rgba(255, 255, 255, 0.1); /* Легка підсвітка при наведенні */
+}
+
+/* ═══════════════════════════════════════ */
+/*          КНОПКА «НАЗАД»                 */
+/* ═══════════════════════════════════════ */
+
+.back-link {
+    position: fixed;
+    top: 8px;
+    left: 25px;
+    z-index: 110;
+    background: var(--bg-panel);
+    color: var(--text);
+    text-decoration: none;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    transition: background 0.3s;
+}
+
+.back-link:hover {
+    background: rgba(0, 0, 0, 0.9);
+}

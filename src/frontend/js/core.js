@@ -43,7 +43,7 @@ function showToast(message, type = 'info') {
     setTimeout(() => {
         toast.classList.add('hide');
         toast.addEventListener('animationend', () => toast.remove());
-    }, 3000)
+    }, 3000);
 }
 
 // Текст помилки з відповіді сервера.

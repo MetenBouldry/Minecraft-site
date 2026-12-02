@@ -93,7 +93,7 @@
     "roles": {
     "user": "User",
     "moderator": "Moderator",
-    "admin": "Administration",
+    "admin": "Administrator",
     "owner": "Owner"
     },
 

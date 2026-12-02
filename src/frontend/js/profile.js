@@ -22,7 +22,7 @@ const MAX_AVATAR_SIZE = 2 * 1024 * 1024;
 function avatarUrl(user, refresh = false) {
     if (!user.avatar_url) return DEFAULT_AVATAR;
     const url = `${API_BASE_URL}${user.avatar_url}`;
-    return refresh ? `${url}?t={Date.now()}` : url;
+    return refresh ? `${url}?t=${Date.now()}` : url;
 }
 
 // Ставить аватар в обидва місця (бічна панель і вкладка «Аватар»)
@@ -210,6 +210,9 @@ async function uploadAvatar(e) {
     } catch (error) {
         console.error(error);
         showToast(t('alert.connection_error', 'Помилка з\'єднання з сервером'), 'error');
+    } finally {
+        if (mainAvatar) mainAvatar.style.opacity = '1';
+        input.value = ''; // щоб можна було вибрати той самий файл ще раз
     }
 }
 

@@ -1,0 +1,164 @@
+/* ═══════════════════════════════════════════════════════════
+   COMPONENTS.CSS — елементи, які є на КІЛЬКОХ сторінках:
+   перемикач мов, статус, поля форм, вічко пароля,
+   кнопки, таблиці, тости
+   ═══════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════ */
+/*          ПЕРЕМИКАЧ МОВ                  */
+/* ═══════════════════════════════════════ */
+
+.lang-switch {
+    position: fixed; /* Фіксується на екрані, не рухається при скролі */
+    top: 8px;
+    right: 25px;
+    z-index: 110; /* Поверх інших елементів */
+}
+
+.lang-toggle {
+    background: var(--bg-panel); /* Напівпрозорий чорний */
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 6px; /* Внутрішні відступи*/
+    border-radius: 20px; /* Округлість іконки, до 20*/
+    font-size: 10px; /* Розмір тексту */
+    cursor: pointer; /* Зміна курсора на "руку" */
+    min-width: 40px; /* Мінімальна ширина */
+    font-family: inherit;
+}
+
+.lang-toggle:hover{
+    background: rgba(0, 0, 0, 0.9); /* Темнішає при наведенні */
+}
+
+/* Міняє параметри на шторці */
+.lang-toggle img { 
+    width: 20px;
+    height: 15px;
+    vertical-align: middle;
+    border-radius: 2px;
+}
+
+/* Випадаюче меню мов */
+.lang-menu {
+    display: none; /* Спочатку приховане */
+    position: absolute;
+    top: 100%; /* З'являється під кнопкою */
+    right: 0;
+    margin-top: 5px;
+    background: rgba(0, 0, 0, 0.9);
+    border: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 100%;
+}
+
+.lang-menu.show {
+    display: block; /* Показується, коли додано клас .show через JS */
+}
+
+.lang-menu button {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: var(--text);
+    border: none;
+    padding: 16px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+}
+
+.lang-menu button:hover{
+    background: var(--bg-hover); /* Підсвітка при наведенні */
+}
+
+/* Міняє параметри в середині шторки */
+.lang-menu button img { 
+    width: 20px;
+    height: 15px;
+    vertical-align: middle;
+    margin-right: 6px;
+    border-radius: 2px;
+}
+
+/* ═══════════════════════════════════════ */
+/*          СТАТУС СЕРВЕРА (кружечок)      */
+/* ═══════════════════════════════════════ */
+
+.status-icon {
+    display: inline-block; /* Розмір кружечка */
+    width: 12px;
+    height: 12px;
+    border-radius: 50%; /* Робить його круглим */
+    margin-right: 8px;
+    vertical-align: middle;
+    background: #888; /* Сірий колір за типово (невідомо) */
+    transition: all 0.3s; /* Плавна зміна кольору */
+}
+
+/* Класи, які додає JS залежно від статусу */
+.status-icon.checking { background: var(--color-warning); animation: pulse 1s infinite; } /* Жовтий, блимає */
+.status-icon.online   { background: var(--color-online);  box-shadow: 0 0 8px var(--color-online); } /* Зелений, світиться */
+.status-icon.offline  { background: var(--color-offline); box-shadow: 0 0 8px var(--color-offline); } /* Червоний, світиться */
+
+/* ═══════════════════════════════════════ */
+/*          ПОЛЯ ФОРМ                      */
+/* ═══════════════════════════════════════ */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: var(--border);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text);
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accent-light); /* Червона рамка при кліку на поле */
+}
+
+/* ═══════════════════════════════════════ */
+/*          ПОЛЕ ПАРОЛЯ (ВІЧКО)            */
+/* ═══════════════════════════════════════ */
+
+.password-wrapper {
+    position: relative; /* Щоб іконка могла бути поверх поля */
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 40px; /* Місце для іконки */
+}
+
+/* Іконка "вічко" */
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%); /* Вирівнювання по центру вертикалі */
+    cursor: pointer;
+    color: #aaa;
+    user-select: none; /* Забороняє виділяти іконку як текст */
+    font-size: 18px;
+}
+
+.toggle-password:hover {
+    color: var(--text);
+}

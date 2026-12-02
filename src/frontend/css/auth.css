@@ -1,0 +1,103 @@
+/* ═══════════════════════════════════════════════════════════
+   AUTH.CSS — вхід, реєстрація, відновлення пароля
+   ═══════════════════════════════════════════════════════════ */
+
+
+/* ═══════════════════════════════════════ */
+/*          ФОРМА (картка)                 */
+/* ═══════════════════════════════════════ */
+
+.auth-form {
+    background: rgba(0, 0, 0, 0.7); /* Темний напівпрозорий фон */
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 40px;
+    max-width: 400px; /* Максимальна ширина форми */
+    margin: 100px auto; /* Центрування по горизонталі з відступом зверху */
+    color: var(--text);
+    box-sizing: border-box;
+}
+
+.auth-form form {
+    display: flex;
+    flex-direction: column; /* Елементи форми йдуть один під одним */
+    gap: 15px; /* Відстань між полями */
+}
+
+/* Заголовок всередині форми — менший */
+.auth-form h1 {
+    font-size: 32px;      /* менший розмір */
+    margin-bottom: 20px;  /* менший відступ */
+    transform: none;      /* Прибирає нахил, який є у головного заголовка */
+    -webkit-text-stroke: 2px #000; /* тонша обвідка */
+    letter-spacing: 2px;  /* менший інтервал */
+
+}
+
+.auth-form button {
+    padding: 12px;
+    background: var(--accent);
+    color: var(--text);
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}  
+
+.auth-form button:hover {
+    background: var(--accent-light);
+}
+
+/* ═══════════════════════════════════════ */
+/*          ПОСИЛАННЯ                      */
+/* ═══════════════════════════════════════ */
+
+.auth-link {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* Посилання "Забули пароль?" */
+.forgot-link {
+    text-align: right;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.auth-link a,
+.forgot-link a {
+    color: var(--accent-light);
+    text-decoration: none;
+}
+
+.auth-link a:hover,
+.forgot-link a:hover {
+    text-decoration: underline;
+}
+
+/* ═══════════════════════════════════════ */
+/*          ВІДНОВЛЕННЯ ПАРОЛЯ             */
+/* ═══════════════════════════════════════ */
+
+.reset-title {
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.reset-message {
+    color: var(-color-online); /* Зелений колір для успіху */
+    text-align: center;
+    margin-top: 10px;
+    display: none; /* Приховано типово */
+}
+
+#resetForm {
+    display: none; /* Приховано, поки не буде токена */
+    margin-top: 20px;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+}
