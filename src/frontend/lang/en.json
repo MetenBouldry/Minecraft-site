@@ -103,6 +103,7 @@
     "reg_error": "Registration error",
     "unknown_error": "Unknown error",
     "save_error": "Save error",
+    "load_error": "Could not load profile",
     "avatar_load_error": "Avatar loading error",
     "role_change_error": "Role change error",
     "connection_error": "Error connecting to the server",

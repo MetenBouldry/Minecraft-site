@@ -61,7 +61,7 @@ function fillProfile(user) {
 //  2. ВКЛАДКИ
 // ─────────────────────────────────────────────
 
-function initTab() {
+function initTabs() {
     const navButtons = document.querySelectorAll('.nav-btn');
     const tabPanes = document.querySelectorAll('.tab-pane');
 
@@ -185,4 +185,50 @@ async function uploadAvatar(e) {
         input.value = '';
         return;
     }
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const mainAvatar = document.getElementById('mainAvatar');
+    if (mainAvatar) mainAvatar.style.opacity = '0.5'; // «завантажується»
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/me/avatar`, {
+            method: 'POST',
+            headers: authHeaders(), // Content-Type НЕ вказуємо — браузер сам поставить multipart
+            body: formData
+        });
+        if (handleAccessError(response)) return;
+
+        const data = await readJson(response);
+        if (response.ok) {
+            setAvatar(avatarUrl(data, true));
+            showToast(t('alert.avatar_success', 'Аватар успішно оновлено!'), 'success');
+        } else {
+            showToast(getErrorMessage(data, t('alert.avatar_load_error', 'Помилка завантаження аватара')), 'error');
+        }
+    } catch (error) {
+        console.error(error);
+        showToast(t('alert.connection_error', 'Помилка з\'єднання з сервером'), 'error');
+    }
+}
+
+// ─────────────────────────────────────────────
+//  6. ЗАПУСК
+// ─────────────────────────────────────────────
+
+function initProfile() {
+    if(!requireToken()) return;
+
+    initTabs();
+
+    document.getElementById('geberalForm')?.addEventListener('submit', saveGeneral);
+    document.getElementById('securityForm')?.addEventListener('submit', changePassword);
+    document.getElementById('avatarInput')?.addEventListener('change', uploadAvatar);
+
+    laodProfile();
+}
+
+if (profileContainer) {
+    initProfile();
 }
