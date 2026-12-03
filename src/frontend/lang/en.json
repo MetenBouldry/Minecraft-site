@@ -44,16 +44,16 @@
         "forgot": "Forgot a password?",
         "new_password": "New password",
         "change": "Change password",
-        "message": "GRUUUUUUT"
+        "message": "The token has been created! Check the server logs."
     },
 
     "login": {
-        "title": "Title",
+        "title": "Login in account",
         "user": "Username",
         "password": "Password",
         "no_account": "No account?",
         "register": "Register",
-        "submit": "Submit"
+        "submit": "Login"
     },
 
     "profile": {

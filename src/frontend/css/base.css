@@ -63,6 +63,10 @@ body{
     display: flex; /* flex для легкого центрування об'єктів */
     align-items: flex-start; /* Контент зверху сторінки, працює разом зі flex */
     justify-content: center; /* Теж саме тільки по горизонталі */
+
+    /* Шрифт і колір тексту для всього сайту */
+    font-family: "Sagoe UI", Arial, sans-serif;
+    color: var(--text);
 }
 
 /* ═══════════════════════════════════════ */

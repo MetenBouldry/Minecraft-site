@@ -2,7 +2,7 @@
     "title": {
         "index": "Minecraft",
         "admin": "Адмін",
-        "forgot_password": "Відновлення паролю",
+        "forgot_password": "Відновлення пароля",
         "login": "Вхід",
         "profile": "Профіль",
         "register": "Реєстрація",
@@ -37,23 +37,23 @@
     },
 
     "reset": {
-        "title": "Відновлення паролю",
+        "title": "Відновлення пароля",
         "email": "Ваш email",
         "submit": "Видати токен",
         "token": "Токен із сервера",
         "forgot": "Забули пароль?",
         "new_password": "Новий пароль",
         "change": "Змінити пароль",
-        "message": "GRUUUUUUT"
+        "message": "Токен створено! Перевірте логи сервера."
     },
 
     "login": {
-        "title": "Заголовок",
+        "title": "Вхід до акаунту",
         "user": "Ім'я користувача",
         "password": "Пароль",
-        "no_account": "Нема аккаунта?",
+        "no_account": "Немає аккаунта?",
         "register": "Реєстрація",
-        "submit": "Надіслати"
+        "submit": "Увійти"
     },
 
     "profile": {
@@ -77,8 +77,8 @@
         "email":"Ваш email",
         "password": "Ваш пароль",
         "submit": "Надіслати",
-        "login": "Від",
-        "has_account": "Вже маєте аккаунт?"
+        "login": "Вхід",
+        "has_account": "Вже маєте акаунт?"
     },
 
     "settings": {
