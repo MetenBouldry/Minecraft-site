@@ -1,0 +1,186 @@
+/* ═══════════════════════════════════════════════════════════
+   PROFILE.CSS — сторінка профілю
+   ═══════════════════════════════════════════════════════════ */
+
+
+/* ═══════════════════════════════════════ */
+/*          КАРТКА ПРОФІЛЮ                 */
+/* ═══════════════════════════════════════ */
+
+.profile-container {
+    display: flex; /* Розташовує сайдбар і контент в один ряд */
+    max-width: 900px;
+    min-height: 500px;
+    margin: 100px auto 40px; /* Відступ зверху, щоб не лізло під шапку */
+    background: rgba(0, 0, 0, 0.7);  /* Як у auth-form */
+    border: var(--border-soft);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1); /* Легка тінь */
+    overflow: hidden; /* Щоб кути не вилазили за межі */
+}
+
+/* ═══════════════════════════════════════ */
+/*          БІЧНА ПАНЕЛЬ                   */
+/* ═══════════════════════════════════════ */
+
+/* Ліва панель(вкладка) */
+.profile-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 250px; /* Фіксована ширина лівої панелі */
+    padding: 30px 20px;
+    background: rgba(0, 0, 0, 0.4); /* Трохи менші за основний фон */
+    border: var(--border-soft);
+    
+}
+
+.user-brief {
+    text-align: center;
+    margin-top: 30px;
+    padding: 10px;
+    border-bottom: var(--border-soft);
+}
+
+.avatar-preview {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%; /* Робить аватар круглим */
+    object-fit: cover; /* Зберігає пропорції картинки */
+    border: 3px solid var(--accent); /* Червона рамка як акцент */
+    margin-bottom: 15px;
+    background: #222;
+}
+
+.user-brief h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.2rem;
+    font-family: 'Arial Black', sans-serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+    word-break: break-all; /* Переносить довгі слова */
+}
+
+/* Навігація (кнопки вкладок) */
+.profile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-btn {
+    padding: 12px 15px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: var(--text-dim);
+    text-align: left;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+}
+
+.nav-btn.active {
+    background: var(--accent-bg); /* Червоний фон для активної вкладки */
+    border-color: var(--accent);
+    color: var(--accent-light);
+    font-weight: bold;
+}
+
+/* ═══════════════════════════════════════ */
+/*          ВМІСТ (вкладки)                */
+/* ═══════════════════════════════════════ */
+
+/* Права панель (контент) */
+.profile-content {
+    flex: 1; /* Займає весь залишок ширини */
+    padding: 40px;
+}
+
+.profile-content h3 {
+    margin: 0 0 22px 0;
+    padding: 15px;
+    color: var(--text);
+    border-bottom: var(--border-soft);
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+/* Ховання вкладок */
+.tab-pane {
+    display: none; /* Вкладки приховані типово */
+    animation: fadeIn 0.3s ease-in-out; /* Плавна поява */
+}
+
+.tab-pane.active {
+    display: block; /* Показує активну вкладку */
+}
+
+/* Аватар(великий) */
+.avatar-upload-area {
+    text-align: center;
+}
+
+.avatar-large {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 20px;
+    background: #222;
+}
+
+/* ═══════════════════════════════════════ */
+/*          ТЕЛЕФОН                        */
+/* ═══════════════════════════════════════ */
+
+@media (max-width: 768px){
+    /* Профіль */
+    .profile-container {
+        flex-direction: column;
+        margin: 80px 10px 20px;
+    }
+    
+    .profile-sidebar {
+        width: 100%;
+        padding: 15px;
+        border-right: none;
+        border-bottom: var(--border-soft);
+    }
+
+    .user-brief {
+        margin-top: 10px;
+        padding: 5px;
+    }
+
+    .avatar-preview {
+        width: 70px;
+        height: 70px;
+    }
+
+    /* Вкладки стають горизонтальними */
+    .profile-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .nav-btn {
+        flex: 1 1 40%;
+        padding: 10px 5px;
+        text-align: center;
+        font-size: 13px;   
+    }
+
+    .profile-content {
+        padding: 20px 15px;
+    }
+}
