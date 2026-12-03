@@ -36,7 +36,7 @@ function roleName(role) {
 // Випадний список ролей для одного користувача
 function createRoleSelect(user) {
     const select = document.createElement('select');
-    select.className = 'role-select';
+    select.className = 'select';
 
      // Змінювати можна, якщо це не я і роль користувача нижча за мою
      const canEdit = user.id !== currentUserId && assignableRoles.includes(user.role);

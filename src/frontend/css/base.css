@@ -10,17 +10,23 @@
 /* ═══════════════════════════════════════ */
 
 :root {
+    /* Фони панелей */
     --bg-panel: rgba(0, 0, 0, 0.6);
-    --bg--panel-strong: rgba(0, 0, 0, 0.85);
+    --bg-panel-strong: rgba(0, 0, 0, 0.85);
     --bg-hover: rgba(255, 255, 255, 0.15);
 
     /* Текст */
     --text: #fff;
     --text-muted: #ddd;
-    --text-din: #aaa;
+    --text-dim: #aaa;
 
     /* Рамки */
-    --acent: #d92020;
+    --border: 1px solid rgba(255, 255, 255, 0.3);
+    --border-soft: 1px solid rgba(255, 255, 255, 0.1);
+    --radius: 8px;
+
+    /* Акцент (червоний — кнопки, посилання, фокус) */
+    --accent: #d92020;
     --accent-light: #ff5555;
     --accent-bg: rgba(217, 32, 32, 0.15);
 
