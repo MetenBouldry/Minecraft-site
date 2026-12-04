@@ -15,10 +15,10 @@ const SERVERS = [
 
 // Стан іконки → [ключ перекладу, запасний текст]
 const STATUS_TITLES = {
-    online:  ['status-online',  'Online'],
-    offline: ['status-offline', 'Offline'],
-    unknown: ['status-unknown', 'Status unavailable'],
-    checking: ['status-checking', 'Checking...']
+    online:  ['status.online',  'Online'],
+    offline: ['status.offline', 'Offline'],
+    unknown: ['status.unknown', 'Status unavailable'],
+    checking: ['status.checking', 'Checking...']
 };
 
 // ─────────────────────────────────────────────

@@ -10,8 +10,8 @@
     font-size: 20px;
 }
 
-#server-info0 { color: darkred; } /* Колір тексту для першого сервера */
-#server-info1 { color: white; } /* Колір тексту для другого сервера */
+#server-tfg { color: darkred; } /* Колір тексту для першого сервера */
+#server-vanilla { color: white; } /* Колір тексту для другого сервера */
 
 @media (max-width: 768px) {
     .server-info {

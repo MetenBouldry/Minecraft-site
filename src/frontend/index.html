@@ -1,12 +1,19 @@
 <!DOCTYPE html>
-
 <html lang="uk"> <!-- Вказує на мову сайту -->
 
 <head> <!-- Основа сайту, кодування, заголовок вкладки, підключення CSS, метадані для пошуку -->
     <meta charset="UTF-8"> <!-- Кодування символів -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Вказує на те, що сайт адаптивний -->
     <title data-i18n="title.index"></title>
-    <link rel="stylesheet" href="css/style.css"> <!-- Підключення CSS -->
+    
+    <!-- Іконка вкладки -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Стилі: спільні → сторінки -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/home.css">
 </head>
 
 <body> <!-- Видима частина, те що буде лежати на сторінці(наприклад текст) -->
@@ -28,34 +35,23 @@
 </header>
 
 <div class="content"> <!-- Контейнер, в якому лежить контент сторінки(текст) -->
-    <div class="lang-switch"> <!-- Додавання шторки -->
-        <button class="lang-toggle" onclick="toggleLangMenu()">
-            <span id="currentLang">🌐</span> ▼
-        </button>
-        <div class="lang-menu" id="langMenu">
-            <button onclick="setLang('uk')">
-                <img src="https://flagcdn.com/24x18/ua.png" alt=""> Українська
-            </button>
-            <button onclick="setLang('en')">
-                <img src="https://flagcdn.com/24x18/gb.png" alt=""> English
-            </button>
-        </div>
-    </div>
+    <div class="lang-switch" id="langSwitch"></div><!-- Додавання шторки -->
     
-    <!-- Сама сторінка -->
-    <h1 id="mainpage-title" data-i18n="index.title"></h1> <!-- id заголовка сторінки, який вимагає заповнення зі script(наступний такий же) файл lang -->
+    <!-- ═══════ ГОЛОВНА ═══════ -->
+    <h1 data-i18n="index.title"></h1> <!-- id заголовка сторінки, який вимагає заповнення зі script(наступний такий же) файл lang -->
 
-    <p class="server-info" id="server-info0">
+    <p class="server-info server-tfg">
         <span class="status-icon" id="status-tfg"></span> <!-- Іконка статусу --> 
         <span data-i18n="index.server.tfg"></span>   
         </p> <!-- id тексту файл lang -->
 
-    <p class="server-info" id="server-info1">
+    <p class="server-info server-vanilla">
         <span class="status-icon" id="status-vanilla"></span>
         <span data-i18n="index.server.vanilla"></span>
     </p>
 </div>
 
-    <script src="js/script.js"></script> <!-- Підключення файлу -->
+    <script src="js/core.js"></script>
+    <script src="js/server-status.js"></script> <!-- Підключення файлу -->
 </body>
 </html>
