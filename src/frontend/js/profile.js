@@ -6,7 +6,7 @@
 //              authHeaders, handleAccessError, hasRole, displayName)
 // ═══════════════════════════════════════════════════════════
 
-const profileContainer = document.createElement('.profile-container');
+const profileContainer = document.querySelector('.profile-container');
 
 // Типовий аватар (сірий силует), якщо свого немає
 const DEFAULT_AVATAR = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="%23333"/><circle cx="50" cy="40" r="15" fill="%23888"/><path d="M20 90c0-15 15-25 30-25s30 10 30 25" fill="%23888"/></svg>';
@@ -43,7 +43,7 @@ function setInputValue(id, value) {
 function fillProfile(user) {
     setInputValue('profileUsername', user.username);
     setInputValue('profileEmail', user.email);
-    setInputValue('profileNickname', user.nicname);
+    setInputValue('profileNickname', user.nickname);
 
     const sidebarName = document.getElementById('sidebarUsername');
     if (sidebarName) sidebarName.textContent = displayName(user);
@@ -87,7 +87,7 @@ function initTabs() {
 //  3. ЗАВАНТАЖЕННЯ ПРОФІЛЮ
 // ─────────────────────────────────────────────
 
-async function laodProfile() {
+async function loadProfile() {
     try {
         const response = await fetch(`${API_BASE_URL}/me`, { headers: authHeaders() });
         if (handleAccessError(response)) return;
@@ -225,11 +225,11 @@ function initProfile() {
 
     initTabs();
 
-    document.getElementById('geberalForm')?.addEventListener('submit', saveGeneral);
+    document.getElementById('generalForm')?.addEventListener('submit', saveGeneral);
     document.getElementById('securityForm')?.addEventListener('submit', changePassword);
     document.getElementById('avatarInput')?.addEventListener('change', uploadAvatar);
 
-    laodProfile();
+    loadProfile();
 }
 
 if (profileContainer) {
