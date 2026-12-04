@@ -58,6 +58,8 @@
 
     "profile": {
         "username": "Username",
+        "nickname": "Nickname",
+        "nickname_hint": "How others will see you. Empty — your login is shown",
         "email": "Email",
         "save_change": "Save change",
         "download": "Download",
@@ -74,7 +76,6 @@
     "reg": {
         "title": "Register",
         "user": "Username",
-        "nickname": "Nickname",
         "user_hint": "3–20 characters: letters, digits, _",
         "email":"Your email",
         "password": "Your password",

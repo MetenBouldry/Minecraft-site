@@ -4,13 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="title.profile"></title>
-    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Іконка вкладки -->
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+    <!-- Стилі: спільні → сторінки -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages/auth.css">
 </head>
 <body>
 
 <a href="../index.html" class="back-link" data-i18n="nav.main"></a>
 
-<!-- ═══════ ДОДАЄМО ШАПКУ ОСЬ ТУТ ═══════ -->    
+<!-- ═══════ ШАПКА (тимчасово, до правої панелі) ═══════ -->    
 <header class="site-header">
     <div class="header-right">
         <div id="guestNav" style="display: none;">
@@ -27,28 +35,16 @@
 </header>
 
 <div class="content">
-    <div class="lang-switch"> <!-- Додавання шторки -->
-        <button class="lang-toggle" onclick="toggleLangMenu()">
-            <span id="currentLang">🌐</span> ▼
-        </button>
-        <div class="lang-menu" id="langMenu">
-             <button onclick="setLang('uk')">
-                 <img src="https://flagcdn.com/24x18/ua.png" alt=""> Українська
-            </button>
-            <button onclick="setLang('en')">
-                  <img src="https://flagcdn.com/24x18/gb.png" alt=""> English
-            </button>
-        </div>
-    </div>
+    <div class="lang-switch" id="langSwitch"></div> <!-- Додавання шторки -->
     
-    <!-- Сам профіль -->
+    <!-- ═══════ ПРОФІЛЬ ═══════ -->
     <!-- ГОЛОВНИЙ КОНТЕЙНЕР ПРОФІЛЮ -->
     <div class="profile-container">
 
-        <!-- ЛІВА ПАНЕЛЬ (Вкладки) -->
+        <!-- Бічна панель: аватар, ім'я, вкладки -->
         <aside class="profile-sidebar">
             <div class="user-brief">
-                <img id="sidebarAvatar" src="https://via.placeholder.com/10" alt="Avatar" class="avatar-preview">
+                <img id="sidebarAvatar" alt="" class="avatar-preview">
                 <h2 id="sidebarUsername" data-i18n="profile.loading"></h2>
             </div>
 
@@ -60,7 +56,7 @@
             </nav>
         </aside>
 
-        <!-- ПРАВА ПАНЕЛЬ (Контент) -->
+        <!-- Вміст вкладок -->
         <main class="profile-content">
 
             <!-- Вкладка 1: Загальні -->
@@ -69,12 +65,19 @@
                 <form id="generalForm">
                     <div class="form-group">
                         <label for="profileUsername" data-i18n="profile.username"></label>
-                        <input type="text" id="profileUsername" name="username" required>
+                        <input type="text" id="profileUsername" name="username" autocomplete="username" minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" required>
+                        <small class="form-hint" data-i18n="reg.user_hint"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileNickname" data-i18n="profile.nickname"></label>
+                        <input type="text" id="profileNickname" name="nickname" maxlength="20" required>
+                        <small class="form-hint" data-i18n="profile.nickname_hint"></small>
                     </div>
 
                     <div class="form-group">
                         <label for="profileEmail" data-i18n="profile.email"></label>
-                        <input type="text" id="profileEmail" name="email" required>
+                        <input type="text" id="profileEmail" name="email" autocomplete="email" required>
                     </div>
                     <button type="submit" class="btn-primary" data-i18n="profile.save_change"></button>
                 </form>
@@ -95,10 +98,11 @@
                     <div class="form-group">
                         <label for="newPassword" data-i18n="reset.new_password"></label>
                         <div class="password-wrapper">
-                            <input type="password" id="newPassword" name="new_password" required>
+                            <input type="password" id="newPassword" name="new_password" autocomplete="new-password" minlength="8" maxlength="128" required>
                             <span class="toggle-password" onclick="togglePassword('newPassword', this)">👁️</span>
                         </div>
                     </div>
+
                     <button type="submit" class="btn-primary" data-i18n="reset.change"></button>
                 </form>
             </div>
@@ -107,16 +111,18 @@
             <div id="tab-avatar" class="tab-pane">
                 <h3 data-i18n="profile.change_avatar"></h3>
                 <div class="avatar-upload-area">
-                    <img id="mainAvatar" src="https://via.placeholder.com/150" alt="Avatar" class="avatar-large">
+                    <img id="mainAvatar" alt="" class="avatar-large">
 
                     <br>
-                    <input type="file" id="avatarInput" accept="image/*" style="display: none">
+                    <input type="file" id="avatarInput" accept=".jpg,.jpeg,.png,.webp" hidden>
                     <button type="button" class="btn-primary" onclick="document.getElementById('avatarInput').click()" data-i18n="profile.file"></button>
                 </div>
             </div>
         </main>
     </div>
 </div>
-<script src="../js/script.js"></script>
+
+<script src="../js/core.js"></script>
+<script src="../js/profile.js"></script>
 </body>
 </html>

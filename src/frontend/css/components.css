@@ -304,3 +304,36 @@
 @keyframes slideOut {
     to {transform: translateX(120%); opacity: 0;}
 }
+
+/* ═══════════════════════════════════════ */
+/*          КАРТКА (темна панель)          */
+/*   (адмінка, журнал, статистика)         */
+/* ═══════════════════════════════════════ */
+
+.panel {
+    max-width: 400px;
+    margin: 100px auto 40px;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.7);
+    border: var(--border-soft);
+    border-radius: 10px;
+    color: var(--text);
+    box-sizing: border-box;
+}
+
+/* Широка картка — для таблиць */
+.panel-wide {
+    max-width: 1000px;
+}
+
+/* Таблиця прокручується вбік на вузьких екранах, а не ламає сторінку */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+    .panel {
+        margin: 80px 10px 20px;
+        padding: 20px 15px;
+    }
+}
