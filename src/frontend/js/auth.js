@@ -22,13 +22,14 @@ if (registerForm) {
         const username = getInputValue('username').trim();
         const email = getInputValue('email').trim();
         const password = getInputValue('password');
+        const nickname = getInputValue('nickname');
 
         try {
             // Відправляємо POST-запит на бекенд (JSON)
             const response = await fetch(`${API_BASE_URL}/register`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({username, email, password})
+                body: JSON.stringify({username, nickname: nickname || null, email, password})
             });
             const data = await readJson(response);
 

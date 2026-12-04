@@ -1,18 +1,26 @@
 <!DOCTYPE html>
-
 <html lang="uk">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="title.register"></title>
-    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Іконка вкладки -->
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+    <!-- Стилі: спільні → сторінки -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages/auth.css">
 </head>
+
 <body>
     
 <a href="../index.html" class="back-link" data-i18n="nav.main"></a>
 
-<!-- ═══════ ДОДАЄМО ШАПКУ ОСЬ ТУТ ═══════ -->    
+<!-- ═══════ ШАПКА (тимчасово, до правої панелі) ═══════ -->    
 <header class="site-header">
     <div class="header-right">
         <div id="guestNav" style="display: none;">
@@ -28,29 +36,21 @@
     </div>
 </header>
 
-<div class="content"> <!-- Контейнер, в якому лежить контент сторінки(текст) -->
-    <div class="lang-switch"> <!-- Додавання шторки -->
-        <button class="lang-toggle" onclick="toggleLangMenu()">
-            <span id="currentLang">🌐</span> ▼
-        </button>
-        <div class="lang-menu" id="langMenu">
-             <button onclick="setLang('uk')">
-                 <img src="https://flagcdn.com/24x18/ua.png" alt=""> Українська
-            </button>
-            <button onclick="setLang('en')">
-                  <img src="https://flagcdn.com/24x18/gb.png" alt=""> English
-            </button>
-        </div>
-    </div>
+<div class="content">
+    <!-- Перемикач мов (створюється в core.js) -->
+    <div class="lang-switch" id="langSwitcher"></div> <!-- Додавання шторки -->
 
-        <!-- Сама реєстрація -->
+    <!-- ═══════ РЕЄСТРАЦІЯ ═══════ -->
     <div class="auth-form">
         <h1 data-i18n="reg.title"></h1>
+
             <form id="registerForm">
                 <div class="form-group">
                     <label for="username" data-i18n="reg.user"></label>
-                    <input type="text" id="username" name="username" required>
+                    <input type="text" id="username" name="username" autocomplete="username" minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" required>
+                    <small class="form-hint" data-i18n="reg.user_hint"></small>
                 </div>
+
                 <div class="form-group">
                     <label for="email" data-i18n="reg.email"></label>
                     <input type="email" id="email" name="email" required>
@@ -59,12 +59,13 @@
                 <div class="form-group">
                     <label for="password" data-i18n="reg.password"></label>
                     <div class="password-wrapper">
-                        <input type="password" id="password" name="password" required>
+                        <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" required>
                         <span class="toggle-password" onclick="togglePassword('password', this)">👁️</span>
                     </div>
                 </div>
 
                 <button type="submit" data-i18n="reg.submit"></button>
+
                 <p class="auth-link">
                     <span data-i18n="reg.has_account"></span>
                     <a href="login.html" data-i18n="reg.login"></a>
@@ -72,6 +73,9 @@
             </form>
     </div>
 </div>
-<script src="../js/script.js"></script>
+
+<!-- Скрипти: спочатку core.js, потім скрипт сторінки -->
+<script src="../js/core.js"></script>
+<script src="../js/auth.js"></script>
 </body>
 </html>
