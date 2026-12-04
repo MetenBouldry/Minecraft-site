@@ -27,7 +27,7 @@ function avatarUrl(user, refresh = false) {
 
 // Ставить аватар в обидва місця (бічна панель і вкладка «Аватар»)
 function setAvatar(url) {
-    ['sidebarAvatar', 'mainAvatar'].forEach(id => {
+    ['sidebarAvatar', 'mainAvatar', 'navAvatar'].forEach(id => {
         const img = /** @type {HTMLImageElement | null} */ (document.getElementById(id));
         if (img) img.src = url;
     });

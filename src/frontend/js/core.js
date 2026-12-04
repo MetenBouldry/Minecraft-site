@@ -290,11 +290,214 @@ function togglePassword(inputId, iconElement) {
 }
 
 // ═══════════════════════════════════════
-//     6. ЗАПУСК ПІСЛЯ ЗАВАНТАЖЕННЯ СТОРІНКИ
+//     6. НАВІГАЦІЙНА ПАНЕЛЬ (праворуч)
+//     Створюється повністю з JS — у HTML нічого додавати не треба
+// ═══════════════════════════════════════
+
+// Ми на сторінці з теки /pages? Від цього залежать шляхи посилань
+const IS_SUB_PAGE = window.location.pathname.includes('/pages');
+
+// Шлях до сторінки з /pages звідусіль: pagePath('login.html')
+function pagePath(file) {
+    return IS_SUB_PAGE ? file : `pages/$(file)`;
+}
+
+// Шлях до головної звідусіль
+function homePath() {
+    return IS_SUB_PAGE ? '../index.html' : "index.html";
+}
+
+// Сервери вгорі панелі. url: null — вільний слот (поки порожній)
+// (сторінок серверів ще немає, тому поки ведуть на головну)
+const NAV_SERVER = [
+    { icon: '🪨', key: 'index.server.tfg', url: `${homePath()}#tfg` },
+    { icon: '🌳', key: 'index.server.vanilla', url: `${homePath()}#vanilla` },
+    { icon: '➕', key: 'nav.slot_empty', url: null },
+    { icon: '➕', key: 'nav.slot_empty', url: null }
+];
+
+// Текст із перекладом: <span data-i18n="key">…</span>
+// (loadLanguage оновить його при зміні мови)
+function i18nSpan(key) {
+    const span = document.createElement('span');
+    span.dataset.i18n = key;
+    span.textContent = t(key, '');
+    return span;
+}
+
+// Заголовок розділу панелі
+function navTitle(key) {
+    const title = document.createElement('div');
+    title.className = 'nav-title';
+    title.append(i18nSpan(key));
+    return title;
+}
+
+// Посилання панелі: іконка + текст
+function navLink(icon, key, href) {
+    const a = document.createElement('a');
+    a.className = 'nav-link';
+    a.href = href;
+    a.append(`${icon}`, i18nSpan(key));
+
+    // Підсвічуємо сторінку, на якій ми зараз
+    const url = new URL(a.href);
+    if(url.pathname === window.location.pathname && url.hash === window.location.hash) {
+        a.classList.add('active');
+    }
+    return a;
+}
+
+// Вільний слот (не посилання — нікуди не веде)
+function navSlot(icon, key) {
+    const slot = document.createElement('div');
+    slot.className = 'nav-slot';
+    slot.append(`${icon}`, i18nSpan(key));
+    return slot;
+}
+
+// Відкрити / закрити панель
+function setNavOpen(open) {
+    document.getElementById('navPanel')?.classList.toggle('open', open);
+    document.getElementById('navOverlay')?.classList.toggle('show', open);
+}
+
+// Вихід з акаунта
+function logoutUser() {
+    localStorage.removeItem('token');
+    window.location.href = homePath();
+}
+
+// Нижня частина панелі: гість — вхід/реєстрація, інакше — профіль/адмінка/вихід
+// user: null — гість
+function fillNavAccount(user) {
+    const account = document.createElement('navAccount');
+    if (!account) return;
+    account.replaceChildren(); // очищаємо старий вміст
+
+    if (!user) {
+        account.append(
+            navLink('🔑', 'nav.login', pagePath('login.html')),
+            navLink('📝', 'nav.register', pagePath('register.html'))
+        );
+        return;
+    }
+
+    // Ім'я (поки дані не прийшли з сервера — його ще немає)
+    const name = displayName(user);
+    if (name) {
+        const nameEl = document.createElement('div');
+        nameEl.className = 'nav-user';
+        nameEl.textContent = name;
+        account.append(nameEl);
+    }
+
+    account.append(navLink('👤', 'nav.profile', pagePath('profile.html')));
+
+    // Лише адміну і вище (справжню перевірку однаково робить сервер)
+    if (hasRole(user.role, 'admin')) {
+        account.append(navLink('🛡️', 'nav.admin', pagePath('admin.html')));
+        // Коли з'явиться журнал:
+        // account.append(navLink('📜', 'nav.logs', pagePath('logs.html')));
+    }
+
+    const logout = navLink('🚪', 'nav.logout', '#');
+    logout.addEventListener('click', (e) => {
+        e.preventDefault();
+        logoutUser();
+    });
+    account.append(logout);
+}
+
+// Дані користувача з сервера: ім'я, роль, аватар
+async function loadNavUser() {
+    if (!localStorage.getItem('token')) return; // гість — нічого не завантажуємо
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/me`, { headers: authHeaders() });
+
+        if (response.status === 401) {
+            // Токен застарів — тепер ми гість
+            localStorage.removeItem('token');
+            fillNavAccount(null);
+            return;
+        }
+        if (!response.ok) return;
+
+        const user = await readJson(response);
+        fillNavAccount(user);
+
+        const avatar = /** @type {HTMLImageElement | null} */ (document.getElementById('navAvatar'));
+        if (avatar && user.avatar_url) {
+            avatar.src = `${API_BASE_URL}${user.avatar_url}`;
+        }
+    } catch (error) {
+        console.error('Помилка завантаження користувача для панелі', error);
+    }
+}
+
+// Створює кнопку-аватар, затемнення і саму панель
+function renderNavPanel() {
+    // ── Кнопка-аватар (вгорі праворуч) ──
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'nav-toggle';
+    toggle.title = 'Menu';
+
+    const avatar = document.createElement('img');
+    avatar.id = 'navAvatar';
+    avatar.src = DEFAULT_AVATAR;
+    avatar.alt = '';
+    toggle.append(avatar);
+
+    // ── Затемнення фону (клік по ньому закриває панель) ──
+    const overlay = document.createElement('div');
+    overlay.id = 'navOverlay';
+    overlay.className = 'nav-overlay';
+
+    // ── Панель ──
+    const panel = document.createElement('nav');
+    panel.id = 'navPanel';
+    panel.className = 'nav-panel';
+
+    panel.append(navLink('🏠', 'nav.main', homePath()));
+
+    // Сервери
+    panel.append(navTitle('nav.servers'));
+    NAV_SERVER.forEach(server => {
+        panel.append(server.url
+            ? navLink(server.icon, server.key, server.url)
+            : navSlot(server.icon, server.key));
+    });
+
+    // Акаунт (вміст заповнює fillNavAccount)
+    panel.append(navTitle('nav-account'));
+    const account = document.createElement('div');
+    account.id = 'navAccount';
+    panel.append(account);
+
+    document.body.append(overlay, panel, toggle);
+
+    // ── Події ──
+    toggle.addEventListener('click', () => setNavOpen(!panel.classList.contains('open')));
+    overlay.addEventListener('click', () => setNavOpen(false));
+    document.addEventListener('keydown' , (e) => {
+        if (e.key === 'Escape') setNavOpen(false);
+    });
+
+    // Поки чекаємо на сервер: є токен — показуємо профіль і вихід, немає — вхід
+    fillNavAccount(localStorage.getItem('token') ? { role : 'user' } : null);
+    loadNavUser();
+}
+
+
+// ═══════════════════════════════════════
+//     7. ЗАПУСК ПІСЛЯ ЗАВАНТАЖЕННЯ СТОРІНКИ
 // ═══════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
     // ── 1. Створюємо перемикач мов (до loadLanguage — йому потрібен #currentLang) ──
     renderLangSwitcher();
+    renderNavPanel();
 
     // ── 2. Визначення мови ──
     // Порядок: URL → localStorage → мова браузера → українська
@@ -306,24 +509,4 @@ document.addEventListener('DOMContentLoaded', () => {
         lang = 'uk';
     }
     loadLanguage(lang);
-
-    // ── 3. Динамічна шапка (гість / авторизований) ──
-    const guestNav = document.getElementById('guestNav');
-    const authNav = document.getElementById('authNav');
-    const logoutBtn = document.getElementById('logoutBtn');
-
-    if (guestNav && authNav) {
-        const token = localStorage.getItem('token');
-        guestNav.style.display = token ? 'none' : 'flex';
-        authNav.style.display = token ? 'flex' : 'none';
-    }
-
-    if (logoutBtn) {
-        logoutBtn.addEventListener('click', (e)  => {
-            e.preventDefault();
-            localStorage.removeItem('token');
-            const isSubPage = window.location.pathname.includes('/pages');
-            window.location.href = isSubPage ? '../index.html' : 'index.html';
-        });
-    }
 });
