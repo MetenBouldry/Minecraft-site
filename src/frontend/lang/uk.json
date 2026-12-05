@@ -15,7 +15,12 @@
         "login": "Вхід",
         "register": "Реєстрація",
         "logout": "Вихід",
-        "profile": "Мій профіль"
+        "profile": "Мій профіль",
+        "servers": "Сервери",
+        "account": "Акаунт",
+        "admin": "Адмінка",
+        "logs": "Журнал",
+        "slot_empty": "Вільний слот"
     },
 
     "status": {

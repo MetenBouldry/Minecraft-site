@@ -5,40 +5,124 @@
 
 
 /* ═══════════════════════════════════════ */
-/*               ШАПКА САЙТУ               */
+/*      НАВІГАЦІЙНА ПАНЕЛЬ (праворуч)      */
 /* ═══════════════════════════════════════ */
 
-.site-header {
-    position: fixed; /* Приліплена до верху екрана */
-    top: 0; 
-    right: 0; 
-    left: 0;
-    height: 50px;
-    background: rgba(0, 0, 0, 0.8);
-    display: flex;
-    align-items: center;
-    justify-content: flex-end; /* Кнопки притискаються до правого краю */
-    padding: 0 120px 0 25px; /* Відступ справа, щоб не закривати перемикач мов */
-    z-index: 100;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+/* Кнопка-аватар вгорі праворуч */
+.nav-toggel {
+    position: fixed;
+    top: 8px;
+    right: 25px;
+    z-index: 130;                   /* Над панеллю — щоб нею ж і закрити */
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 2px solid var(--accend);
+    border-radius: 50%;             /* Кругла */
+    background: var(--bg-panel);
+    overflow: hidden;               /* Картинка не вилазить за коло */
+    cursor: pointer;
+    transition: transform 0.2s;
 }
 
-.header-right {
-    display: flex;
-    gap: 15px;
+.nav-toggel:hover {
+    transform: scale(1.08);  /* Трохи збільшується */
 }
 
-.header-right a {
+.nav-toggel img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Затемнення фону під панеллю */
+.nav-overlay {
+    position: fixed;
+    inset: 0;                       /* = top/right/bottom/left: 0 */
+    z-index: 115;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;             /* Невидиме і не ловить кліки */
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.nav-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Сама панель — схована за правим краєм */
+.nav-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+    width: 260px;
+    padding: 70px 15px 20px;                /* Зверху — місце під кнопку-аватар */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4PX;
+    background: var(--bg-panel-strong);
+    border-left: var(--border-soft);
+    overflow-y: auto;                       /* Багато пунктів — прокрутка */
+    transform: translateX(100%);            /* Зсунута вправо на всю свою ширину */
+    transition: transform 0.3s ease;
+}
+
+.nav-panel.open {
+    margin: 15px 0 5px;
+    padding: 0 10px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#navAccount {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Пункт меню */
+.nav-link {
+    display: block;
+    padding: 10px;
+    border-radius: 10px;
     color: var(--text);
     text-decoration: none;
-    font-size: 14px;
-    padding: 6px 12px;
-    border-radius: 5px;
-    transition: background 0.3s;
+    font-size: 15px;
+    transition: background 0.2s;
 }
 
-.header-right a:hover {
-    background: rgba(255, 255, 255, 0.1); /* Легка підсвітка при наведенні */
+.nav-link:hover {
+    background: var(--bg-hover);
+}
+
+/* Поточна сторінка */
+.nav-link.active {
+    background: var(--accend-bg);
+    color: var(--accend-light);
+}
+
+/* Вільний слот сервера */
+.nav-slot {
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    color: var(--text-dim);
+    font-size: 14px;
+}
+
+/* Ім'я користувача */
+.nav-user {
+    padding: 10px;
+    color: var(--accend-light);
+    font-weight: bold;
+    word-break: break-all;
 }
 
 /* ═══════════════════════════════════════ */
@@ -68,23 +152,14 @@
 /*          ТЕЛЕФОН                        */
 /* ═══════════════════════════════════════ */
 
-@media (max-width: 768px) {   
-    /* Шапка */
-    .site-header {
-        height: 60px;
-        padding: 0 15px;
-        justify-content: space-between;
+@media (max-width: 768px) {
+    
+    /* Панель на телефоні — ширша, але не на весь екран */
+    .nav-panel {
+        width: 80%;
+        max-width: 300px;
     }
-
-    .header-right {
-        gap: 10px;
-    }
-
-    .header-right a {
-        font-size: 12px;
-        padding: 4px 8px;
-    }
-
+    
     /* Кнопка назад в мобільних */
     .back-link {
         top: 70px;
