@@ -52,7 +52,7 @@ body{
     /* Фон сторінки */
     background-image: url("../assets/background/background.jpg"); /* Шлях на jpg для фону */
     background-size: cover; /* Масштаб картинки */
-    background-position: center 50px; /* Розміщення картинки, де cover центру є по горизонталі,а px - по вертикалі */
+    background-position: center 0; /* Розміщення картинки, де cover центру є по горизонталі,а px - по вертикалі */
     background-repeat: no-repeat; /* Чи повторюватиметься картинка */
 
     /* Розміри та відступи */

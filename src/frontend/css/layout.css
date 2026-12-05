@@ -9,7 +9,7 @@
 /* ═══════════════════════════════════════ */
 
 /* Кнопка-аватар вгорі праворуч */
-.nav-toggel {
+.nav-toggle {
     position: fixed;
     top: 8px;
     right: 25px;
@@ -17,7 +17,7 @@
     width: 30px;
     height: 30px;
     padding: 0;
-    border: 2px solid var(--accend);
+    border: 2px solid var(--accent);
     border-radius: 50%;             /* Кругла */
     background: var(--bg-panel);
     overflow: hidden;               /* Картинка не вилазить за коло */
@@ -25,11 +25,11 @@
     transition: transform 0.2s;
 }
 
-.nav-toggel:hover {
+.nav-toggle:hover {
     transform: scale(1.08);  /* Трохи збільшується */
 }
 
-.nav-toggel img {
+.nav-toggle img {
     display: block;
     width: 100%;
     height: 100%;
@@ -73,6 +73,11 @@
 }
 
 .nav-panel.open {
+    transform: translateX(0);
+}
+
+/* Заголовок розділу: «Сервери», «Акаунт» */
+.nav-title {
     margin: 15px 0 5px;
     padding: 0 10px;
     color: var(--text-dim);
@@ -104,8 +109,8 @@
 
 /* Поточна сторінка */
 .nav-link.active {
-    background: var(--accend-bg);
-    color: var(--accend-light);
+    background: var(--accent-bg);
+    color: var(--accent-light);
 }
 
 /* Вільний слот сервера */
@@ -120,7 +125,7 @@
 /* Ім'я користувача */
 .nav-user {
     padding: 10px;
-    color: var(--accend-light);
+    color: var(--accent-light);
     font-weight: bold;
     word-break: break-all;
 }

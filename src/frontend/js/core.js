@@ -294,12 +294,15 @@ function togglePassword(inputId, iconElement) {
 //     Створюється повністю з JS — у HTML нічого додавати не треба
 // ═══════════════════════════════════════
 
+// Типовий аватар (сірий силует), якщо свого немає
+const DEFAULT_AVATAR = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="%23333"/><circle cx="50" cy="40" r="15" fill="%23888"/><path d="M20 90c0-15 15-25 30-25s30 10 30 25" fill="%23888"/></svg>';
+
 // Ми на сторінці з теки /pages? Від цього залежать шляхи посилань
 const IS_SUB_PAGE = window.location.pathname.includes('/pages');
 
 // Шлях до сторінки з /pages звідусіль: pagePath('login.html')
 function pagePath(file) {
-    return IS_SUB_PAGE ? file : `pages/$(file)`;
+    return IS_SUB_PAGE ? file : `pages/${file}`;
 }
 
 // Шлях до головної звідусіль
@@ -338,7 +341,7 @@ function navLink(icon, key, href) {
     const a = document.createElement('a');
     a.className = 'nav-link';
     a.href = href;
-    a.append(`${icon}`, i18nSpan(key));
+    a.append(`${icon} `, i18nSpan(key));
 
     // Підсвічуємо сторінку, на якій ми зараз
     const url = new URL(a.href);
@@ -352,7 +355,7 @@ function navLink(icon, key, href) {
 function navSlot(icon, key) {
     const slot = document.createElement('div');
     slot.className = 'nav-slot';
-    slot.append(`${icon}`, i18nSpan(key));
+    slot.append(`${icon} `, i18nSpan(key));
     return slot;
 }
 
@@ -371,7 +374,7 @@ function logoutUser() {
 // Нижня частина панелі: гість — вхід/реєстрація, інакше — профіль/адмінка/вихід
 // user: null — гість
 function fillNavAccount(user) {
-    const account = document.createElement('navAccount');
+    const account = document.getElementById('navAccount');
     if (!account) return;
     account.replaceChildren(); // очищаємо старий вміст
 
@@ -471,7 +474,7 @@ function renderNavPanel() {
     });
 
     // Акаунт (вміст заповнює fillNavAccount)
-    panel.append(navTitle('nav-account'));
+    panel.append(navTitle('nav.account'));
     const account = document.createElement('div');
     account.id = 'navAccount';
     panel.append(account);

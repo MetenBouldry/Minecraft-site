@@ -8,9 +8,6 @@
 
 const profileContainer = document.querySelector('.profile-container');
 
-// Типовий аватар (сірий силует), якщо свого немає
-const DEFAULT_AVATAR = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="%23333"/><circle cx="50" cy="40" r="15" fill="%23888"/><path d="M20 90c0-15 15-25 30-25s30 10 30 25" fill="%23888"/></svg>';
-
 // Максимальний розмір аватара (так само, як на бекенді)
 const MAX_AVATAR_SIZE = 2 * 1024 * 1024;
 
