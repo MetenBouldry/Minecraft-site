@@ -310,14 +310,14 @@ function homePath() {
     return IS_SUB_PAGE ? '../index.html' : "index.html";
 }
 
-// Сервери вгорі панелі. url: null — вільний слот (поки порожній)
-// (сторінок серверів ще немає, тому поки ведуть на головну)
-const NAV_SERVER = [
-    { icon: '🪨', key: 'index.server.tfg', url: `${homePath()}#tfg` },
-    { icon: '🌳', key: 'index.server.vanilla', url: `${homePath()}#vanilla` },
-    { icon: '➕', key: 'nav.slot_empty', url: null },
-    { icon: '➕', key: 'nav.slot_empty', url: null }
+// Сервери Minecraft: id — як у бекенді (mc_server.py), key — переклад назви
+const MC_SERVERS = [
+    { id: 'terrafirmagreg', key: 'index.server.tfg',     icon: '🔧' },
+    { id: 'vanilla',        key: 'index.server.vanilla', icon: '🌳' }
 ];
+
+// Скільки вільних слотів показувати під серверами
+const NAV_EMPTY_SLOT = 2;
 
 // Текст із перекладом: <span data-i18n="key">…</span>
 // (loadLanguage оновить його при зміні мови)
@@ -344,8 +344,12 @@ function navLink(icon, key, href) {
     a.append(`${icon} `, i18nSpan(key));
 
     // Підсвічуємо сторінку, на якій ми зараз
+    // (stats.html?server=vanilla і stats.html?server=terrafirmagreg — різні сторінки)
     const url = new URL(a.href);
-    if(url.pathname === window.location.pathname && url.hash === window.location.hash) {
+    const here = new URL(window.location.href);
+    if(url.pathname === here.pathname
+        && url.hash === here.hash
+        && url.searchParams.get('server') === here.searchParams.get('server')) {
         a.classList.add('active');
     }
     return a;
@@ -357,6 +361,43 @@ function navSlot(icon, key) {
     slot.className = 'nav-slot';
     slot.append(`${icon} `, i18nSpan(key));
     return slot;
+}
+
+// Випадаючий пункт: натиснули — розкрився список під ним
+function navGroup(icon, key, items) {
+    const group = document.createElement('div');
+    group.className = 'nav-group';
+
+    const head = document.createElement('button');
+    head.type = 'button';
+    head.className = 'nav-link nav-group-head';
+    head.append(`${icon} `, i18nSpan(key));
+    head.addEventListener('click', () => group.classList.toggle('open'));
+
+    const list = document.createElement('div');
+    list.className = 'nav-sub';
+    list.append(...items);
+
+    // Ми зараз на одній зі сторінок усередині — список одразу відкритий
+    if (list.querySelector('.active')) {
+        group.classList.add('open');
+    }
+
+    group.append(head, list);
+    return group;
+}
+
+// Пункти «сервер → сторінка» для випадаючого списку + вільні слоти
+// serverLinks('stats.html') → stats.html?server=terrafirmagreg, ...
+function serverLinks(page) {
+    /** @type {HTMLElement[]} */
+    const links = MC_SERVERS.map(server =>
+        navLink(server.icon, server.key, pagePath(`${page}?server=${server.id}`)));
+
+    for (let i =0; i < NAV_EMPTY_SLOT; i++) {
+        links.push(navSlot('➕', 'nav.slot_empty'))
+    }
+    return links;
 }
 
 // Відкрити / закрити панель
@@ -467,11 +508,7 @@ function renderNavPanel() {
 
     // Сервери
     panel.append(navTitle('nav.servers'));
-    NAV_SERVER.forEach(server => {
-        panel.append(server.url
-            ? navLink(server.icon, server.key, server.url)
-            : navSlot(server.icon, server.key));
-    });
+    panel.append(navGroup('📊', 'nav.stats', serverLinks('stats.html')))
 
     // Акаунт (вміст заповнює fillNavAccount)
     panel.append(navTitle('nav.account'));

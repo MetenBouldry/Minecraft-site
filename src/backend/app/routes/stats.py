@@ -32,7 +32,7 @@ def get_players_stats(server_name: str) -> list[dict[str, Any]]:
     if not server_data_path:
         raise HTTPException(status_code=404, detail="Сервер не знайдено")
 
-    stats_dir = os.path.join(server_data_path, "word", "stats")
+    stats_dir = os.path.join(server_data_path, "world", "stats")
 
     if not os.path.exists(stats_dir):
         raise HTTPException(status_code=404, detail="Папка статистики не знайдена")

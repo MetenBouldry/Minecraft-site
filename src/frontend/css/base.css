@@ -65,7 +65,7 @@ body{
     justify-content: center; /* Теж саме тільки по горизонталі */
 
     /* Шрифт і колір тексту для всього сайту */
-    font-family: "Sagoe UI", Arial, sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
     color: var(--text);
 }
 

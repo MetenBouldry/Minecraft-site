@@ -64,7 +64,7 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 4PX;
+    gap: 4px;
     background: var(--bg-panel-strong);
     border-left: var(--border-soft);
     overflow-y: auto;                       /* Багато пунктів — прокрутка */
