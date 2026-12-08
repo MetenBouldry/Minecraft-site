@@ -290,8 +290,9 @@ function togglePassword(inputId, iconElement) {
 }
 
 // ═══════════════════════════════════════
-//     6. НАВІГАЦІЙНА ПАНЕЛЬ (праворуч)
-//     Створюється повністю з JS — у HTML нічого додавати не треба
+//     6. БІЧНА ПАНЕЛЬ (ліворуч)
+//     Створюється повністю з JS — у HTML нічого додавати не треба.
+//     Два режими: звичайний і «режим сервера» (після кліку по серверу)
 // ═══════════════════════════════════════
 
 // Типовий аватар (сірий силует), якщо свого немає
@@ -301,39 +302,87 @@ const DEFAULT_AVATAR = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/20
 const IS_SUB_PAGE = window.location.pathname.includes('/pages');
 
 // Шлях до сторінки з /pages звідусіль: pagePath('login.html')
-function pagePath(file) {
-    return IS_SUB_PAGE ? file : `pages/${file}`;
+function pagePath (file) {
+    return IS_SUB_PAGE ? file : `pages/${file}`; 
 }
 
 // Шлях до головної звідусіль
-function homePath() {
-    return IS_SUB_PAGE ? '../index.html' : "index.html";
+function homePath () {
+    return IS_SUB_PAGE ? '../index.html' : 'index.html';
 }
 
-// Сервери Minecraft: id — як у бекенді (mc_server.py), key — переклад назви
+// ── Налаштування меню ──
+
+// Сервери Minecraft: id — як у бекенді (mc_server.py), key — переклад назви.
+// Новий сервер = новий рядок тут
 const MC_SERVERS = [
     { id: 'terrafirmagreg', key: 'index.server.tfg',     icon: '🔧' },
     { id: 'vanilla',        key: 'index.server.vanilla', icon: '🌳' }
 ];
 
-// Скільки вільних слотів показувати під серверами
-const NAV_EMPTY_SLOT = 2;
+// Сторінки кожного сервера.
+// role — мінімальна роль (null — усім, навіть гостям)
+// wip  — сторінка ще в роботі: бачить лише власник (з позначкою 🚧)
+const SERVER_PAGES =[
+    { icon: '📊', key: 'nav.stats',   pages: 'stats.html',   role: 'null',      wip: true},
+    { icon: '💻', key: 'nav.console', pages: 'console.html', role: 'moderator', wip: true},
+    { icon: '🗺️', key: 'nav.map',     pages: 'map.html',     role: 'null',      wip: true}
+];
+
+// Як часто перевіряти статус серверів (мілісекунди)
+const STATUS_INTERVAL =30000;
+
+// ── Стан панелі ──
+let navUser = null;                     // користувач з /api/me (null — гість)
+let navServerId = null;                 // вибраний сервер (null — звичайний режим)
+const openGroups = new Set();           // які випадаючі списки відкриті (щоб не згортались)
+const serverStatus = {};                // id сервера → 'online' / 'offline' / 'unknown' / 'checking'
+
+// ── Доступ ──
+
+// Чи показувати пункт цьому користувачу
+function canSee(item) {
+    const role = navUser ? navUser.role : null;
+    if (item.wip) return role === 'owner';
+    if (!item.role) return true;
+    return Boolean(role) && hasRole(role, item.role);
+}
+
+// ── Будівельні блоки ──
 
 // Текст із перекладом: <span data-i18n="key">…</span>
 // (loadLanguage оновить його при зміні мови)
 function i18nSpan(key) {
     const span = document.createElement('span');
     span.dataset.i18n = key;
-    span.textContent = t(key, '');
+    span.textContent = t(key);
     return span;
 }
 
-// Заголовок розділу панелі
-function navTitle(key) {
-    const title = document.createElement('div');
-    title.className = 'nav-title';
-    title.append(i18nSpan(key));
-    return title;
+// Іконка пункту (окремий span — щоб усі тексти стояли рівно в стовпчик)
+function navIcon(icon) {
+    const span = document.createElement('span');
+    span.className = 'nav-icon';
+    span.textContent = icon;
+    return span;
+}
+
+// Позначка «в роботі» (бачить лише власник)
+function wipBadge() {
+    const span = document.createElement('span');
+    span.className = 'nav-wip';
+    span.textContent = '🚧';
+    return span;
+}
+
+// Чи веде адреса на сторінку, де ми зараз.
+// Порівнюємо шлях, #вкладку і ?server= (решту, як ?lang=, ігноруємо)
+function isCurrentPage(href) {
+    const url = new URL(href, window.location.href);
+    const here = new URL(window.location.href);
+    return url.pathname === here.pathname
+    && url.hash === here.hash
+    && url.searchParams.get('server') === here.searchParams.get('server');
 }
 
 // Посилання панелі: іконка + текст
@@ -341,26 +390,22 @@ function navLink(icon, key, href) {
     const a = document.createElement('a');
     a.className = 'nav-link';
     a.href = href;
-    a.append(`${icon} `, i18nSpan(key));
+    a.append(navIcon(icon), i18nSpan(key));
 
-    // Підсвічуємо сторінку, на якій ми зараз
-    // (stats.html?server=vanilla і stats.html?server=terrafirmagreg — різні сторінки)
-    const url = new URL(a.href);
-    const here = new URL(window.location.href);
-    if(url.pathname === here.pathname
-        && url.hash === here.hash
-        && url.searchParams.get('server') === here.searchParams.get('server')) {
-        a.classList.add('active');
+    if (isCurrentPage(a.href)) {
+        a.classList.add('active')
     }
     return a;
 }
 
-// Вільний слот (не посилання — нікуди не веде)
-function navSlot(icon, key) {
-    const slot = document.createElement('div');
-    slot.className = 'nav-slot';
-    slot.append(`${icon} `, i18nSpan(key));
-    return slot;
+// Кнопка панелі (дія, а не перехід — наприклад «Вихід»)
+function navAction(icon, key, onClick) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav-link';
+    btn.append(navIcon(icon), i18nSpan(key));
+    btn.addEventListener('click', onClick);
+    return btn;
 }
 
 // Випадаючий пункт: натиснули — розкрився список під ним
@@ -368,18 +413,19 @@ function navGroup(icon, key, items) {
     const group = document.createElement('div');
     group.className = 'nav-group';
 
-    const head = document.createElement('button');
-    head.type = 'button';
-    head.className = 'nav-link nav-group-head';
-    head.append(`${icon} `, i18nSpan(key));
-    head.addEventListener('click', () => group.classList.toggle('open'));
+    const head = navAction(icon, key, () => {
+        const isOpen = group.classList.toggle('open');
+        if (isOpen) openGroups.add(key);
+        else openGroups.delete(key);
+    });
+    head.classList.add('nav-group-head');
 
     const list = document.createElement('div');
     list.className = 'nav-sub';
     list.append(...items);
 
-    // Ми зараз на одній зі сторінок усередині — список одразу відкритий
-    if (list.querySelector('.active')) {
+    // Відкритий, якщо був відкритий раніше або всередині поточна сторінка
+    if (openGroups.has(key) || list.querySelector('.active')) {
         group.classList.add('open');
     }
 
@@ -387,149 +433,18 @@ function navGroup(icon, key, items) {
     return group;
 }
 
-// Пункти «сервер → сторінка» для випадаючого списку + вільні слоти
-// serverLinks('stats.html') → stats.html?server=terrafirmagreg, ...
-function serverLinks(page) {
-    /** @type {HTMLElement[]} */
-    const links = MC_SERVERS.map(server =>
-        navLink(server.icon, server.key, pagePath(`${page}?server=${server.id}`)));
+// ── Статус серверів (крапки) ──
 
-    for (let i =0; i < NAV_EMPTY_SLOT; i++) {
-        links.push(navSlot('➕', 'nav.slot_empty'))
-    }
-    return links;
+// Крапка статусу (колір — через класи з components.css)
+function statusDot(serverId) {
+    const dot =document.createElement('span');
+    dot.className = 'status-icon';
+    dot.dataset.server = serverId;
+    paintDot(dot);
+    return dot;
 }
 
-// Відкрити / закрити панель
-function setNavOpen(open) {
-    document.getElementById('navPanel')?.classList.toggle('open', open);
-    document.getElementById('navOverlay')?.classList.toggle('show', open);
-}
-
-// Вихід з акаунта
-function logoutUser() {
-    localStorage.removeItem('token');
-    window.location.href = homePath();
-}
-
-// Нижня частина панелі: гість — вхід/реєстрація, інакше — профіль/адмінка/вихід
-// user: null — гість
-function fillNavAccount(user) {
-    const account = document.getElementById('navAccount');
-    if (!account) return;
-    account.replaceChildren(); // очищаємо старий вміст
-
-    if (!user) {
-        account.append(
-            navLink('🔑', 'nav.login', pagePath('login.html')),
-            navLink('📝', 'nav.register', pagePath('register.html'))
-        );
-        return;
-    }
-
-    // Ім'я (поки дані не прийшли з сервера — його ще немає)
-    const name = displayName(user);
-    if (name) {
-        const nameEl = document.createElement('div');
-        nameEl.className = 'nav-user';
-        nameEl.textContent = name;
-        account.append(nameEl);
-    }
-
-    account.append(navLink('👤', 'nav.profile', pagePath('profile.html')));
-
-    // Лише адміну і вище (справжню перевірку однаково робить сервер)
-    if (hasRole(user.role, 'admin')) {
-        account.append(navLink('🛡️', 'nav.admin', pagePath('admin.html')));
-        // Коли з'явиться журнал:
-        // account.append(navLink('📜', 'nav.logs', pagePath('logs.html')));
-    }
-
-    const logout = navLink('🚪', 'nav.logout', '#');
-    logout.addEventListener('click', (e) => {
-        e.preventDefault();
-        logoutUser();
-    });
-    account.append(logout);
-}
-
-// Дані користувача з сервера: ім'я, роль, аватар
-async function loadNavUser() {
-    if (!localStorage.getItem('token')) return; // гість — нічого не завантажуємо
-
-    try {
-        const response = await fetch(`${API_BASE_URL}/me`, { headers: authHeaders() });
-
-        if (response.status === 401) {
-            // Токен застарів — тепер ми гість
-            localStorage.removeItem('token');
-            fillNavAccount(null);
-            return;
-        }
-        if (!response.ok) return;
-
-        const user = await readJson(response);
-        fillNavAccount(user);
-
-        const avatar = /** @type {HTMLImageElement | null} */ (document.getElementById('navAvatar'));
-        if (avatar && user.avatar_url) {
-            avatar.src = `${API_BASE_URL}${user.avatar_url}`;
-        }
-    } catch (error) {
-        console.error('Помилка завантаження користувача для панелі', error);
-    }
-}
-
-// Створює кнопку-аватар, затемнення і саму панель
-function renderNavPanel() {
-    // ── Кнопка-аватар (вгорі праворуч) ──
-    const toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.className = 'nav-toggle';
-    toggle.title = 'Menu';
-
-    const avatar = document.createElement('img');
-    avatar.id = 'navAvatar';
-    avatar.src = DEFAULT_AVATAR;
-    avatar.alt = '';
-    toggle.append(avatar);
-
-    // ── Затемнення фону (клік по ньому закриває панель) ──
-    const overlay = document.createElement('div');
-    overlay.id = 'navOverlay';
-    overlay.className = 'nav-overlay';
-
-    // ── Панель ──
-    const panel = document.createElement('nav');
-    panel.id = 'navPanel';
-    panel.className = 'nav-panel';
-
-    panel.append(navLink('🏠', 'nav.main', homePath()));
-
-    // Сервери
-    panel.append(navTitle('nav.servers'));
-    panel.append(navGroup('📊', 'nav.stats', serverLinks('stats.html')))
-
-    // Акаунт (вміст заповнює fillNavAccount)
-    panel.append(navTitle('nav.account'));
-    const account = document.createElement('div');
-    account.id = 'navAccount';
-    panel.append(account);
-
-    document.body.append(overlay, panel, toggle);
-
-    // ── Події ──
-    toggle.addEventListener('click', () => setNavOpen(!panel.classList.contains('open')));
-    overlay.addEventListener('click', () => setNavOpen(false));
-    document.addEventListener('keydown' , (e) => {
-        if (e.key === 'Escape') setNavOpen(false);
-    });
-
-    // Поки чекаємо на сервер: є токен — показуємо профіль і вихід, немає — вхід
-    fillNavAccount(localStorage.getItem('token') ? { role : 'user' } : null);
-    loadNavUser();
-}
-
+// Фарбує крапку за поточним статусом і ставить підказку
 
 // ═══════════════════════════════════════
 //     7. ЗАПУСК ПІСЛЯ ЗАВАНТАЖЕННЯ СТОРІНКИ
