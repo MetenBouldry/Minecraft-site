@@ -302,12 +302,12 @@ const DEFAULT_AVATAR = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/20
 const IS_SUB_PAGE = window.location.pathname.includes('/pages');
 
 // Шлях до сторінки з /pages звідусіль: pagePath('login.html')
-function pagePath (file) {
+function pagePath(file) {
     return IS_SUB_PAGE ? file : `pages/${file}`; 
 }
 
 // Шлях до головної звідусіль
-function homePath () {
+function homePath() {
     return IS_SUB_PAGE ? '../index.html' : 'index.html';
 }
 
@@ -330,7 +330,7 @@ const SERVER_PAGES =[
 ];
 
 // Як часто перевіряти статус серверів (мілісекунди)
-const STATUS_INTERVAL =30000;
+const STATUS_INTERVAL = 30000;
 
 // ── Стан панелі ──
 let navUser = null;                     // користувач з /api/me (null — гість)
@@ -355,7 +355,7 @@ function canSee(item) {
 function i18nSpan(key) {
     const span = document.createElement('span');
     span.dataset.i18n = key;
-    span.textContent = t(key);
+    span.textContent = t(key, '');
     return span;
 }
 
@@ -445,6 +445,277 @@ function statusDot(serverId) {
 }
 
 // Фарбує крапку за поточним статусом і ставить підказку
+
+function paintDot(dot) {
+    const state = serverStatus[dot.dataset.server] || 'checking';
+    dot.classList.remove('online', 'offline', 'checking');
+    if (state !== 'unknown') dot.classList.add(state);
+    dot.title = t(`status.${state}`, state);
+}
+
+// Перефарбувати всі крапки (після перевірки або зміни мови)
+function paintAllDots() {
+    document.querySelectorAll('.status-icon[data-server]').forEach(paintDot);
+}
+
+// Перевіряє статус одного сервера (GET /api/status/{id})
+async function checkServerStatus(serverId) {
+    try {
+        const response = await fetch(`${API_BASE_URL}/status/${serverId}`);
+        if (!response.ok) {
+            serverStatus[serverId] = 'unknown';
+            return;
+        }
+        const data = await readJson(response);
+        serverStatus[serverId] = data.online ? 'online' : 'offline';
+    } catch (error) {
+        console.error('Помилка перевірки статусу', error);
+        serverStatus[serverId] = 'unknown';
+    }
+}
+
+// Перевіряє всі сервери одночасно і перефарбовує крапки
+async function checkAllStatuses()  {
+    if (document.hidden) return; // вкладка прихована — не навантажуємо сервер
+    await Promise.all(MC_SERVERS.map(server => checkServerStatus(server.id)));
+    paintAllDots();
+}
+
+// ── Меню: звичайний режим ──
+function buildMainMenu() {
+    const items = /** @type {HTMLElement[]} */ ([navLink('🏠', 'nav.main', homePath())]);
+
+    // Сервери: клік перемикає панель у режим сервера (сторінка не перезавантажується)
+    const servers = MC_SERVERS.map(server => {
+        const btn = navAction(server.icon, server.key, () => {
+            navServerId = server.id;
+            renderNavMenu();
+        });
+        btn.classList.add('nav-server-btn');
+        btn.append(statusDot(server.id));
+        return btn;
+    });
+    items.push(navGroup('🖥️', 'nav-servers', servers));
+
+    if(!navUser) {
+        // Гість
+        items.push(
+            navLink('🔑', 'nav.login', pagePath('login.html')),
+            navLink('📝', 'nav.register', pagePath('register.html'))
+        );
+        return items;
+    }
+
+    // Профіль: кожна вкладка — окремий пункт
+    items.push(navGroup('👤', 'nav.profile', [
+        navLink('📝', 'profile.general',  pagePath('profile.html#tab-general')),
+        navLink('🔒', 'profile.security', pagePath('profile.html#tab-security')),
+        navLink('🖼️', 'profile.avatar',   pagePath('profile.html#tab-avatar'))
+    ]));
+
+    // Адмінка — адмін і вище (справжню перевірку однаково робить сервер)
+    if (hasRole(navUser.role, 'admin')) {
+        items.push(navGroup('🛡️', 'nav.admin', [
+            navLink('👥', 'nav.users', pagePath('admin.html'))
+        ]));
+    }
+
+    // Сторінка власника (поки в роботі)
+    const ownerItem = { role: 'owner', wip: true };
+    if (canSee(ownerItem)) {
+        const owner = navLink('👑', 'naw.owner', pagePath('owner.html'));
+        owner.append(wipBadge());
+        items.push(owner);
+    }
+
+    items.push(navAction('🚪', 'nav.logout', logoutUser));
+    return items;
+}
+
+// ── Меню: режим сервера ──
+
+function buildServerMenu(server) {
+    const items = /** @type {HTMLElement[]} */ ([
+        navLink('🏠', 'nav.main',homePath()),
+        navAction('←', 'nav.back', () => {
+            navServerId = null;
+            renderNavMenu();
+        })
+    ]);
+
+    // Заголовок: який сервер вибрано
+    const head = document.createElement('div');
+    head.className = 'nav-srver-head';
+    head.append(navIcon(server.icon), i18nSpan(server.key), statusDot(server.id));
+    items.push(head);
+
+    // Сторінки сервера — лише ті, які цьому користувачу можна бачити
+    SERVER_PAGES.filter(canSee).forEach(item => {
+        const link = navLink(item.icon, item.key, pagePath(`${item.page}?server=${server.id}`));
+        if (item.wip) link.append(wipBadge());
+        items.push(link);
+    });
+
+    if (navUser) {
+        items.push(navAction('🚪', 'nav.logout', logoutUser));
+    }
+    return items;
+}
+
+// Перемальовує меню відповідно до стану (користувач, режим)
+function renderNavMenu() {
+    const menu = document.getElementById('navMenu');
+    if (!menu) return;
+
+    const server = MC_SERVERS.find(s => s.id === navServerId);
+    menu.replaceChildren(...(server ? buildServerMenu(server) : buildMainMenu()));
+}
+
+// ── Верх панелі: аватар та ім'я ──
+
+function fillNavProfile() {
+    const link = /** @type {HTMLAnchorElement | null} */ (document.getElementById('navProfile'));
+    const avatar = /** @type {HTMLImageElement | null} */ (document.getElementById('navAvatar'));
+    const name = document.getElementById('navName');
+
+    // Клік по аватару: гість — на вхід, інакше — у профіль
+    if (link) {
+        link.href = pagePath(navUser) ? 'profile.html' : 'login.html'
+    }
+
+    if (avatar) {
+        avatar.src = navUser && navUser.avatar_url
+        ? `${API_BASE_URL}${navUser.avatar_url}`
+        : DEFAULT_AVATAR
+    }
+
+    if (name) {
+        if (navUser) {
+            delete name.dataset.i18n;                       // ім'я не перекладається
+            name.textContent = displayName(navUser) || '';  // поки не завантажилось — порожньо
+        } else {
+            name.dataset.i18n = 'nav,guest';
+            name.textContent = t('nav.guest', '');
+        }
+    }
+}
+
+// ── Користувач ──
+
+// Вихід з акаунта
+function logoutUser() {
+    localStorage.removeItem('token');
+    window.location.href = homePath();
+}
+
+// Дані користувача з сервера: ім'я, роль, аватар
+async function loadNavUser() {
+    if (!localStorage.getItem('token')) return; // гість — нічого не завантажуємо
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/me` ,{ headers: authHeaders() });
+
+        if (response.status === 401) {
+            // Токен застарів — тепер ми гість
+            localStorage.removeItem('token');
+            navUser = null;
+        } else if (response.ok) {
+            navUser = await readJson(response);
+        } else {
+            return;
+        }
+
+        fillNavProfile();
+        renderNavMenu();
+    } catch (error) {
+        console.error('Помилка завантаження користувача для панелі', error);
+    }
+}
+
+// ── Відкрити / закрити (телефон) ──
+
+function setNavOpen (open) {
+    document.getElementById('navPanel')?.classList.toggle('open', open);
+    document.getElementById('navOverlay')?.classList.toggle('show', open);
+}
+
+// ── Створення панелі ──
+
+function renderNavPanel() {
+    // Кнопка ☰ (видно лише на телефоні)
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'nav-toggle';
+    toggle.textContent = '☰';
+    toggle.title = 'Menu';
+
+    // Затемнення фону (телефон; клік по ньому закриває панель)
+    const overlay = document.createElement('div');
+    overlay.id = 'navOverlay';
+    overlay.className = 'nav-overlay';
+
+    // Панель
+    const panel = document.createElement('nav');
+    panel.id = 'navPanel';
+    panel.className = 'nav-panel';
+
+    // Верх: великий аватар та ім'я
+    const profile = document.createElement('a');
+    profile.id = 'navProfile';
+    profile.className = 'nav-profile';
+
+    const avatar = document.createElement('img');
+    avatar.id = 'navAvatar';
+    avatar.className = 'nav-avatar';
+
+    const name = document.createElement('div');
+    name.id = 'navName';
+    name.className = 'nav-name';
+
+    profile.append(avatar, name);
+
+    // Меню (вміст малює renderNavMenu)
+    const menu = document.createElement('div');
+    menu.id = 'navMenu';
+    name.className = 'nav-menu';
+
+    panel.append(profile, menu);
+    document.body.append(overlay, panel, toggle);
+    document.body.classList.add('has-panel'); // звільнити місце під панель (CSS)
+
+    // ── Події ──
+    toggle.addEventListener('click', () => setNavOpen(!panel.classList.contains('open')));
+    overlay.addEventListener('click', () => setNavOpen(false));
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setNavOpen(false);
+    });
+
+    // Змінилась лише #вкладка (сторінка не перезавантажується) — оновити підсвічування
+    window.addEventListener('hashchange', () => {
+        renderNavMenu();
+        setNavOpen(false);
+    });
+
+    // Змінилась мова — оновити підказки на крапках статусу
+    document.addEventListener('languagechange', paintAllDots);
+
+    // ── Початковий стан ──
+    // Ми на сторінці сервера (?server=...) — одразу режим сервера
+    const urlServer = new URLSearchParams(window.location.search).get('server');
+    if (MC_SERVERS.some(s => s.id === urlServer)) {
+        navServerId = urlServer;
+    }
+
+    // Поки чекаємо на сервер: є токен — «просто користувач» без імені
+    navUser = localStorage.getItem('token') ? { role: 'user' } : null;
+    fillNavProfile();
+    renderNavMenu();
+    loadNavUser();
+
+    // Статус серверів: одразу і далі кожні 30 секунд
+    checkAllStatuses();
+    setInterval(checkAllStatuses, STATUS_INTERVAL);
+}
 
 // ═══════════════════════════════════════
 //     7. ЗАПУСК ПІСЛЯ ЗАВАНТАЖЕННЯ СТОРІНКИ

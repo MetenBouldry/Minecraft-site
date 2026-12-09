@@ -12,15 +12,19 @@
 
     "nav": {
         "main": "Головна",
+        "back": "Назад",
         "login": "Вхід",
         "register": "Реєстрація",
         "logout": "Вихід",
         "profile": "Мій профіль",
         "servers": "Сервери",
-        "account": "Акаунт",
+        "guest": "Гість",
+        "users": "Користувачі",
         "admin": "Адмінка",
-        "logs": "Журнал",
-        "slot_empty": "Вільний слот"
+        "owner": "Власник",
+        "stats": "Статистика",
+        "console": "Консоль",
+        "map": "Карта"   
     },
 
     "status": {
@@ -28,7 +32,7 @@
         "offline": "Офлайн",
         "unknown": "Статус недоступний",
         "checking": "Перевірка..."
-},
+    },
 
     "index": {
         "title": "TerraFirmaGreg",

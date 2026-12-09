@@ -13,14 +13,18 @@
     "nav": {
         "main": "Main",
         "login": "Login",
+        "back": "Back",
         "register": "Register",
         "logout": "Logout",
         "profile": "My profile",
         "servers": "Servers",
-        "account": "Account",
-        "admin": "Admin panel",
-        "logs": "Logs",
-        "slot_empty": "Empty slot"
+        "guest": "Guest",
+        "users": "Users",
+        "admin": "Admin",
+        "owner": "Owner",
+        "stats": "Statistics",
+        "console": "Console",
+        "map": "Map"
     },
 
     "status": {

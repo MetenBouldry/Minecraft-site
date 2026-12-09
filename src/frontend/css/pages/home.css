@@ -1,20 +1,3 @@
 /* ═══════════════════════════════════════════════════════════
    HOME.CSS — головна сторінка
    ═══════════════════════════════════════════════════════════ */
-
-.server-info {
-    margin: 0 0 10px 0;
-    display: flex;
-    align-items: center;
-    gap: 8px; /* Відстань між кружечком і текстом */
-    font-size: 20px;
-}
-
-#server-tfg { color: darkred; } /* Колір тексту для першого сервера */
-#server-vanilla { color: white; } /* Колір тексту для другого сервера */
-
-@media (max-width: 768px) {
-    .server-info {
-        font-size: 17px;
-    }
-}

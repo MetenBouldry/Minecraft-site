@@ -11,7 +11,7 @@
 .lang-switch {
     position: fixed; /* Фіксується на екрані, не рухається при скролі */
     top: 8px;
-    right: 75px;
+    right: 25px;
     z-index: 110; /* Поверх інших елементів */
 }
 

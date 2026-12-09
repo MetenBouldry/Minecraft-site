@@ -1,56 +1,20 @@
 /* ═══════════════════════════════════════════════════════════
-   LAYOUT.CSS — каркас сторінки: шапка, кнопка «Назад»
-   (на етапі навігації сюди додамо праву панель)
+   LAYOUT.CSS — каркас сторінки: бічна панель ліворуч
    ═══════════════════════════════════════════════════════════ */
 
+:root {
+    --nav-width: 250px; /* Ширина панелі — одна на весь сайт */
+}
+
+/* Сторінка з панеллю: вміст зсувається вправо, фон лишається на весь екран */
+body.has-nav {
+    padding-left: var(--nav-width);
+    box-sizing: border-box;
+}
 
 /* ═══════════════════════════════════════ */
-/*      НАВІГАЦІЙНА ПАНЕЛЬ (праворуч)      */
+/*      ПАНЕЛЬ                             */
 /* ═══════════════════════════════════════ */
-
-/* Кнопка-аватар вгорі праворуч */
-.nav-toggle {
-    position: fixed;
-    top: 8px;
-    right: 25px;
-    z-index: 130;                   /* Над панеллю — щоб нею ж і закрити */
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    border: 2px solid var(--accent);
-    border-radius: 50%;             /* Кругла */
-    background: var(--bg-panel);
-    overflow: hidden;               /* Картинка не вилазить за коло */
-    cursor: pointer;
-    transition: transform 0.2s;
-}
-
-.nav-toggle:hover {
-    transform: scale(1.08);  /* Трохи збільшується */
-}
-
-.nav-toggle img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Затемнення фону під панеллю */
-.nav-overlay {
-    position: fixed;
-    inset: 0;                       /* = top/right/bottom/left: 0 */
-    z-index: 115;
-    background: rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    visibility: hidden;             /* Невидиме і не ловить кліки */
-    transition: opacity 0.3s, visibility 0.3s;
-}
-
-.nav-overlay.show {
-    opacity: 1;
-    visibility: visible;
-}
 
 /* Сама панель — схована за правим краєм */
 .nav-panel {
@@ -59,75 +23,225 @@
     right: 0;
     bottom: 0;
     z-index: 120;
-    width: 260px;
-    padding: 70px 15px 20px;                /* Зверху — місце під кнопку-аватар */
+    width: var(--nav-width);
+    padding: 20px 12px;                /* Зверху — місце під кнопку-аватар */
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    background: var(--bg-panel-strong);
-    border-left: var(--border-soft);
     overflow-y: auto;                       /* Багато пунктів — прокрутка */
-    transform: translateX(100%);            /* Зсунута вправо на всю свою ширину */
-    transition: transform 0.3s ease;
+
+    /* Прозора: фон сторінки видно, лише трохи темніше й розмито */
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-right: var(--border-soft);
 }
 
-.nav-panel.open {
-    transform: translateX(0);
-}
+/* ── Верх: аватар та ім'я ── */
 
-/* Заголовок розділу: «Сервери», «Акаунт» */
-.nav-title {
-    margin: 15px 0 5px;
-    padding: 0 10px;
-    color: var(--text-dim);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-#navAccount {
+.nav-profile {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-}
-
-/* Пункт меню */
-.nav-link {
-    display: block;
-    padding: 10px;
-    border-radius: 10px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 10px 0 18px;
+    border-bottom: var(--border-soft);
     color: var(--text);
     text-decoration: none;
-    font-size: 15px;
-    transition: background 0.2s;
+}
+
+.nav-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;   /* Кругла */
+    border: 3px solid var(--accent);
+    object-fit: cover;
+    background: #222;
+    transition: transform 0.2s box-shadow 0.2s;
+}
+
+.nav-profile:hover
+.nav-avatar {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.nav-name {
+    min-height: 1.2em;   /* Місце не «стрибає», поки ім'я порожнє */
+    max-width: 100%;
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+    word-break: break-all;
+}
+
+/* ── Меню ── */
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* ── Пункт меню (посилання або кнопка) ── */
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: none;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s color 0.2s;
 }
 
 .nav-link:hover {
-    background: var(--bg-hover);
-}
-
-/* Поточна сторінка */
-.nav-link.active {
     background: var(--accent-bg);
     color: var(--accent-light);
 }
 
-/* Вільний слот сервера */
-.nav-slot {
-    padding: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 5px;
-    color: var(--text-dim);
-    font-size: 14px;
+/* Іконка — однакова ширина, щоб тексти стояли рівно */
+.nav-icon {
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
 }
 
-/* Ім'я користувача */
-.nav-user {
-    padding: 10px;
-    color: var(--accent-light);
+/* ── Випадаючий пункт ── */
+
+/* Стрілка праворуч; відкрито — повертається вниз */
+.nav-group-head::after {
+    content: '›';
+    margin-left: auto;          /* Притискає стрілку до правого краю */
+    font-size: 18px;
+    line-height: 1;
+    transition: transform 0.2s;
+}
+
+.nav-group.open
+.nav-group-head::after {
+    transform: rotate(90deg);
+}
+
+/* Вкладені пункти: зсув і тонка лінія зліва (як у Cloudflare) */
+.nav-sub {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    margin: 2px 0 6px 21px;
+    padding-left: 8px;
+    border-left: var(--border);
+}
+
+.nav-group.open
+.nav-sub {
+    display: flex;
+}
+
+/* ── Сервери: крапка статусу і стрілка праворуч ── */
+.nav-link .status-icon,
+.nav-server-head .status-icon {
+    margin-left: auto;  /* Притискає крапку до правого краю */
+    margin-right: 0;    /* У components.css є відступ справа — тут не треба */
+    flex-shrink: 0;
+}
+
+.nav-server::after {
+    content: '›';
+    margin-left: 8px;
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* Заголовок вибраного сервера (режим сервера) */
+.nav-server-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 6px;
+    padding: 8px 12px;
+    border-bottom: var(--border-soft);
+    color: var(--text);
     font-weight: bold;
-    word-break: break-all;
+}
+
+/* Позначка «в роботі» 🚧 */
+.nav-wip {
+    margin-left: auto;
+    font-size: 12px;
+}
+
+/* ── Кнопка ☰ і затемнення — лише для телефона ── */
+.nav-toggle {
+    display: none;
+}
+
+.nav-overlay {
+    display: none;
+}
+
+/* ═══════════════════════════════════════ */
+/*          ТЕЛЕФОН                        */
+/* ═══════════════════════════════════════ */
+
+@media (max-width: 768px) {
+    /* Панель більше не займає місце — вміст на всю ширину */
+    body.has-nav {
+        padding-left: 0;
+    }
+
+    /* Панель схована за лівим краєм і виїжджає по кнопці ☰ */
+    .nav-panel {
+        width: 80%;
+        max-width: 300px;
+        background: rgba(0, 0, 0, 0.85);    /* Над текстом — темніша, щоб читалось */
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .nav-panel.open {
+        transform: translateX(0);
+    }
+
+    .nav-toggle {
+        display: block;
+        position: fixed;
+        top: 8px;
+        left: 15px;
+        z-index: 130;
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 50%;
+        background: var(--bg-panel);
+        color: var(--text);
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    .nav-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 115;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s visibility 0.3s;
+    }
+
+    .nav-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
 }
 
 /* ═══════════════════════════════════════ */
