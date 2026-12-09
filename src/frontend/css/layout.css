@@ -16,11 +16,11 @@ body.has-nav {
 /*      ПАНЕЛЬ                             */
 /* ═══════════════════════════════════════ */
 
-/* Сама панель — схована за правим краєм */
+/* Сама панель — ліворуч */
 .nav-panel {
     position: fixed;
     top: 0;
-    right: 0;
+    left: 0;
     bottom: 0;
     z-index: 120;
     width: var(--nav-width);
@@ -58,7 +58,7 @@ body.has-nav {
     border: 3px solid var(--accent);
     object-fit: cover;
     background: #222;
-    transition: transform 0.2s box-shadow 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .nav-profile:hover
@@ -100,7 +100,12 @@ body.has-nav {
     text-align: left;
     text-decoration: none;
     cursor: pointer;
-    transition: background 0.2s color 0.2s;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-link.active {
+    background: var(--accent-bg);
+    color: var(--accent-light);
 }
 
 .nav-link:hover {
@@ -154,7 +159,7 @@ body.has-nav {
     flex-shrink: 0;
 }
 
-.nav-server::after {
+.nav-server-btn::after {
     content: '›';
     margin-left: 8px;
     font-size: 16px;
@@ -235,56 +240,11 @@ body.has-nav {
         background: rgba(0, 0, 0, 0.5);
         opacity: 0;
         visibility: hidden;
-        transition: opacity 0.3s visibility 0.3s;
+        transition: opacity 0.3s, visibility 0.3s;
     }
 
     .nav-overlay.show {
         opacity: 1;
         visibility: visible;
-    }
-}
-
-/* ═══════════════════════════════════════ */
-/*          КНОПКА «НАЗАД»                 */
-/* ═══════════════════════════════════════ */
-
-.back-link {
-    position: fixed;
-    top: 8px;
-    left: 25px;
-    z-index: 110;
-    background: var(--bg-panel);
-    color: var(--text);
-    text-decoration: none;
-    padding: 6px 15px;
-    border-radius: 20px;
-    font-size: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    transition: background 0.3s;
-}
-
-.back-link:hover {
-    background: rgba(0, 0, 0, 0.9);
-}
-
-/* ═══════════════════════════════════════ */
-/*          ТЕЛЕФОН                        */
-/* ═══════════════════════════════════════ */
-
-@media (max-width: 768px) {
-    
-    /* Панель на телефоні — ширша, але не на весь екран */
-    .nav-panel {
-        width: 80%;
-        max-width: 300px;
-    }
-    
-    /* Кнопка назад в мобільних */
-    .back-link {
-        top: 70px;
-        left: 15px;
-        font-size: 12px;
-        padding: 4px 10px;
-        z-index: 90;
     }
 }

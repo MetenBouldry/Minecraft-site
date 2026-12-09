@@ -324,9 +324,9 @@ const MC_SERVERS = [
 // role — мінімальна роль (null — усім, навіть гостям)
 // wip  — сторінка ще в роботі: бачить лише власник (з позначкою 🚧)
 const SERVER_PAGES =[
-    { icon: '📊', key: 'nav.stats',   pages: 'stats.html',   role: 'null',      wip: true},
-    { icon: '💻', key: 'nav.console', pages: 'console.html', role: 'moderator', wip: true},
-    { icon: '🗺️', key: 'nav.map',     pages: 'map.html',     role: 'null',      wip: true}
+    { icon: '📊', key: 'nav.stats',   page: 'stats.html',   role: null,        wip: true},
+    { icon: '💻', key: 'nav.console', page: 'console.html', role: 'moderator', wip: true},
+    { icon: '🗺️', key: 'nav.map',     page: 'map.html',     role: null,        wip: true}
 ];
 
 // Як часто перевіряти статус серверів (мілісекунди)
@@ -545,7 +545,7 @@ function buildServerMenu(server) {
 
     // Заголовок: який сервер вибрано
     const head = document.createElement('div');
-    head.className = 'nav-srver-head';
+    head.className = 'nav-server-head';
     head.append(navIcon(server.icon), i18nSpan(server.key), statusDot(server.id));
     items.push(head);
 
@@ -580,7 +580,7 @@ function fillNavProfile() {
 
     // Клік по аватару: гість — на вхід, інакше — у профіль
     if (link) {
-        link.href = pagePath(navUser) ? 'profile.html' : 'login.html'
+        link.href = pagePath(navUser ? 'profile.html' : 'login.html');
     }
 
     if (avatar) {
@@ -594,7 +594,7 @@ function fillNavProfile() {
             delete name.dataset.i18n;                       // ім'я не перекладається
             name.textContent = displayName(navUser) || '';  // поки не завантажилось — порожньо
         } else {
-            name.dataset.i18n = 'nav,guest';
+            name.dataset.i18n = 'nav.guest';
             name.textContent = t('nav.guest', '');
         }
     }
@@ -667,6 +667,7 @@ function renderNavPanel() {
     const avatar = document.createElement('img');
     avatar.id = 'navAvatar';
     avatar.className = 'nav-avatar';
+    avatar.alt = '';
 
     const name = document.createElement('div');
     name.id = 'navName';
@@ -677,11 +678,11 @@ function renderNavPanel() {
     // Меню (вміст малює renderNavMenu)
     const menu = document.createElement('div');
     menu.id = 'navMenu';
-    name.className = 'nav-menu';
+    menu.className = 'nav-menu';
 
     panel.append(profile, menu);
     document.body.append(overlay, panel, toggle);
-    document.body.classList.add('has-panel'); // звільнити місце під панель (CSS)
+    document.body.classList.add('has-nav'); // звільнити місце під панель (CSS)
 
     // ── Події ──
     toggle.addEventListener('click', () => setNavOpen(!panel.classList.contains('open')));
