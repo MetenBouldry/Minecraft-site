@@ -109,8 +109,8 @@ body.has-nav {
 }
 
 .nav-link:hover {
-    background: var(--accent-bg);
-    color: var(--accent-light);
+    background: var(--bg-hover);
+    color: var(--text);
 }
 
 /* Іконка — однакова ширина, щоб тексти стояли рівно */
