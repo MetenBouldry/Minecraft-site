@@ -73,7 +73,7 @@ function openTabFromHash() {
 // Вкладка з адреси. Немає або невідома — «Загальні», і записуємо її в адресу
 function initTabs() {
     // Адреса змінилась (пункт у панелі, «Назад» у браузері
-    window.addEventListener('haschange', openTabFromHash);
+    window.addEventListener('hashchange', openTabFromHash);
 
     // Перша вкладка — з адреси
     openTabFromHash();
@@ -148,6 +148,10 @@ async function saveGeneral(e) {
     if (user) {
         showToast(t('alert.settings_saved', 'Дані успішно оновлено!'), 'success');
         fillProfile(user);
+
+        // Нове ім'я — одразу і в бічній панелі (navUser і fillNavProfile — з core.js)
+        navUser = user;
+        fillNavProfile();
     }
 }
 
@@ -157,7 +161,7 @@ async function changePassword(e) {
 
     const payload = {
         current_password: getInputValue('currentPassword'),
-        new_password: getInputValue('nemPassword')
+        new_password: getInputValue('newPassword')
     };
 
     const user = await updateMe(payload, t('alert.change_password_error', 'Помилка зміни пароля'));
