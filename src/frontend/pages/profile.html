@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="uk">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,96 +15,72 @@
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/pages/profile.css">
 </head>
+
 <body>
 
 <div class="content"> <!-- Контейнер, в якому лежить контент сторінки(текст) -->
     <div class="lang-switch" id="langSwitcher"></div> <!-- Додавання шторки -->
     
     <!-- ═══════ ПРОФІЛЬ ═══════ -->
-    <!-- ГОЛОВНИЙ КОНТЕЙНЕР ПРОФІЛЮ -->
-    <div class="profile-container">
-
-        <!-- Бічна панель: аватар, ім'я, вкладки -->
-        <aside class="profile-sidebar">
-            <div class="user-brief">
-                <img id="sidebarAvatar" alt="" class="avatar-preview">
-                <h2 id="sidebarUsername" data-i18n="profile.loading"></h2>
+    <!-- Вкладку вибирає адреса: #tab-general / #tab-security / #tab-avatar -->
+    <div id="tab-general" class="tab-pane">
+        <h3 data-i18n="profile.info0"></h3>
+        <form id="generalForm">
+            <div class="form-group">
+                <label for="profileUsername" data-i18n="profile.username"></label>
+                <input type="text" id="profileUsername" name="username" autocomplete="username" minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" required>
+                <small class="form-hit" data-i18n="reg.user_hit"></small>
             </div>
 
-            <nav class="profile-nav">
-                <button class="nav-btn active" data-tab="tab-general">📝 <span data-i18n="profile.general"></span></button>
-                <button class="nav-btn" data-tab="tab-security">🔒 <span data-i18n="profile.security"></span></button>
-                <button class="nav-btn" data-tab="tab-avatar">🖼️ <span data-i18n="profile.avatar"></span></button>
-                <button class="nav-btn" id="adminTabBtn" data-tab="tab-admin" style="display: none;">🛡️ <span data-i18n="admin.admin"></span></button>
-            </nav>
-        </aside>
-
-        <!-- Вміст вкладок -->
-        <main class="profile-content">
-
-            <!-- Вкладка 1: Загальні -->
-            <div id="tab-general" class="tab-pane active">
-                <h3 data-i18n="profile.info0"></h3>
-                <form id="generalForm">
-                    <div class="form-group">
-                        <label for="profileUsername" data-i18n="profile.username"></label>
-                        <input type="text" id="profileUsername" name="username" autocomplete="username" minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" required>
-                        <small class="form-hint" data-i18n="reg.user_hint"></small>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="profileNickname" data-i18n="profile.nickname"></label>
-                        <input type="text" id="profileNickname" name="nickname" maxlength="20" required>
-                        <small class="form-hint" data-i18n="profile.nickname_hint"></small>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="profileEmail" data-i18n="profile.email"></label>
-                        <input type="text" id="profileEmail" name="email" autocomplete="email" required>
-                    </div>
-                    <button type="submit" class="btn-primary" data-i18n="profile.save_change"></button>
-                </form>
+            <div class="form-group">
+                <label for="profileNickname" data-i18n="profile.nickname"></label>
+                <input type="text" id="profileNickname" name="nickname" maxlength="20">
+                <small class="form-hit" data-i18n="profile.nickname_hit"></small>
+            </div>
+            
+            <div class="form-group">
+                <label for="profileEmail" data-i18n="profile.email"></label>
+                <input type="email" id="profileEmail" name="email" autocomplete="email" required>
             </div>
 
-            <!-- Вкладка 2: Безпека -->
-            <div id="tab-security" class="tab-pane">
-                <h3 data-i18n="reset.change"></h3>
-                <form id="securityForm">
-                    <div class="form-group">
-                        <label for="currentPassword" data-i18n="profile.current_password"></label>
-                        <div class="password-wrapper">
-                            <input type="password" id="currentPassword" name="current_password" required>
-                            <span class="toggle-password" onclick="togglePassword('currentPassword', this)">👁️</span>
-                        </div>
-                    </div>
+            <button type="submit" class="btn-primery" data-i18n="profile.save_change"></button>
+        </form>
+    </div>
 
-                    <div class="form-group">
-                        <label for="newPassword" data-i18n="reset.new_password"></label>
-                        <div class="password-wrapper">
-                            <input type="password" id="newPassword" name="new_password" autocomplete="new-password" minlength="8" maxlength="128" required>
-                            <span class="toggle-password" onclick="togglePassword('newPassword', this)">👁️</span>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn-primary" data-i18n="reset.change"></button>
-                </form>
-            </div>
-
-            <!-- Вкладка 3: Аватар -->
-            <div id="tab-avatar" class="tab-pane">
-                <h3 data-i18n="profile.change_avatar"></h3>
-                <div class="avatar-upload-area">
-                    <img id="mainAvatar" alt="" class="avatar-large">
-
-                    <br>
-                    <input type="file" id="avatarInput" accept=".jpg,.jpeg,.png,.webp" hidden>
-                    <button type="button" class="btn-primary" onclick="document.getElementById('avatarInput').click()" data-i18n="profile.file"></button>
+    <!-- Вкладка 2: Безпека -->
+     <div id="tab-security" class="tab-pane">
+        <h3 data-i18n="reset.change"></h3>
+        <form id="securityForm">
+            <div class="form-group">
+                <label for="currentPassword" data-i18n="profile.current_password"></label>
+                <div class="password-wraper">
+                    <input type="password" id="currentPassword" name="current_password" autocomplete="current-password" required>
+                    <span class="toggle-password" onclick="togglePassword('currentPassword', this)">👁️</span>
                 </div>
             </div>
-        </main>
-    </div>
-</div>
 
+            <div class="form-group">
+                <label for="newPassword" data-i18n="profile.new_password"></label>
+                <div class="password-wrapper">
+                    <input type="password" id="newPassword" name="new_password" autocomplete="new-password" minlength="8" maxlength="128" required>
+                    <span class="toggle-password" onclick="togglePassword('currentPassword', this)">👁️</span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primery" data-i18n="reset.change"></button> 
+        </form>
+     </div>
+
+     <!-- Вкладка 3: Аватар -->
+      <div id="tab-avatar" class="tab-pane">
+        <h3 data-i18n="profile.change_avatar"></h3>
+        <div class="avatar-upload-area">
+            <img id="mainAvatar" alt="" class="avatar-large">
+            <input type="file" id="avatarInput" accept=".jpg,.jpeg,.png,.webp" hidden>
+            <button type="button" class="btn-primary" onclick="document.getElementById('avatarInput').click()" data-i18n="profile.file"></button>
+        </div>
+      </div>
+    
 <script src="../js/core.js"></script>
 <script src="../js/profile.js"></script>
 </body>

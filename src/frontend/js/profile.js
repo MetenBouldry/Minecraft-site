@@ -1,15 +1,18 @@
 // ═══════════════════════════════════════════════════════════
 //    PROFILE.JS — профіль користувача
-//    Сторінка: profile.html
-//    Потребує: core.js (API_ORIGIN, API_BASE_URL, t, showToast,
-//              getErrorMessage, getInputValue, readJson, requireToken,
-//              authHeaders, handleAccessError, hasRole, displayName)
+//    Сторінка: profile.html#tab-general | #tab-security | #tab-avatar
+//    Потребує: core.js (API_BASE_URL, DEFAULT_AVATAR, navUser, fillNavProfile,
+//              t, showToast, getErrorMessage, getInputValue, readJson,
+//              requireToken, authHeaders, handleAccessError)
 // ═══════════════════════════════════════════════════════════
 
 const profileContainer = document.querySelector('.profile-container');
 
 // Максимальний розмір аватара (так само, як на бекенді)
 const MAX_AVATAR_SIZE = 2 * 1024 * 1024;
+
+// Вкладка за замовчуванням
+const DEFAULT_TAB = 'tab-general'
 
 // ─────────────────────────────────────────────
 //  1. ЗОБРАЖЕННЯ
@@ -24,7 +27,7 @@ function avatarUrl(user, refresh = false) {
 
 // Ставить аватар в обидва місця (бічна панель і вкладка «Аватар»)
 function setAvatar(url) {
-    ['sidebarAvatar', 'mainAvatar', 'navAvatar'].forEach(id => {
+    ['mainAvatar', 'navAvatar'].forEach(id => {
         const img = /** @type {HTMLImageElement | null} */ (document.getElementById(id));
         if (img) img.src = url;
     });
@@ -41,44 +44,41 @@ function fillProfile(user) {
     setInputValue('profileUsername', user.username);
     setInputValue('profileEmail', user.email);
     setInputValue('profileNickname', user.nickname);
-
-    const sidebarName = document.getElementById('sidebarUsername');
-    if (sidebarName) sidebarName.textContent = displayName(user);
-
     setAvatar(avatarUrl(user));
+}
 
-    // Кнопка «Адмінка» — лише адміну і вище
-    const adminTabBtn = document.getElementById('adminTabBtn');
-    if (adminTabBtn) {
-        adminTabBtn.style.display = hasRole(user.role, 'admin') ? 'block' : 'none';
+// ─────────────────────────────────────────────
+//  2. ВКЛАДКИ (з адреси: profile.html#tab-security)
+// ─────────────────────────────────────────────
+
+// Відкриває вкладку за id. Повертає false, якщо такої немає
+function openTab(tabId) {
+    const target = document.getElementById(tabId);
+    if (!target || !target.classList.contains('tab-pane')) return false;
+
+    document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.toggle('active', pane === target);
+    });
+    return true;
+}
+
+// Вкладка з адреси. Немає або невідома — «Загальні», і записуємо її в адресу
+function openTabFromHash() {
+    if (!openTab(window.location.hash.slice(1))) {
+        openTab(DEFAULT_TAB);
+        history.replaceState(null, '', `#${DEFAULT_TAB}`);
     }
 }
 
-// ─────────────────────────────────────────────
-//  2. ВКЛАДКИ
-// ─────────────────────────────────────────────
-
+// Вкладка з адреси. Немає або невідома — «Загальні», і записуємо її в адресу
 function initTabs() {
-    const navButtons = document.querySelectorAll('.nav-btn');
-    const tabPanes = document.querySelectorAll('.tab-pane');
+    // Адреса змінилась (пункт у панелі, «Назад» у браузері
+    window.addEventListener('haschange', openTabFromHash);
 
-    navButtons.forEach(btn => {
-        btn.addEventListener('click', () =>{
-            // «Адмінка» — це окрема сторінка, а не вкладка
-            if (btn.id === 'adminTabBtn') {
-                window.location.href = 'admin.html';
-                return;
-            }
-
-            navButtons.forEach(b => b.classList.remove('active'));
-            tabPanes.forEach(pane => pane.classList.remove('active'));
-
-            btn.classList.add('active');
-            const target =document.getElementById(btn.getAttribute('data-tab'));
-            if (target) target.classList.add('active');
-        });
-    });
+    // Перша вкладка — з адреси
+    openTabFromHash();
 }
+
 
 // ─────────────────────────────────────────────
 //  3. ЗАВАНТАЖЕННЯ ПРОФІЛЮ
