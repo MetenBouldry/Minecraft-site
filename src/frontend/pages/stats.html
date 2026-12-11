@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang = 'uk'>
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title.stats"></title>
+
+    <!-- Іконка вкладки -->
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+    <!-- Стилі: спільні → сторінки -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages/stats.css">
+</head>
+
+<body class="page-dark">
+
+<div class="content">
+    <!-- Перемикач мов (створюється в core.js) -->
+    <div class="lang-switch" id="langSwitcher"></div>
+
+    <!-- ═══════ СТАТИСТИКА ═══════ -->
+    <main class="stats-page" id="statsPage">
+        <!-- Назву сервера ставить stats.js -->
+        <h1 id="statsServer"></h1>
+        <p class="stat-subtitles" data-i18n="stats.title"></p>
+
+        <!-- Повідомлення: «немає гравців», помилка -->
+        <p class="stats-message" id="statsMessage" hidden></p>
+
+        <div id="statsContent">
+            <!-- Вибір гравця -->
+            <div class="stats-player">
+                <label for="playerSelect" data-i18n="stats.player"></label>
+                <select id="playerSelect" class="select"></select>
+            </div>
+
+            <h2 class="stats-name" id="playerName"></h2>
+
+            <!-- data-field — назва поля з API; значення ставить stats.js -->
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stats-label">⏱️ <span data-i18n="stats.play_time"></span></div>
+                    <div class="stats-value">
+                        <span data-field="play_time_hours">-</span>
+                        <span class="stat-unit" data-i18n="stats.unit_hours"></span>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-label">⚔️ <span data-i18n="stats.mob_kills"></span></div>
+                    <div class="stat-value"><span data-field="mob_kills"></span></div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-label">💀 <span data-i18n="stats.death"></span></div>
+                    <div class="stat-value"><span data-field="death"></span></div>
+                </div>
+
+                <div class="stat">
+                    <div class="stats-label">🚶 <span data-i18n="stats.walk"></span></div>
+                    <div class="stats-value">
+                        <span data-field="walk_km">-</span>
+                        <span class="stat-unit" data-i18n="stats.unit_km"></span>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-label">🦘 <span data-i18n="stats.jumps"></span></div>
+                    <div class="stat-value"><span data-field="jumps"></span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="../js/core.js"></script>
+<script src="../js/stats.js"></script>
+</body>
+</html>

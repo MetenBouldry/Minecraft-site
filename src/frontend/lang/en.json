@@ -7,7 +7,8 @@
         "profile": "Profile",
         "register": "Register",
         "settings": "Settings",
-        "title": "TerraFirmaGreg"
+        "title": "TerraFirmaGreg",
+        "stats": "Stats"
     },
 
     "nav": {
@@ -108,6 +109,20 @@
         "email": "Email",
         "new_password": "New password (leave empty to keep current)" ,
         "avatar": "Avatar"     
+    },
+
+    "stats": {
+        "title": "Player statistics",
+        "player": "Player:",
+        "play_time": "Play time",
+        "mob_kills": "Mobs killed",
+        "deaths": "Deaths",
+        "walk": "Walked",
+        "jumps": "Jumps",
+        "unit_hours": "h",
+        "unit_km": "km",
+        "not_found": "Statistics unavailable",
+        "no_players": "Nobody has played on this server yet"
     },
 
     "roles": {

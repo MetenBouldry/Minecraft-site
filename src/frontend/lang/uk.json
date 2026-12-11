@@ -7,7 +7,8 @@
         "profile": "Профіль",
         "register": "Реєстрація",
         "settings": "Налаштування",
-        "title": "TerraFirmaGreg"
+        "title": "TerraFirmaGreg",
+        "stats": "Статистика"
     },
 
     "nav": {
@@ -108,6 +109,20 @@
         "email": "Email",
         "new_password": "Новий пароль (залиште поле порожнім, щоб зберегти поточний пароль)" ,
         "avatar": "Аватар"     
+    },
+
+    "stats": {
+        "title": "Статистика гравців",
+        "player": "Гравець:",
+        "play_time": "Час у грі",
+        "mob_kills": "Вбито мобів",
+        "deaths": "Смерті",
+        "walk": "Пройдено",
+        "jumps": "Стрибки",
+        "unit_hours": "год",
+        "unit_km": "км",
+        "not_found": "Статистика недоступна",
+        "no_players": "На цьому сервері ще ніхто не грав"
     },
 
     "roles": {

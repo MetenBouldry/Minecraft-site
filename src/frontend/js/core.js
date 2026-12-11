@@ -324,7 +324,7 @@ const MC_SERVERS = [
 // role — мінімальна роль (null — усім, навіть гостям)
 // wip  — сторінка ще в роботі: бачить лише власник (з позначкою 🚧)
 const SERVER_PAGES =[
-    { icon: '📊', key: 'nav.stats',   page: 'stats.html',   role: null,        wip: true},
+    { icon: '📊', key: 'nav.stats',   page: 'stats.html',   role: null,},
     { icon: '💻', key: 'nav.console', page: 'console.html', role: 'moderator', wip: true},
     { icon: '🗺️', key: 'nav.map',     page: 'map.html',     role: null,        wip: true}
 ];
