@@ -27,7 +27,7 @@
     <main class="stats-page" id="statsPage">
         <!-- Назву сервера ставить stats.js -->
         <h1 id="statsServer"></h1>
-        <p class="stat-subtitles" data-i18n="stats.title"></p>
+        <p class="stat-subtitle" data-i18n="stats.title"></p>
 
         <!-- Повідомлення: «немає гравців», помилка -->
         <p class="stats-message" id="statsMessage" hidden></p>
@@ -44,32 +44,32 @@
             <!-- data-field — назва поля з API; значення ставить stats.js -->
             <div class="stats-grid">
                 <div class="stat">
-                    <div class="stats-label">⏱️ <span data-i18n="stats.play_time"></span></div>
-                    <div class="stats-value">
+                    <div class="stat-label">⏱️ <span data-i18n="stats.play_time"></span></div>
+                    <div class="stat-value">
                         <span data-field="play_time_hours">-</span>
                         <span class="stat-unit" data-i18n="stats.unit_hours"></span>
                     </div>
                 </div>
 
-                <div class="stats">
+                <div class="stat">
                     <div class="stat-label">⚔️ <span data-i18n="stats.mob_kills"></span></div>
                     <div class="stat-value"><span data-field="mob_kills"></span></div>
                 </div>
 
-                <div class="stats">
+                <div class="stat">
                     <div class="stat-label">💀 <span data-i18n="stats.death"></span></div>
-                    <div class="stat-value"><span data-field="death"></span></div>
+                    <div class="stat-value"><span data-field="deaths"></span></div>
                 </div>
 
                 <div class="stat">
-                    <div class="stats-label">🚶 <span data-i18n="stats.walk"></span></div>
-                    <div class="stats-value">
+                    <div class="stat-label">🚶 <span data-i18n="stats.walk"></span></div>
+                    <div class="stat-value">
                         <span data-field="walk_km">-</span>
                         <span class="stat-unit" data-i18n="stats.unit_km"></span>
                     </div>
                 </div>
 
-                <div class="stats">
+                <div class="stat">
                     <div class="stat-label">🦘 <span data-i18n="stats.jumps"></span></div>
                     <div class="stat-value"><span data-field="jumps"></span></div>
                 </div>

@@ -39,10 +39,10 @@ function decodeText(el, finalText, delay = 0) {
     function frame(now) {
         // progress: 0 → нічого не розшифровано, 1 → усе
         const progress = Math.max(0, Math.min((now - start) / DECODE_DURATION, 1));
-        const revealed = Math.floor(progress * finalText.lenght);
+        const revealed = Math.floor(progress * finalText.length);
 
         let text = finalText.slice(0, revealed);
-        for (let i = revealed; i < finalText.lenght; i++) {
+        for (let i = revealed; i < finalText.length; i++) {
             text +=randomMatrixChar();
         }
         el.textContent = text;
@@ -97,7 +97,7 @@ function showPlayer(player) {
     document.querySelectorAll('#statsContent [data-field]').forEach((el, index) => {
         const field = el.getAttribute('data-field') || '';
         const value = player[field] ?? 0;
-        decodeText(el, String(value), (index + 1) * DECODE_STAGGER)
+        decodeText(el, String(value), (index + 1) * DECODE_STAGGER);
     });
 }
 
@@ -130,9 +130,9 @@ function fillPlayerSelect(selectedName) {
 //  4. ЗАВАНТАЖЕННЯ (GET /api/stats/players/{server})
 // ─────────────────────────────────────────────
 
-async function laodStats(server) {
+async function loadStats(server) {
     try {
-        const response = await fetch(`${API_BASE_URL}/stats/player/${server.id}`);
+        const response = await fetch(`${API_BASE_URL}/stats/players/${server.id}`);
     if (!response.ok) {
         showStatsMessage('stats.not_found', 'Статистика недоступна');
         return;
@@ -143,6 +143,7 @@ async function laodStats(server) {
 
     if (players.length === 0) {
         showStatsMessage('stats.no_players', 'Ще ніхто не грав');
+        return;
     }
 
     // Гравець з адреси, а якщо його немає — перший (найбільше годин у грі)
@@ -150,6 +151,7 @@ async function laodStats(server) {
     const player = players.find(p => p.name === wanted) || players[0];
 
     fillPlayerSelect(player.name);
+    showPlayer(player);
     } catch (error) {
         console.error('Помилка завантаження статистики', error);
         showStatsMessage('alert.connection_error', 'Помилка з\'єднання з сервером');
@@ -170,9 +172,9 @@ function initStats() {
         serverName.textContent = t(server.key, server.id);
     }
 
-    document.getElementById('[playerSelect')?.addEventListener('change', onPlayerChange);
+    document.getElementById('playerSelect')?.addEventListener('change', onPlayerChange);
 
-    laodStats(server);
+    loadStats(server);
 }
 
 if (statsPage) {
