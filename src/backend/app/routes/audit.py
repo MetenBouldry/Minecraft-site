@@ -35,4 +35,4 @@ def get_audit_log(
             AuditLog.details.ilike(pattern),
         ))
 
-    return list(db.execute(query.limit(limit).offset(offset)).scalar().all())
+    return list(db.execute(query.limit(limit).offset(offset)).scalars().all())

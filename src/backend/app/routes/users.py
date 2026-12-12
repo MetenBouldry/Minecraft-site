@@ -152,6 +152,7 @@ def  update_user_role(
     old_role = user.role
     user.role = role
     log_action(db, current_admin, "role_change", target=user.username, details=f"{old_role} -> {role}")
+    db.commit()
     db.refresh(user)
     return user
     

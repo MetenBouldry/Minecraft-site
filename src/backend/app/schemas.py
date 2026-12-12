@@ -53,3 +53,5 @@ class AuditLogResponse(BaseModel):
     action:str
     target: str | None = None
     details: str | None = None
+
+    model_config = ConfigDict(from_attributes=True)

@@ -28,7 +28,7 @@ def test_role_change_is_logged(client, users, user_id):
     assert entry["username"] == "t_admin"
     assert entry["role"] == "admin"
     assert entry["target"] == "audit_target"
-    assert entry["details"] == "user → moderator"
+    assert entry["details"] == "user -> moderator"
 
 
 def test_denied_change_is_not_logged(client, users, user_id):

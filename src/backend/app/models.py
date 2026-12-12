@@ -21,23 +21,23 @@ class User(Base):
     reset_token: Mapped[str | None] = mapped_column(String, nullable=True)
     reset_token_expiry: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
-    class AuditLog(Base):
-        """Журнал дій адмінів, модераторів і власника: хто, коли, що, над ким."""
-        __tablename__ = "audit_log"
+class AuditLog(Base):
+    """Журнал дій адмінів, модераторів і власника: хто, коли, що, над ким."""
+    __tablename__ = "audit_log"
 
-        id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
-        # Час дії (UTC)
-        created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC), index=True)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    # Час дії (UTC)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC), index=True)
 
-        # ХТО. Ім'я і роль — знімок на момент дії: запис не зміниться,
-        # навіть якщо людину перейменують або видалять
-        user_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
-        username: Mapped[str] = mapped_column(String)
-        role: Mapped[str] = mapped_column(String)
+    # ХТО. Ім'я і роль — знімок на момент дії: запис не зміниться,
+    # навіть якщо людину перейменують або видалять
+    user_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    username: Mapped[str] = mapped_column(String)
+    role: Mapped[str] = mapped_column(String)
 
-        # ЩО: "role_change", "user_delete", "console", "console_denied", "chat"
-        actions: Mapped[str] = mapped_column(String, index=True)
-        # НАД КИМ / ЧИМ: логін користувача або назва сервера
-        target: Mapped[str | None] = mapped_column(String, nullable=True)
-        # ПОДРОБИЦІ: "user → moderator", "kick Steve"
-        details: Mapped[str | None] = mapped_column(String, nullable=True)
+    # ЩО: "role_change", "user_delete", "console", "console_denied", "chat"
+    action: Mapped[str] = mapped_column(String, index=True)
+    # НАД КИМ / ЧИМ: логін користувача або назва сервера
+    target: Mapped[str | None] = mapped_column(String, nullable=True)
+    # ПОДРОБИЦІ: "user → moderator", "kick Steve"
+    details: Mapped[str | None] = mapped_column(String, nullable=True)
