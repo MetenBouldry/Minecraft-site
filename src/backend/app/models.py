@@ -1,5 +1,4 @@
 from datetime import UTC, datetime
-from typing import Optional
 
 from sqlalchemy import DateTime, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
@@ -15,12 +14,12 @@ class User(Base):
     email: Mapped[str] = mapped_column(String, unique=True, index=True)
     hashed_password: Mapped[str] = mapped_column(String)
     role: Mapped[str] = mapped_column(String, default='user')
-    avatar_url: Mapped[Optional[str]] = mapped_column(String, nullable=True)
-    nickname: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    avatar_url: Mapped[str | None] = mapped_column(String, nullable=True)
+    nickname: Mapped[str | None] = mapped_column(String, nullable=True)
 
      # Токен та час його життя
-    reset_token: Mapped[Optional[str]] = mapped_column(String, nullable=True)
-    reset_token_expiry: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    reset_token: Mapped[str | None] = mapped_column(String, nullable=True)
+    reset_token_expiry: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     class AuditLog(Base):
         """Журнал дій адмінів, модераторів і власника: хто, коли, що, над ким."""

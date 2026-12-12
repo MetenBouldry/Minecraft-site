@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from ..audit import log_action
 from ..auth import (
     get_current_admin,
     get_current_owner,
@@ -148,10 +149,12 @@ def  update_user_role(
     if role_level(role) >= my_level:
         raise HTTPException(status_code=403, detail="Не можна видати роль, рівну або вищу за свою")
 
+    old_role = user.role
     user.role = role
-    db.commit()
+    log_action(db, current_admin, "role_change", target=user.username, details=f"{old_role} -> {role}")
     db.refresh(user)
     return user
+    
 
 # 6. Видалити користувача (Тільки Owner)
 @router.delete("/users/{user_id}")
@@ -180,6 +183,7 @@ def delete_user(
         if os.path.exists(old_path):
             os.remove(old_path)
 
+    log_action(db, current_owner, "user_delete", target=user.username)
     db.delete(user)
     db.commit()
     return {"message": "Користувача успішно видалено"}

@@ -2,6 +2,7 @@ import os
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
+
 # noinspection protected-member
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
@@ -11,7 +12,7 @@ from .database import engine
 from .limiter import limiter
 from .migrate import run_migrations
 from .models import Base
-from .routes import auth, logs, console, server, stats, users
+from .routes import audit, auth, console, logs, server, stats, users
 
 # ═══════ ВИКЛИК МІГРАЦІЇ ═══════
 run_migrations()
@@ -55,6 +56,7 @@ app.include_router(server.router, prefix="/api", tags=["Server"])
 app.include_router(stats.router, prefix="/api", tags=["Stats"])
 app.include_router(logs.router, prefix="/api", tags=["Logs"])
 app.include_router(console.router, prefix="/api", tags=["Console"])
+app.include_router(audit.router, prefix="/api", tags=["Audit"])
 
 @app.get("/")
 def root():
