@@ -12,7 +12,9 @@ env:
 
 jobs:
   build:
-    runs-on: self-hosted
+    # збірка на серверах GitHub (Безоплатно для публічних)
+    # На сервер образ потрапляє через watchtower
+    runs-on: ubuntu-latest
     permissions:
       contents: write
       packages: write
@@ -61,8 +63,3 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: docker-info.txt
-
-      - name: Trigger Portainer Redeploy
-        if: success()
-        run: |
-          curl -X POST "${{ secrets.PORTAINER_WEBHOOK}}"

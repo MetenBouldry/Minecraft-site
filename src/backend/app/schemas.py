@@ -1,11 +1,15 @@
-from pydantic import BaseModel, EmailStr, Field, ConfigDict
-from typing import Optional, Annotated
+from datetime import datetime
+from typing import Annotated
+
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 UsernameType = Annotated[str,Field(min_length=3, max_length=20, pattern="^[a-zA-Z0-9_]+$")]
 PasswordType = Annotated[str, Field(min_length=8, max_length=128)]
+NicknameType = Annotated[str, Field(max_length=20)]
 
 class UserCreate(BaseModel):
     username: UsernameType
+    nickname: NicknameType | None = None
     email: EmailStr
     password: PasswordType
 
@@ -16,9 +20,10 @@ class UserLogin(BaseModel):
 class UserResponse(BaseModel):
     id: int
     username: str
+    nickname: str | None = None
     email: str
     role: str
-    avatar_url: Optional[str] = None
+    avatar_url: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -27,14 +32,26 @@ class Token(BaseModel):
     token_type: str
 
 class ProfileUpdate(BaseModel):
-    username: Optional[UsernameType] = None
-    email: Optional[EmailStr] = None
-    current_password: Optional[str] = None
-    new_password: Optional[PasswordType] = None
+    username: UsernameType | None = None
+    nickname: NicknameType | None = None
+    email: EmailStr | None = None
+    current_password: str | None = None
+    new_password: PasswordType | None = None
 
 class PasswordResetRequest(BaseModel):
     email: EmailStr
 
 class PasswordResetConfirm(BaseModel):
     token: str
-    PasswordType: str
+    new_password: PasswordType
+
+class AuditLogResponse(BaseModel):
+    id: int
+    created_at: datetime
+    username: str
+    role: str
+    action:str
+    target: str | None = None
+    details: str | None = None
+
+    model_config = ConfigDict(from_attributes=True)

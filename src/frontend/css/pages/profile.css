@@ -1,0 +1,60 @@
+/* ═══════════════════════════════════════════════════════════
+   PROFILE.CSS — сторінка профілю
+   Картка — це .panel з components.css; тут лише вкладки й аватар
+   ═══════════════════════════════════════════════════════════ */
+
+   /* ═══════════════════════════════════════════════════════════
+   PROFILE.CSS — сторінка профілю
+   Картка — це .panel з components.css; тут лише вкладки й аватар
+   ═══════════════════════════════════════════════════════════ */
+   .profile-container h3 {
+    margin: 0 0 22px;
+    padding-bottom: 12px;
+    border-bottom: var(--border-soft);
+    color: var(--text);
+    font-size: 22px;
+    letter-spacing: 1px;
+   }
+
+   /* Видно лише активну вкладку */
+   .tab-pane {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;  /* Плавна поява (base.css) */
+   }
+
+   .tab-pane.active {
+    display: block;
+   }
+
+/* ═══════════════════════════════════════ */
+/*          АВАТАР                         */
+/* ═══════════════════════════════════════ */
+.avatar-upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.avatar-large {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    object-fit: cover;
+    background: #222;
+}
+
+/* ═══════════════════════════════════════ */
+/*          ТЕЛЕФОН                        */
+/* ═══════════════════════════════════════ */
+@media (max-width: 768px) {
+    .profile-container h3 {
+        font-size: 18px;
+    }
+
+    .avatar-large {
+        width: 120px;
+        height: 120px;
+    }
+}

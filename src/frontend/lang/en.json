@@ -7,15 +7,32 @@
         "profile": "Profile",
         "register": "Register",
         "settings": "Settings",
-        "title": "TerraFirmaGreg"
+        "title": "TerraFirmaGreg",
+        "stats": "Stats"
     },
 
     "nav": {
         "main": "Main",
         "login": "Login",
+        "back": "Back",
         "register": "Register",
         "logout": "Logout",
-        "profile": "My profile"
+        "profile": "My profile",
+        "servers": "Servers",
+        "guest": "Guest",
+        "users": "Users",
+        "admin": "Admin",
+        "owner": "Owner",
+        "stats": "Statistics",
+        "console": "Console",
+        "map": "Map"
+    },
+
+    "status": {
+        "online": "Online",
+        "offline": "Offline",
+        "unknown": "Status unavailable",
+        "checking": "Checking..."
     },
 
     "index": {
@@ -32,7 +49,8 @@
         "role": "Role",
         "actions": "Actions",
         "admin": "Admin",
-        "user": "Username"
+        "user": "Username",
+        "confirm_role": "Change role"
     },
 
     "reset": {
@@ -43,20 +61,22 @@
         "forgot": "Forgot a password?",
         "new_password": "New password",
         "change": "Change password",
-        "message": "GRUUUUUUT"
+        "message": "The token has been created! Check the server logs."
     },
 
     "login": {
-        "title": "Title",
+        "title": "Login in account",
         "user": "Username",
         "password": "Password",
         "no_account": "No account?",
         "register": "Register",
-        "submit": "Submit"
+        "submit": "Login"
     },
 
     "profile": {
         "username": "Username",
+        "nickname": "Nickname",
+        "nickname_hint": "How others will see you. Empty — your login is shown",
         "email": "Email",
         "save_change": "Save change",
         "download": "Download",
@@ -73,9 +93,10 @@
     "reg": {
         "title": "Register",
         "user": "Username",
+        "user_hint": "3–20 characters: letters, digits, _",
         "email":"Your email",
         "password": "Your password",
-        "submit": "Submit",
+        "submit": "Register",
         "login": "Login",
         "has_account": "Already have an account?"
     },
@@ -90,24 +111,48 @@
         "avatar": "Avatar"     
     },
 
+    "stats": {
+        "title": "Player statistics",
+        "player": "Player:",
+        "play_time": "Play time",
+        "mob_kills": "Mobs killed",
+        "deaths": "Deaths",
+        "walk": "Walked",
+        "jumps": "Jumps",
+        "unit_hours": "h",
+        "unit_km": "km",
+        "not_found": "Statistics unavailable",
+        "no_players": "Nobody has played on this server yet"
+    },
+
+    "roles": {
+        "user": "User",
+        "moderator": "Moderator",
+        "admin": "Administrator",
+        "owner": "Owner"
+    },
+
     "alert": {
-    "reg_success": "Registration success",
-    "error": "Error",
-    "reg_error": "Registration error",
-    "unknown_error": "Unknown error",
-    "save_error": "Save error",
-    "avatar_load_error": "Avatar loading error",
-    "role_change_error": "Role change error",
-    "connection_error": "Error connecting to the server",
-    "change_password_error": "Password change error",
-    "success_password": "Your password has been successfully changed!",
-    "success_password1": "Your password has been successfully changed! You can now login.",
-    "avatar_success": "Your avatar has been successfully updated!",
-    "role_success": "The role change was successful", 
-    "login_error": "Incorrect username or password",
-    "settings_saved": "The data has been successfully updated!",
-    "big_file": "The file is too large! The maximum size is 2 MB.",
-    "access_denied": "You do not have permission to view this page."
+        "reg_success": "Registration success",
+        "error": "Error",
+        "reg_error": "Registration error",
+        "unknown_error": "Unknown error",
+        "save_error": "Save error",
+        "load_error": "Could not load profile",
+        "avatar_load_error": "Avatar loading error",
+        "role_change_error": "Role change error",
+        "connection_error": "Error connecting to the server",
+        "change_password_error": "Password change error",
+        "success_password": "Your password has been successfully changed!",
+        "success_password1": "Your password has been successfully changed! You can now login.",
+        "avatar_success": "Your avatar has been successfully updated!",
+        "role_success": "The role change was successful", 
+        "login_error": "Incorrect username or password",
+        "settings_saved": "The data has been successfully updated!",
+        "big_file": "The file is too large! The maximum size is 2 MB.",
+        "access_denied": "You do not have permission to view this page.",
+        "too_many_requests": "Too many requests",
+        "token_created": "The token has been created! Check the Docker (Portainer) logs."
     }
 }
 

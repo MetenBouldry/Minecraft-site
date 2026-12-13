@@ -17,3 +17,11 @@ uploads/
 .git/
 .idea/
 .vscode/
+
+# Віртуальні середовища, кеші, тести — у робочому образі не потрібні
+venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+tests/
+requirements-dev.txt

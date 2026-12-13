@@ -1,0 +1,117 @@
+/* ═══════════════════════════════════════════════════════════
+   STATS.CSS — статистика гравців (чорний фон, без рамок)
+   ═══════════════════════════════════════════════════════════ */
+
+   .stats-page {
+    --matrix: #00ff41;          /* Зелений «Матриці» */
+    --matrix-dim: #008f11;      /* Темніший — для одиниць і світіння */
+
+    max-width: 900px;
+    margin: 0 auto;
+   }
+
+   /* Підзаголовок під назвою сервера */
+   .stats-subtitle {
+    margin: -15px 0 30px;
+    text-align: center;
+    color: var(--matrix-dim);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+   }
+
+   .stats-message {
+    margin-top: 40px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 18px;
+   }
+
+/* ═══════════════════════════════════════ */
+/*          ВИБІР ГРАВЦЯ                   */
+/* ═══════════════════════════════════════ */
+.stats-player {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    color: var(--text-muted);
+}
+
+.stats-player .select {
+    min-width: 200px;
+    padding: 8px 12px;
+    font-size: 15px;
+}
+
+/* Пункти списку — темні (інакше Windows показує білі) */
+.stats-player .select option {
+    background: #111;
+    color: var(--text);
+}
+
+/* Ім'я гравця — зелене, світиться */
+.stats-name {
+    min-height: 1.2em; 
+    margin: 0 0 40px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: var(--matrix);
+    text-shadow: 0 0 10px var(--matrix);
+}
+
+/* ═══════════════════════════════════════ */
+/*          ПОКАЗНИКИ                      */
+/* ═══════════════════════════════════════ */
+
+/* Сітка: скільки влізе в ряд, кожен не вужчий за 160px */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 35px 20px;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-label {
+    margin-top: 8px;
+    color: var(--text-dim);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-family: var(--font-mono);
+    font-size: 34px;
+    color: var(--matrix);
+    text-shadow: 0 0 8px var(--matrix-dim);
+    white-space: nowrap;   /* Число й одиниця — в одному рядку */
+}
+
+.stat-unit {
+    font-size: 16px;
+    color: var(--matrix-dim);
+    text-shadow: none;
+}
+
+/* ═══════════════════════════════════════ */
+/*          ТЕЛЕФОН                        */
+/* ═══════════════════════════════════════ */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-value {
+        font-size: 26px;
+    }
+
+    .stats-name {
+        font-size: 24px;
+    }
+}
