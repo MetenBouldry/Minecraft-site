@@ -40,7 +40,7 @@ class ConsoleCommand(BaseModel):
     command: str = Field(..., min_length=1, max_length=256)
 
 class ChatMessage(BaseModel):
-    command: str =Field(..., min_length=1, max_length=150)
+    message: str = Field(..., min_length=1, max_length=150)
 
 # ═══════ ДОПОМІЖНІ ФУНКЦІЇ ═══════
 def get_host_or_404(server_name: str) -> str:
@@ -80,7 +80,7 @@ def run_rcon(host: str, command: str) -> str:
 
 # ═══════ 1. КОНСОЛЬ ═══════
 @router.post("/console/{server_name}")
-@limiter.limit("30/minute")
+@limiter.limit("30/minute")  # pyright: ignore[reportUnknownMemberType, reportUntypedFunctionDecorator]
 def run_command(
     request: Request,
     server_name: str,
@@ -114,7 +114,7 @@ def run_command(
 
 # ═══════ 2. ЧАТ (повідомлення від імені сайту) ═══════
 @router.post("/chat/{server_name}")
-@limiter.limit("20/minute")
+@limiter.limit("20/minute")  # pyright: ignore[reportUnknownMemberType, reportUntypedFunctionDecorator]
 def send_chat(
     request: Request,
     server_name: str,
