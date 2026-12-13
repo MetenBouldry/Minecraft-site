@@ -138,7 +138,7 @@ def send_chat(
         "",
         {"text": "[Сайт] ", "color": "aqua"},
         {"text": name, "color": "yellow"},
-        {"text": f" : {message}", "color": "white"},
+        {"text": f": {message}", "color": "white"},
     ])
 
     log_action(db, current_user, "chat", target=server_name, details=message)
