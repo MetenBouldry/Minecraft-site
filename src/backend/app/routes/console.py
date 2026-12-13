@@ -49,3 +49,22 @@ def get_host_or_404(server_name: str) -> str:
     if not host:
         raise HTTPException(status_code=404, detail="Сервер не знайдено")
     return host
+
+def command_name_of(command: str) -> str:
+     """Назва команди: "minecraft:Kick Steve" → "kick".
+
+    Префікс "minecraft:" прибираємо: інакше "minecraft:stop"
+    обійшов би перевірку списків.
+    """
+     name = command.split()[0].lower()
+     return name.removeprefix("minecraft:")
+
+def is_allowed(role: str, command_name: str) -> bool:
+    """Чи може ця роль виконати цю команду."""
+    if role == "owner":
+        return True
+    if role == "admin":
+        return command_name not in OWNER_ONLY_COMMANDS
+    if role == "moderator":
+        return command_name in MODERATOR_COMMANDS
+    return False
