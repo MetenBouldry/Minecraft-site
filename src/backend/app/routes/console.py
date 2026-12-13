@@ -68,3 +68,14 @@ def is_allowed(role: str, command_name: str) -> bool:
     if role == "moderator":
         return command_name in MODERATOR_COMMANDS
     return False
+
+def run_rcon(host: str, command: str) -> str:
+    """Відправляє команду через RCON. Помилки → зрозумілі HTTP-відповіді."""
+    try:
+        return send_command(host, command)
+    except RconError as e:
+        raise HTTPException(status_code=502, detail=str(e)) from e
+    except OSError as e:
+        raise HTTPException(status_code=503, detail="Сервер недоступний") from e
+
+
