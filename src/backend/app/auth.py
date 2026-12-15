@@ -40,19 +40,19 @@ def create_access_token(data: dict[str, Any], expires_delta: timedelta | None = 
     to_encode = data.copy()
     expire = datetime.now(UTC) + (expires_delta or timedelta(minutes=15))
     to_encode.update({"exp": expire})
-    return jwt.encode(to_encode, str(SECRET_KEY), algorithm=ALGORITHM)
+    return jwt.encode(to_encode, str(SECRET_KEY), algorithm=ALGORITHM)  # pyright: ignore[reportUnknownMemberType]
 
 # ═══════ ОТРИМАННЯ КОРИСТУВАЧА (SQLAlchemy 2.0) ═══════
 def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)) -> User:
     credentials_exception = HTTPException(status_code=401, detail="Invalid credentials", headers={"WWW-Authenticate": 'Bearer'})
 
     try:
-        payload = jwt.decode(token, str(SECRET_KEY), algorithms=[ALGORITHM])
+        payload = jwt.decode(token, str(SECRET_KEY), algorithms=[ALGORITHM])  # pyright: ignore[reportUnknownMemberType]
         user_id = payload.get("sub")
         if user_id is None:
             raise credentials_exception
     except InvalidTokenError:
-        raise credentials_exception
+        raise credentials_exception from None
 
     # СУЧАСНИЙ СТАНДАРТ: select() замість query()
     user = db.execute(select(User).where(User.id == int(str(user_id)))).scalar_one_or_none()
