@@ -25,6 +25,14 @@ router = APIRouter()
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 MAX_FILE_SIZE = 2 * 1024 * 1024
 
+def remove_avatar_file(avatar_url: str | None) -> None:
+    """Видаляє файл аватара з диска (якщо він є)."""
+    if not avatar_url:
+        return
+    path = avatar_url.lstrip("/")
+    if os.path.exists(path):
+        os.remove(path)
+
 # 1. Отримати дані поточного користувача
 @router.get("/me", response_model=UserResponse)
 def read_user_me(current_user: User = Depends(get_current_user)) -> User:
@@ -102,13 +110,22 @@ async def upload_avatar(
         shutil.copyfileobj(file.file, buffer) # type: ignore
 
     # Видаляємо старий аватар, якщо він був
-    if current_user.avatar_url:
-        old_path = current_user.avatar_url.lstrip("/")
-        if os.path.exists(old_path):
-            os.remove(old_path)
+    remove_avatar_file(current_user.avatar_url)
 
     # Оновлюємо БД
     current_user.avatar_url = f"/uploads/{unique_filename}"
+    db.commit()
+    db.refresh(current_user)
+    return current_user
+
+# 3.1. Видалення аватара (повертаємось до стандартного)
+@router.delete("/me/avatar", response_model=UserResponse)
+def delete_avatar(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+) -> User:
+    remove_avatar_file(current_user.avatar_url)
+    current_user.avatar_url = None
     db.commit()
     db.refresh(current_user)
     return current_user

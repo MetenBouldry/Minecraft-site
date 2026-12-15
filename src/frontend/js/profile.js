@@ -21,7 +21,7 @@ const DEFAULT_TAB = 'tab-general'
 // Повна адреса аватара (refresh = true — щоб браузер не показав стару з кешу)
 function avatarUrl(user, refresh = false) {
     if (!user.avatar_url) return DEFAULT_AVATAR;
-    const url = `${API_BASE_URL}${user.avatar_url}`;
+    const url = `${API_ORIGIN}${user.avatar_url}`;
     return refresh ? `${url}?t=${Date.now()}` : url;
 }
 
