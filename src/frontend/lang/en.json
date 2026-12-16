@@ -86,6 +86,7 @@
         "current_password": "Current password",
         "avatar": "Avatar",
         "change_avatar": "Change avatar",
+        "delete_avatar": "Delete avatar",
         "file": "Select a file",
         "info0": "General information"
     },
