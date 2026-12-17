@@ -174,7 +174,7 @@ async function loadPlayers() {
             headers: authHeaders()
         });
         const data = response.ok ? await readJson(response) : [];
-        onlinePlayers = Array.isArray(data) ? : [];
+        onlinePlayers = Array.isArray(data) ? data : [];
     } catch (error) {
         onlinePlayers = []; //сервер вимкнений — просто без підказок
     }
