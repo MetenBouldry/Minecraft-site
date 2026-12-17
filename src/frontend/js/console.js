@@ -171,7 +171,7 @@ async function loadPlayers() {
 
     try {
         const response = await fetch(`${API_BASE_URL}/console/${consoleServer.id}/players`, {
-            headers: authHeaders();
+            headers: authHeaders()
         });
         const data = response.ok ? await readJson(response) : [];
         onlinePlayers = Array.isArray(data) ? : [];
