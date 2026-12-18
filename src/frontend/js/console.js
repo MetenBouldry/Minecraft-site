@@ -24,7 +24,7 @@ const MAX_SUGGESTIONS = 8;
 
 
 // Службові рядки RCON (кожне підключення сайту) — у консолі не показуємо
-const HIDDEN_LOG = /\[RCON (Listener|Client)]/;
+const HIDDEN_LOG = /\[RCON (Listener|Client)/;
 
 // Кольори Minecraft: §a → зелений і т.д.
 const MC_COLORS = {
