@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang = 'uk'>
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title.console"></title>
+
+    <!-- Іконка вкладки -->
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+    <!-- Стилі: спільні → сторінки -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages/console.css">
+</head>
+
+<body class="page-dark">
+
+<div class="content">
+    <div class="lang-switch" id="langSwitcher"></div>
+
+    <!-- ═══════ КОНСОЛЬ ═══════ -->
+    <main class="console-page" id="consolePage">
+            <!-- Назву сервера ставить console.js -->
+             <h1 id="consoleServer"></h1>
+
+                <!-- Над консоллю: хто онлайн + кнопка «Очистити» -->
+                <div class="console-toolbar">
+                    <span id="consolePlayers"></span>
+                    <button type="button" id="clearLog" class="btn-small" data-i18n="console.clear"></button>
+                </div>
+
+                <!-- Журнал сервера (рядки додає console.js) -->
+                <div class="console-log" id="consoleLog"></div>
+
+                <!-- Рядок вводу: /команда — на сервер, текст — у чат -->
+                <form class="console-form" id="consoleForm" autocomplete="off">
+                    <span class="console-mode" id="consoleMode">&gt;</span>
+                    <div class="console-input-wrap">
+                        <input type="text" id="consoleInput" class="console-input" maxlength="256" spellcheck="false">
+                        <!-- Підказки (автодоповнення) -->
+                         <ul class="console-suggest" id="consoleSuggest" hidden></ul>
+                    </div>
+                    <button type="submit" class="btn-small" data-i18n="console.send"></button>
+                </form>
+
+                <p class="console-hint" data-i18n="console.hint"></p>
+    </main>
+</div>
+
+<script src="../js/core.js"></script>
+<script src="../js/console.js"></script>
+</body>
+</html>

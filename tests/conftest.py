@@ -9,6 +9,13 @@ import pytest
 # Окрема тимчасова тека: своя база, свій журнал — справжні дані не чіпаємо
 TMP = Path(tempfile.mkdtemp())
 
+# Бекенд створює теки data/ і uploads/ у ПОТОЧНІЙ теці.
+# Тести запускаємо з кореня репозиторію — щоб не смітити там,
+# на час імпорту переходимо в тимчасову теку
+START_DIR = Path.cwd()
+os.chdir(TMP)
+
+
 os.environ["DATABASE_URL"] = f"sqlite:///{(TMP / 'test.db').as_posix()}"
 os.environ["SECRET_KEY"] = "test-secret-key-for-pytest-only-0123456789"
 os.environ["RCON_PASSWORD"] = ""  # консоль не підключатиметься до справжнього сервера
@@ -32,10 +39,18 @@ from app.limiter import limiter  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models import User  # noqa: E402
 
+os.chdir(START_DIR)  # повертаємось: pytest шукає тести від кореня
+
 # У тестах ліміти не потрібні (інакше 5 входів за хвилину — і все)
 limiter.enabled = False
 
 PASSWORD = "testpass123"
+
+@pytest.fixture(autouse=True)
+def work_in_tmp(monkeypatch):
+    """Кожен тест працює в тимчасовій теці (аватарки пишуться в TMP/uploads)."""
+    monkeypatch.chdir(TMP)
+
 
 
 @pytest.fixture(scope="session")

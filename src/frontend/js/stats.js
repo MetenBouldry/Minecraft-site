@@ -91,7 +91,7 @@ function showStatsMessage(key, fallback) {
 // Показує статистику одного гравця
 function showPlayer(player) {
     const nameEl = document.getElementById('playerName');
-    if (nameEl) decodeText(nameEl, player.nema);
+    if (nameEl) decodeText(nameEl, player.name);
 
     // Кожен елемент з data-field="..." отримує своє значення з API
     document.querySelectorAll('#statsContent [data-field]').forEach((el, index) => {

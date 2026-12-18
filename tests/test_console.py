@@ -143,3 +143,46 @@ def test_chat_cannot_inject_command(client, users, fake_rcon):
 def test_chat_bad_message(client, users, fake_rcon, message):
     r = client.post("/api/chat/vanilla", json={"message": message}, headers=users["moderator"])
     assert r.status_code == 400
+
+# ═══════ Підказки: команди і гравці ═══════
+
+def test_commands_by_role(client, users):
+    """Кожна роль бачить у підказках лише свої команди."""
+    moderator = client.get("/api/console/commands", headers=users["moderator"]).json()
+    admin = client.get("/api/console/commands", headers=users["admin"]).json()
+    owner = client.get("/api/console/commands", headers=users["owner"]).json()
+
+    assert "kick" in moderator
+    assert "give" not in moderator
+    assert "give" in admin
+    assert "stop" not in admin
+    assert "stop" in owner
+
+
+def test_commands_user_forbidden(client, users):
+    r = client.get("/api/console/commands", headers=users["user"])
+    assert r.status_code == 403
+
+
+def test_players(client, users, monkeypatch):
+    """Імена гравців з відповіді "list" (з кольоровими кодами)."""
+    monkeypatch.setattr(
+        console_module, "send_command",
+        lambda host, command: "There are 2 of a max of 8 players online: §eSteve§r, Alex",
+    )
+    r = client.get("/api/console/vanilla/players", headers=users["moderator"])
+    assert r.status_code == 200
+    assert r.json() == ["Steve", "Alex"]
+
+
+def test_players_empty(client, users, fake_rcon):
+    r = client.get("/api/console/vanilla/players", headers=users["moderator"])
+    assert r.json() == []
+
+
+def test_players_not_logged(client, users, fake_rcon):
+    """Підказки не засмічують журнал дій."""
+    before = client.get("/api/audit", headers=users["owner"]).json()
+    client.get("/api/console/vanilla/players", headers=users["owner"])
+    after = client.get("/api/audit", headers=users["owner"]).json()
+    assert len(after) == len(before)

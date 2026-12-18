@@ -1,4 +1,5 @@
 import json
+import re
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
@@ -36,6 +37,22 @@ MODERATOR_COMMANDS = {
     "list", "say", "tell", "msg", "w","kick",
 }
 
+# Команди для підказок у консолі (автодоповнення).
+# Це лише підказки: виконати можна й команду, якої тут немає (якщо роль дозволяє)
+KNOWN_COMMANDS = {
+    "advancement", "ban", "ban-ip", "banlist", "clear", "deop", "difficulty",
+    "effect", "enchant", "execute", "experience", "fill", "forge", "function",
+    "gamemode", "gamerule", "give", "kick", "kill", "list", "locate", "msg",
+    "op", "pardon", "pardon-ip", "particle", "playsound", "recipe", "reload",
+    "save-all", "save-off", "save-on", "say", "seed", "setblock",
+    "setworldspawn", "spawnpoint", "spectate", "stop", "summon", "teleport",
+    "tell", "tellraw", "time", "title", "tp", "w", "weather", "whitelist",
+    "worldborder", "xp",
+}
+
+# Кольорові коди Minecraft: §a, §l...
+COLOR_CODE = re.compile(r"§.")
+
 class ConsoleCommand(BaseModel):
     command: str = Field(..., min_length=1, max_length=256)
 
@@ -68,6 +85,22 @@ def is_allowed(role: str, command_name: str) -> bool:
     if role == "moderator":
         return command_name in MODERATOR_COMMANDS
     return False
+
+def allowed_commands(role: str) -> list[str]:
+    """Команди для підказок — лише ті, які ця роль може виконати."""
+    return sorted(name for name in KNOWN_COMMANDS | MODERATOR_COMMANDS if is_allowed(role, name))
+
+def parse_player(response: str) -> list[str]:
+    """Імена з відповіді на "list".
+
+    "There are 2 of a max of 8 players online: Steve, Alex" → ["Steve", "Alex"]
+    """
+    text = COLOR_CODE.sub("", response)
+    if ":" not in text:
+        return[]
+
+    names = text.split(":", 1)[1]
+    return [name.strip() for name in names.split(",") if name.strip()]
 
 def run_rcon(host: str, command: str) -> str:
     """Відправляє команду через RCON. Помилки → зрозумілі HTTP-відповіді."""
@@ -112,7 +145,24 @@ def run_command(
     response = run_rcon(host, command)
     return {"command": command, "response": response}
 
-# ═══════ 2. ЧАТ (повідомлення від імені сайту) ═══════
+# ═══════ 2. ПІДКАЗКИ ДЛЯ КОНСОЛІ ═══════
+# Не записуємо в журнал дій: це лише читання, сторінка запитує їх сама
+@router.get("/console/commands")
+def get_commands(current_user: User = Depends(get_moderator)) -> list[str]:
+    return allowed_commands(current_user.role)
+
+@router.get("/console/{server_name}/players")
+@limiter.limit("30/minute") # pyright: ignore[reportUnknownMemberType, reportUntypedFunctionDecorator]
+def get_players(
+    request: Request,
+    server_name: str,
+    _: User = Depends(get_moderator),
+) -> list[str]:
+    host = get_host_or_404(server_name)
+    return parse_player(run_rcon(host, "list"))
+
+
+# ═══════ 3. ЧАТ (повідомлення від імені сайту) ═══════
 @router.post("/chat/{server_name}")
 @limiter.limit("20/minute")  # pyright: ignore[reportUnknownMemberType, reportUntypedFunctionDecorator]
 def send_chat(

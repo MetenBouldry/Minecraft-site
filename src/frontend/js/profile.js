@@ -21,7 +21,7 @@ const DEFAULT_TAB = 'tab-general'
 // Повна адреса аватара (refresh = true — щоб браузер не показав стару з кешу)
 function avatarUrl(user, refresh = false) {
     if (!user.avatar_url) return DEFAULT_AVATAR;
-    const url = `${API_BASE_URL}${user.avatar_url}`;
+    const url = `${API_ORIGIN}${user.avatar_url}`;
     return refresh ? `${url}?t=${Date.now()}` : url;
 }
 
@@ -31,6 +31,12 @@ function setAvatar(url) {
         const img = /** @type {HTMLImageElement | null} */ (document.getElementById(id));
         if (img) img.src = url;
     });
+}
+
+// Кнопка «Видалити» — лише коли є власний аватар
+function toggleDeleteButton(user) {
+    const btn = document.getElementById('deleteAvatarBtn');
+    if (btn) btn.hidden = !user.avatar_url;
 }
 
 // Значення в поле вводу (якщо таке поле є на сторінці)
@@ -45,6 +51,7 @@ function fillProfile(user) {
     setInputValue('profileEmail', user.email);
     setInputValue('profileNickname', user.nickname);
     setAvatar(avatarUrl(user));
+    toggleDeleteButton(user);
 }
 
 // ─────────────────────────────────────────────
@@ -204,6 +211,7 @@ async function uploadAvatar(e) {
         const data = await readJson(response);
         if (response.ok) {
             setAvatar(avatarUrl(data, true));
+            toggleDeleteButton(data);
             showToast(t('alert.avatar_success', 'Аватар успішно оновлено!'), 'success');
         } else {
             showToast(getErrorMessage(data, t('alert.avatar_load_error', 'Помилка завантаження аватара')), 'error');
@@ -214,6 +222,30 @@ async function uploadAvatar(e) {
     } finally {
         if (mainAvatar) mainAvatar.style.opacity = '1';
         input.value = ''; // щоб можна було вибрати той самий файл ще раз
+    }
+}
+
+async function deleteAvatar() {
+    if (!confirm(t('alert.avatar_delete_confirm', 'Видалити аватар?'))) return;
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/me/avatar`, {
+            method: 'DELETE',
+            headers: authHeaders()
+        });
+        if (handleAccessError(response)) return;
+
+        const data = await readJson(response);
+        if (response.ok) {
+            setAvatar(DEFAULT_AVATAR);
+            toggleDeleteButton(data);
+            showToast(t('alert.avatar_deleted', 'Аватар видалено'), 'success');
+        } else {
+            showToast(getErrorMessage(data, t('alert.unknown_error', 'Невідома помилка')), 'error');
+        }
+    } catch (error) {
+        console.error(error);
+        showToast(t('alert.connection_error', 'Помилка з\'єднання з сервером'), 'error');
     }
 }
 
@@ -229,6 +261,7 @@ function initProfile() {
     document.getElementById('generalForm')?.addEventListener('submit', saveGeneral);
     document.getElementById('securityForm')?.addEventListener('submit', changePassword);
     document.getElementById('avatarInput')?.addEventListener('change', uploadAvatar);
+    document.getElementById('deleteAvatarBtn')?.addEventListener('click', deleteAvatar);
 
     loadProfile();
 }

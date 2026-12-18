@@ -1,0 +1,5 @@
+{
+    "extraPaths": ["src/backend"],
+    "typeCheckingMode": "standard",
+    "strict": ["src/backend/app"]
+}

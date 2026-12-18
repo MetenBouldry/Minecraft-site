@@ -325,7 +325,7 @@ const MC_SERVERS = [
 // wip  — сторінка ще в роботі: бачить лише власник (з позначкою 🚧)
 const SERVER_PAGES =[
     { icon: '📊', key: 'nav.stats',   page: 'stats.html',   role: null,},
-    { icon: '💻', key: 'nav.console', page: 'console.html', role: 'moderator', wip: true},
+    { icon: '💻', key: 'nav.console', page: 'console.html', role: 'moderator'},
     { icon: '🗺️', key: 'nav.map',     page: 'map.html',     role: null,        wip: true}
 ];
 
@@ -375,12 +375,18 @@ function wipBadge() {
     return span;
 }
 
+// Шлях без ".html" і без "index": Cloudflare прибирає .html з адреси,
+// тому /pages/profile.html і /pages/profile — одна й та сама сторінка
+function cleanPath(pathname) {
+    return pathname.replace(/\.html$/, '').replace(/\/index$/, '/')
+}
+
 // Чи веде адреса на сторінку, де ми зараз.
 // Порівнюємо шлях, #вкладку і ?server= (решту, як ?lang=, ігноруємо)
 function isCurrentPage(href) {
     const url = new URL(href, window.location.href);
     const here = new URL(window.location.href);
-    return url.pathname === here.pathname
+    return cleanPath(url.pathname) === cleanPath(here.pathname)
     && url.hash === here.hash
     && url.searchParams.get('server') === here.searchParams.get('server');
 }
@@ -495,7 +501,7 @@ function buildMainMenu() {
         btn.append(statusDot(server.id));
         return btn;
     });
-    items.push(navGroup('🖥️', 'nav-servers', servers));
+    items.push(navGroup('🖥️', 'nav.servers', servers));
 
     if(!navUser) {
         // Гість
@@ -523,7 +529,7 @@ function buildMainMenu() {
     // Сторінка власника (поки в роботі)
     const ownerItem = { role: 'owner', wip: true };
     if (canSee(ownerItem)) {
-        const owner = navLink('👑', 'naw.owner', pagePath('owner.html'));
+        const owner = navLink('👑', 'nav.owner', pagePath('owner.html'));
         owner.append(wipBadge());
         items.push(owner);
     }
@@ -580,12 +586,12 @@ function fillNavProfile() {
 
     // Клік по аватару: гість — на вхід, інакше — у профіль
     if (link) {
-        link.href = pagePath(navUser ? 'profile.html' : 'login.html');
+        link.href = pagePath(navUser ? 'profile.html#tab-avatar' : 'login.html');
     }
 
     if (avatar) {
         avatar.src = navUser && navUser.avatar_url
-        ? `${API_BASE_URL}${navUser.avatar_url}`
+        ? `${API_ORIGIN}${navUser.avatar_url}`
         : DEFAULT_AVATAR
     }
 
