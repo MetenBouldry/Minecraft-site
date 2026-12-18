@@ -377,8 +377,8 @@ function wipBadge() {
 
 // Шлях без ".html" і без "index": Cloudflare прибирає .html з адреси,
 // тому /pages/profile.html і /pages/profile — одна й та сама сторінка
-function claenPath(pathname) {
-    return pathname.replace(/\.html$/, '').replace(/\.index$/, '/')
+function cleanPath(pathname) {
+    return pathname.replace(/\.html$/, '').replace(/\/index$/, '/')
 }
 
 // Чи веде адреса на сторінку, де ми зараз.
@@ -386,7 +386,7 @@ function claenPath(pathname) {
 function isCurrentPage(href) {
     const url = new URL(href, window.location.href);
     const here = new URL(window.location.href);
-    return claenPath(url.pathname) === claenPath(here.pathname)
+    return cleanPath(url.pathname) === cleanPath(here.pathname)
     && url.hash === here.hash
     && url.searchParams.get('server') === here.searchParams.get('server');
 }
@@ -591,7 +591,7 @@ function fillNavProfile() {
 
     if (avatar) {
         avatar.src = navUser && navUser.avatar_url
-        ? `${API_BASE_URL}${navUser.avatar_url}`
+        ? `${API_ORIGIN}${navUser.avatar_url}`
         : DEFAULT_AVATAR
     }
 

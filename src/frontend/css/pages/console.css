@@ -22,14 +22,14 @@
 /*          ЖУРНАЛ                         */
 /* ═══════════════════════════════════════ */
 .console-log {
-    height: calc(100hv-300px);   /* Майже весь екран */
+    height: calc(100vh-300px);   /* Майже весь екран */
     min-height: 250px;
     overflow-y: auto;
     padding: 10px 12px;
     background: #0a0a0a;
     border: var(--border-soft);
     border-radius: var(--radius);
-    font-family: Consalas, 'Courier New', monospace;
+    font-family: Consolas, 'Courier New', monospace;
     font-size: 13px;
     line-height: 1.45;
     color: #ccc;
@@ -112,7 +112,7 @@
     z-index: 10;
 }
 
-.console-suggest ls {
+.console-suggest li {
     padding: 5px 12px;
     cursor: pointer;
 }
@@ -122,7 +122,7 @@
 }
 
 /* Вибрана стрілками (після :hover — щоб перемагала) */
-.console-suggest li:active {
+.console-suggest li.active {
     background: var(--accent-bg);
     color: var(--accent-light);
 }

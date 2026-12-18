@@ -36,7 +36,7 @@ function setAvatar(url) {
 // Кнопка «Видалити» — лише коли є власний аватар
 function toggleDeleteButton(user) {
     const btn = document.getElementById('deleteAvatarBtn');
-    if (btn) btn.hidden = !user.avtar_url;
+    if (btn) btn.hidden = !user.avatar_url;
 }
 
 // Значення в поле вводу (якщо таке поле є на сторінці)
@@ -239,9 +239,9 @@ async function deleteAvatar() {
         if (response.ok) {
             setAvatar(DEFAULT_AVATAR);
             toggleDeleteButton(data);
-            showToast(t('alert.avatar_delete', 'Аватар видалено'), 'success');
+            showToast(t('alert.avatar_deleted', 'Аватар видалено'), 'success');
         } else {
-            showToast(getErrorMessage(data, t('alert.uknownw_error', 'Невідома помилка')), 'error');
+            showToast(getErrorMessage(data, t('alert.unknown_error', 'Невідома помилка')), 'error');
         }
     } catch (error) {
         console.error(error);

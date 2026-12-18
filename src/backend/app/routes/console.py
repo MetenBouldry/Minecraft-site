@@ -147,7 +147,7 @@ def run_command(
 
 # ═══════ 2. ПІДКАЗКИ ДЛЯ КОНСОЛІ ═══════
 # Не записуємо в журнал дій: це лише читання, сторінка запитує їх сама
-@router.get("/comsole/commands")
+@router.get("/console/commands")
 def get_commands(current_user: User = Depends(get_moderator)) -> list[str]:
     return allowed_commands(current_user.role)
 

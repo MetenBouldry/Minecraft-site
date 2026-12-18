@@ -17,7 +17,7 @@ const MAX_LINES = 1000;
 
 // Історія команд (↑/↓): скільки пам'ятати і де зберігати
 const HISTORY_MAX = 50;
-const HISTORY_KEY = 'consoleHistori';
+const HISTORY_KEY = 'consoleHistory';
 
 // Скільки підказок показувати
 const MAX_SUGGESTIONS = 8;
@@ -32,13 +32,14 @@ const MC_COLORS = {
 
 // ── Стан сторінки ──
 let consoleServer = null;                   // сервер з адреси (?server=)
-let logOffcet = -1;                         // звідки читати журнал далі (-1 — з кінця)
+let logOffset = -1;                         // звідки читати журнал далі (-1 — з кінця)
 let consoleCommands = [];                    // команди, доступні моїй ролі (для підказок)
 let onlinePlayers = [];                     // імена гравців онлайн (для підказок)
 let commandHistory = loadHistory();
 let historyIndex = commandHistory.length;   // = length → «нова команда»
 let suggestions = [];                        // поточні підказки: [{ label, value }]
-let suggestIndex = -1;                   // вибрана підказка (-1 — жодна)
+let suggestIndex = -1;                         // вибрана підказка (-1 — жодна)
+let logErrorShown = false;                      // «Журнал недоступний» уже показали    
 
 // Історія з localStorage (зіпсовані дані — починаємо з порожньої)
 function loadHistory() {
@@ -56,13 +57,13 @@ function loadHistory() {
 
 // Розбирає рядок з §-кодами на шматки з кольором і стилем.
 // Текст ставимо лише через textContent — HTML з журналу ніколи не виконається
-function parseColor(text) {
+function parseColors(text) {
     const fragment = document.createDocumentFragment();
     let style = { color: '', bold: false, italic: false, underline: false, strike: false };
 
     // split з дужками лишає самі коди в масиві: ["", "§a", "Привіт ", "§l", "світ"]
     text.split(/(§.)/).forEach(part => {
-        if (/(§.)/.test(part)) {
+        if (/^§.$/.test(part)) {
             const code = part[1].toLowerCase();
             if (MC_COLORS[code]) {
                 // Новий колір скидає жирність і т.д. (так працює Minecraft)
@@ -106,13 +107,13 @@ function appendLine(text, type = '') {
 
     // Користувач був унизу? Тоді після додавання прокрутимо далі.
     // Якщо він гортає вгору й читає — не заважаємо
-    const atButton = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+    const atBotton = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
 
     const div = document.createElement('div');
     div.className = 'console-line';
     const cls = type ? `console-${type}` : levelClass(text);
     if (cls) div.classList.add(cls);
-    div.append(parseColor(text));
+    div.append(parseColors(text));
     log.append(div);
 
     // Забагато рядків — прибираємо найстаріші
@@ -120,7 +121,7 @@ function appendLine(text, type = '') {
         log.firstElementChild?.remove();
     }
 
-    if (atButton) log.scrollTop = log.scrollHeight;
+    if (atBotton) log.scrollTop = log.scrollHeight;
 }
 
 // Повідомлення сторінки (перекладене)
@@ -139,7 +140,7 @@ async function pollLog() {
     }
 
     try{
-        const url = `${API_BASE_URL}/log/${consoleServer.id}/live?offcet=${logOffcet}`;
+        const url = `${API_BASE_URL}/logs/${consoleServer.id}/live?offset=${logOffset}`;
         const response = await fetch(url, { headers: authHeaders()});
         if (handleAccessError(response)) return; //перенаправлення — далі не питаємо
 
@@ -147,16 +148,18 @@ async function pollLog() {
             const data = await readJson(response);
 
             // reset: перше підключення або сервер перезапустився (новий latest.log)
-            if (data.reset && logOffcet != -1) {
+            if (data.reset && logOffset !== -1) {
                 appendSystem('console.restarted', '— Сервер перезапущено —');
             }
-            (data.lines || []).forEach(line => appendLine(line));
-            logOffcet = data.offset;
-        } else  if (logOffcet === -1) {
+            (data.lines || '').forEach(line => appendLine(line));
+            logOffset = data.offset;
+            logErrorShown = false; // журнал знову працює — наступну помилку покажемо
+        } else  if (!logErrorShown) {
             appendSystem('console.no_log', 'Журнал недоступний', 'error');
+            logErrorShown = true;
         } 
     } catch (error) {
-            console.error('Помилка журналу', 'error');
+            console.error('Помилка журналу', error);
     }
 
     // setTimeout, а не setInterval: новий запит — лише після відповіді на попередній
@@ -178,14 +181,14 @@ async function loadPlayers() {
     } catch (error) {
         onlinePlayers = []; //сервер вимкнений — просто без підказок
     }
-    showPlayer();
+    showPlayers();
 }
 
 // «Онлайн: Steve, Alex» над консоллю
 function showPlayers() {
     const el = document.getElementById('consolePlayers');
     if (!el) return;
-    const names = onlinePlayers.length ? onlinePlayers.join(', ') : t('console.nobode', 'нікого');
+    const names = onlinePlayers.length ? onlinePlayers.join(', ') : t('console.nobody', 'нікого');
     el.textContent = `${t('console.online', 'Онлайн')}: ${names}`;
 }
 
@@ -221,7 +224,7 @@ function getSuggestions(value) {
     // Перше слово — назва команди
     if (parts.length === 1) {
         return consoleCommands
-            .filter(name => name.startWith(prefix) && name != prefix)
+            .filter(name => name.startsWith(prefix) && name !== prefix)
             .slice(0, MAX_SUGGESTIONS)
             .map(name => ({ label: name, value: `/${name}` }));
     }
@@ -230,7 +233,7 @@ function getSuggestions(value) {
     if (!last) return [];
     const before = parts.slice(0, -1).join(' ');
     return onlinePlayers
-        .filter(name => name.toLowerCase().startWith(prefix) && name != last)
+        .filter(name => name.toLowerCase().startsWith(prefix) && name !== last)
         .slice(0, MAX_SUGGESTIONS)
         .map(name => ({ label: name, value: `/${before} ${name}` }));
 }
@@ -311,7 +314,7 @@ function saveToHistory(value) {
 function browseHistory(step) {
     const input = /** @type {HTMLInputElement} */ (document.getElementById('consoleInput'));
     historyIndex = Math.max(0, Math.min(historyIndex + step, commandHistory.length));
-    input.value = commandHistory[historyIndex] || []; // за кінцем історії — порожнє поле
+    input.value = commandHistory[historyIndex] || ''; // за кінцем історії — порожнє поле
     updateMode();
 }
 
@@ -341,7 +344,7 @@ async function sendCommand(command) {
     }
     // Відповідь може бути з кількох рядків
     const text = data.response || t('console.no_response', '(без відповіді)');
-    text.split('\n').forEarch(line => appendLine(line));
+    text.split('\n').forEach(line => appendLine(line));
 }
 
 async function sendChat(message) {
@@ -401,7 +404,7 @@ function onKeyDown(e) {
         suggestIndex = (suggestIndex + step + suggestions.length) % suggestions.length;
         renderSuggestions();
     } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-        e.preventDofault();
+        e.preventDefault();
         browseHistory(e.key === 'ArrowUp' ? -1 : 1);
     } else if (e.key === 'Enter' && suggestIndex >= 0) {
         e.preventDefault();
