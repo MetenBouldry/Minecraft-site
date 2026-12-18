@@ -38,6 +38,7 @@ from app.database import SessionLocal  # noqa: E402
 from app.limiter import limiter  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models import User  # noqa: E402
+
 os.chdir(START_DIR)  # повертаємось: pytest шукає тести від кореня
 
 # У тестах ліміти не потрібні (інакше 5 входів за хвилину — і все)

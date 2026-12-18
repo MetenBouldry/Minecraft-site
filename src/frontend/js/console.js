@@ -32,8 +32,10 @@ const MC_COLORS = {
 
 // ── Стан сторінки ──
 let consoleServer = null;                   // сервер з адреси (?server=)
-let logOffset = -1;                         // звідки читати журнал далі (-1 — з кінця)
-let consoleCommands = [];                    // команди, доступні моїй ролі (для підказок)
+let logOffset = -1;
+/** @type {string[]} */                         // звідки читати журнал далі (-1 — з кінця)
+let consoleCommands = [];
+/** @type {string[]} */                    // команди, доступні моїй ролі (для підказок)
 let onlinePlayers = [];                     // імена гравців онлайн (для підказок)
 let commandHistory = loadHistory();
 let historyIndex = commandHistory.length;   // = length → «нова команда»
@@ -343,6 +345,7 @@ async function sendCommand(command) {
         return;
     }
     // Відповідь може бути з кількох рядків
+    /** @type {string} */
     const text = data.response || t('console.no_response', '(без відповіді)');
     text.split('\n').forEach(line => appendLine(line));
 }
@@ -391,6 +394,7 @@ async function onSubmit(e) {
 // ─────────────────────────────────────────────
 //  8. КЛАВІШІ: Tab, ↑/↓, Enter, Esc
 // ─────────────────────────────────────────────
+/** @param {KeyboardEvent} e */
 function onKeyDown(e) {
     const hasSuggestions = suggestions.length > 0;
 
