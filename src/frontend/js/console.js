@@ -32,10 +32,10 @@ const MC_COLORS = {
 
 // ── Стан сторінки ──
 let consoleServer = null;                   // сервер з адреси (?server=)
-let logOffset = -1;
-/** @type {string[]} */                         // звідки читати журнал далі (-1 — з кінця)
-let consoleCommands = [];
-/** @type {string[]} */                    // команди, доступні моїй ролі (для підказок)
+let logOffset = -1;                         // звідки читати журнал далі (-1 — з кінця)
+/** @type {string[]} */                         
+let consoleCommands = [];                   // команди, доступні моїй ролі (для підказок)
+/** @type {string[]} */                    
 let onlinePlayers = [];                     // імена гравців онлайн (для підказок)
 let commandHistory = loadHistory();
 let historyIndex = commandHistory.length;   // = length → «нова команда»
@@ -109,7 +109,7 @@ function appendLine(text, type = '') {
 
     // Користувач був унизу? Тоді після додавання прокрутимо далі.
     // Якщо він гортає вгору й читає — не заважаємо
-    const atBotton = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+    const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
 
     const div = document.createElement('div');
     div.className = 'console-line';
@@ -123,7 +123,7 @@ function appendLine(text, type = '') {
         log.firstElementChild?.remove();
     }
 
-    if (atBotton) log.scrollTop = log.scrollHeight;
+    if (atBottom) log.scrollTop = log.scrollHeight;
 }
 
 // Повідомлення сторінки (перекладене)
@@ -153,7 +153,7 @@ async function pollLog() {
             if (data.reset && logOffset !== -1) {
                 appendSystem('console.restarted', '— Сервер перезапущено —');
             }
-            (data.lines || '').forEach(line => appendLine(line));
+            (data.lines || []).forEach(line => appendLine(line));
             logOffset = data.offset;
             logErrorShown = false; // журнал знову працює — наступну помилку покажемо
         } else  if (!logErrorShown) {
