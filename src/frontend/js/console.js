@@ -20,7 +20,7 @@ const HISTORY_MAX = 50;
 const HISTORY_KEY = 'consoleHistori';
 
 // Скільки підказок показувати
-const MAX_SUGGESTION = 8;
+const MAX_SUGGESTIONS = 8;
 
 // Кольори Minecraft: §a → зелений і т.д.
 const MC_COLORS = {
@@ -33,12 +33,12 @@ const MC_COLORS = {
 // ── Стан сторінки ──
 let consoleServer = null;                   // сервер з адреси (?server=)
 let logOffcet = -1;                         // звідки читати журнал далі (-1 — з кінця)
-let consoleCommand = [];                    // команди, доступні моїй ролі (для підказок)
+let consoleCommands = [];                    // команди, доступні моїй ролі (для підказок)
 let onlinePlayers = [];                     // імена гравців онлайн (для підказок)
 let commandHistory = loadHistory();
 let historyIndex = commandHistory.length;   // = length → «нова команда»
-let suggestion = [];                        // поточні підказки: [{ label, value }]
-let suggestionIndex = -1;                   // вибрана підказка (-1 — жодна)
+let suggestions = [];                        // поточні підказки: [{ label, value }]
+let suggestIndex = -1;                   // вибрана підказка (-1 — жодна)
 
 // Історія з localStorage (зіпсовані дані — починаємо з порожньої)
 function loadHistory() {
@@ -195,7 +195,7 @@ async function loadCommands() {
         const response = await fetch(`${API_BASE_URL}/console/commands`, { headers: authHeaders() });
         if (handleAccessError(response)) return false; // не модератор — на головну
         const data = await readJson(response);
-        consoleCommand = Array.isArray(data) ? data : [];
+        consoleCommands = Array.isArray(data) ? data : [];
         return true;
     } catch (error) {
         console.error(error);
@@ -211,3 +211,243 @@ async function loadCommands() {
 //   "/ki"         → команди:  "/kick ", "/kill "
 //   "/kick St"    → гравці:   "/kick Steve "
 //   текст без "/" → чат, підказок немає
+function getSuggestions(value) {
+    if (!value.startsWith('/')) return [];
+
+    const parts = value.slice(1).split(' ');
+    const last = parts[parts.length - 1];
+    const prefix = last.toLowerCase();
+
+    // Перше слово — назва команди
+    if (parts.length === 1) {
+        return consoleCommands
+            .filter(name => name.startWith(prefix) && name != prefix)
+            .slice(0, MAX_SUGGESTIONS)
+            .map(name => ({ label: name, value: `/${name}` }));
+    }
+
+    // Далі — аргументи: підставляємо імена гравців
+    if (!last) return [];
+    const before = parts.slice(0, -1).join(' ');
+    return onlinePlayers
+        .filter(name => name.toLowerCase().startWith(prefix) && name != last)
+        .slice(0, MAX_SUGGESTIONS)
+        .map(name => ({ label: name, value: `/${before} ${name}` }));
+}
+
+// Малює список підказок над полем
+function renderSuggestions() {
+    const list = document.getElementById('consoleSuggest');
+    if (!list) return;
+
+    list.replaceChildren(...suggestions.map((item, index) => {
+        const li = document.createElement('li');
+        li.textContent = item.label;
+        if (index === suggestIndex) li.classList.add('active');
+        // mousedown, а не click: інакше поле втратить фокус раніше
+        li.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            applySuggestion(index);
+        });
+        return li;
+    }));
+    list.hidden = suggestions.length === 0;
+}
+
+function updateSuggestions() {
+    const input = /** @type {HTMLInputElement} */ (document.getElementById('consoleInput'));
+    suggestions = getSuggestions(input.value);
+    suggestIndex = -1;
+    renderSuggestions();
+}
+
+function hideSuggestions() {
+    suggestions = [];
+    suggestIndex = -1;
+    renderSuggestions();
+}
+
+// Підставляє підказку в поле
+function applySuggestion(index) {
+    const item = suggestions[index];
+    if (!item) return;
+    const input = /** @type {HTMLInputElement} */ (document.getElementById('consoleInput'));
+    input.value = item.value;
+    input.focus();
+    updateSuggestions(); // одразу наступні підказки (наприклад, гравці)
+    updateMode();
+}
+
+// ─────────────────────────────────────────────
+//  6. РЕЖИМ (команда / чат) та ІСТОРІЯ
+// ─────────────────────────────────────────────
+
+// Значок ліворуч від поля: ">" — команда, "💬" — чат
+function updateMode() {
+    const input = /** @type {HTMLInputElement} */ (document.getElementById('consoleInput'));
+    const mode = document.getElementById('consoleMode');
+    const isCommand = input.value.startsWith('/');
+    if (mode) mode.textContent = isCommand ? '>' : '💬';
+    input.classList.toggle('is-chat', !isCommand && input.value !== '');
+}
+
+// Підказка в порожньому полі (перекладається при зміні мови)
+function setPlaceholder() {
+    const input = /** @type {HTMLInputElement | null} */ (document.getElementById('consoleInput'));
+    if (input) input.placeholder = t('console.placeholder', '/команда або повідомлення в чат');
+}
+
+function saveToHistory(value) {
+    // Однакову команду двічі поспіль не зберігаємо
+    if (commandHistory[commandHistory.length - 1] !== value) {
+        commandHistory.push(value);
+        commandHistory = commandHistory.slice(-HISTORY_MAX);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(commandHistory));
+    }
+    historyIndex = commandHistory.length;
+}
+
+// step: -1 — старіша (↑), +1 — новіша (↓)
+function browseHistory(step) {
+    const input = /** @type {HTMLInputElement} */ (document.getElementById('consoleInput'));
+    historyIndex = Math.max(0, Math.min(historyIndex + step, commandHistory.length));
+    input.value = commandHistory[historyIndex] || []; // за кінцем історії — порожнє поле
+    updateMode();
+}
+
+// ─────────────────────────────────────────────
+//  7. ВІДПРАВКА
+// ─────────────────────────────────────────────
+
+// POST з JSON; повертає { ok, data }
+async function postJson(path, body) {
+    const response = await fetch(`${API_BASE_URL}${path}`, {
+        method: 'POST',
+        headers: { ...authHeaders(), "Content-Type": 'application/json' },
+        body: JSON.stringify(body)
+    });
+    if (handleAccessError(response)) return { ok: false, data: {}, redirected: true };
+    return { ok: response.ok, data: await readJson(response) };
+}
+
+async function sendCommand(command) {
+    appendLine(`> /${command}`, 'own');
+    const { ok, data, redirected } = await postJson(`/console/${consoleServer.id}`, { command });
+    if (redirected) return;
+
+    if (!ok) {
+        appendLine(getErrorMessage(data, t('alert.unknown_error', 'Невідома помилка')), 'error');
+        return;
+    }
+    // Відповідь може бути з кількох рядків
+    const text = data.response || t('console.no_response', '(без відповіді)');
+    text.split('\n').forEarch(line => appendLine(line));
+}
+
+async function sendChat(message) {
+    const { ok, data, redirected } = await postJson(`/chat/${consoleServer.id}`, { message });
+    if (redirected) return;
+
+    if (ok) {
+        // tellraw не потрапляє в журнал сервера — показуємо самі
+        const name = navUser ? (navUser.nickname || navUser.username) : '';
+        appendLine(`[Сайт] ${name}: ${data.message}`, 'chat');
+    } else {
+        appendLine(getErrorMessage(data, t('alert.unknown_error', 'Невідома помилка')), 'error');
+    }
+}
+
+async function onSubmit(e) {
+    e.preventDefault();
+    const input = /** @type {HTMLInputElement} */ (document.getElementById('consoleInput'));
+    const button = /** @type {HTMLButtonElement | null} */ (document.querySelector('#consoleForm button'));
+    const value = input.value.trim();
+    if(!value) return;
+
+    saveToHistory(value);
+    input.value = '';
+    hideSuggestions();
+    updateMode();
+    if (button) button.disabled = true;
+
+    try {
+        if (value.startsWith('/')) {
+            await sendCommand(value.slice(1));
+        } else {
+            await sendChat(value);
+        }
+    } catch (error) {
+        console.error(error);
+        appendSystem('alert.connection_error', 'Помилка з\'єднання з сервером', 'error');
+    } finally {
+        if (button) button.disabled = false;
+        input.focus();
+    }
+}
+
+// ─────────────────────────────────────────────
+//  8. КЛАВІШІ: Tab, ↑/↓, Enter, Esc
+// ─────────────────────────────────────────────
+function onKeyDown(e) {
+    const hasSuggestions = suggestions.length > 0;
+
+    if (e.key === 'Tab' && hasSuggestions) {
+        e.preventDefault();                         // інакше фокус піде на кнопку
+        applySuggestion(Math.max(suggestIndex, 0)); // вибрана, або перша
+    } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && hasSuggestions) {
+        e.preventDefault();
+        const step = e.key === 'ArrowDown' ? 1 : -1;
+        // По колу: після останньої — знову перша
+        suggestIndex = (suggestIndex + step + suggestions.length) % suggestions.length;
+        renderSuggestions();
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDofault();
+        browseHistory(e.key === 'ArrowUp' ? -1 : 1);
+    } else if (e.key === 'Enter' && suggestIndex >= 0) {
+        e.preventDefault();
+        applySuggestion(suggestIndex);
+    } else if (e.key === 'Escape') {
+        hideSuggestions();
+    }
+}
+
+// ─────────────────────────────────────────────
+//  9. ЗАПУСК
+// ─────────────────────────────────────────────
+async function initConsole() {
+    if (!requireToken()) return;
+
+    // ?server=vanilla → сервер зі списку (невідомий → перший)
+    const id = new URLSearchParams(window.location.search). get('server');
+    consoleServer = MC_SERVERS.find(server => server.id === id ) || MC_SERVERS[0];
+
+    const title = document.getElementById('consoleServer');
+    if (title) {
+        title.dataset.i18n = consoleServer.key;
+        title.textContent = t(consoleServer.key, consoleServer.id);
+    }
+
+    // Немає прав — handleAccessError уже перенаправляє, далі нічого не робимо
+    if (!(await loadCommands())) return;
+
+    const input = document.getElementById('consoleInput');
+    input?.addEventListener('input', () =>  {updateSuggestions(); updateMode(); });
+    input?.addEventListener('keydown', onKeyDown);
+    input?.addEventListener('blur', hideSuggestions);
+    document.getElementById('consoleForm')?.addEventListener('submit', onSubmit);
+    document.getElementById('clearLog')?.addEventListener('click', () => {
+        document.getElementById('consoleLog')?.replaceChildren();
+    });
+    document.addEventListener('languagechange', () => { showPlayers(); setPlaceholder(); });
+
+    setPlaceholder();
+    updateMode();
+    pollLog();
+    loadPlayers();
+    setInterval(loadPlayers, PLAYERS_INTERVAL);
+}
+
+if (consolePage) {
+    initConsole();
+}
+

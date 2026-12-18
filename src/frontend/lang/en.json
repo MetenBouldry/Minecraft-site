@@ -8,7 +8,8 @@
         "register": "Register",
         "settings": "Settings",
         "title": "TerraFirmaGreg",
-        "stats": "Stats"
+        "stats": "Stats",
+        "console": "Console"
     },
 
     "nav": {
@@ -51,6 +52,18 @@
         "admin": "Admin",
         "user": "Username",
         "confirm_role": "Change role"
+    },
+
+    "console": {
+        "clear": "Clear",
+        "send": "Send",
+        "placeholder": "/command or chat message",
+        "hint": "/command — to the server, text without / — to chat. Tab — complete, ↑/↓ — history.",
+        "online": "Online",
+        "nobody": "nobody",
+        "no_log": "Log unavailable",
+        "no_response": "(no response)",
+        "restarted": "— Server restarted —"
     },
 
     "reset": {
@@ -153,7 +166,9 @@
         "big_file": "The file is too large! The maximum size is 2 MB.",
         "access_denied": "You do not have permission to view this page.",
         "too_many_requests": "Too many requests",
-        "token_created": "The token has been created! Check the Docker (Portainer) logs."
+        "token_created": "The token has been created! Check the Docker (Portainer) logs.",
+        "avatar_deleted": "Avatar deleted",
+        "avatar_delete_confirm": "Delete avatar?"
     }
 }
 
