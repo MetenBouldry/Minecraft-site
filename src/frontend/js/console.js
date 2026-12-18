@@ -10,7 +10,7 @@ const consolePage = document.getElementById('consolePage');
 
 // Як часто питати нові рядки журналу і список гравців (мс)
 const LOG_INTERVAL = 2000;
-const PLAYERS_INTERVAL = 15000;
+const PLAYERS_INTERVAL = 60000;
 
 // Скільки рядків тримати на екрані (старі видаляються — щоб сторінка не гальмувала)
 const MAX_LINES = 1000;
@@ -21,6 +21,10 @@ const HISTORY_KEY = 'consoleHistory';
 
 // Скільки підказок показувати
 const MAX_SUGGESTIONS = 8;
+
+
+// Службові рядки RCON (кожне підключення сайту) — у консолі не показуємо
+const HIDDEN_LOG = /\[RCON (Listener|Client)]/;
 
 // Кольори Minecraft: §a → зелений і т.д.
 const MC_COLORS = {
@@ -153,7 +157,9 @@ async function pollLog() {
             if (data.reset && logOffset !== -1) {
                 appendSystem('console.restarted', '— Сервер перезапущено —');
             }
-            (data.lines || []).forEach(line => appendLine(line));
+            (data.lines || [])
+            .filter(line => !HIDDEN_LOG.test(line))
+            .forEach(line => appendLine(line));
             logOffset = data.offset;
             logErrorShown = false; // журнал знову працює — наступну помилку покажемо
         } else  if (!logErrorShown) {
