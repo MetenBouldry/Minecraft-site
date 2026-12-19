@@ -1,4 +1,6 @@
 """Журнал дій: доступ і запис дій."""
+import app.routes.console as console_module
+from app.audit import SERVER_ACTIONS
 
 
 def _register(client, username: str) -> None:
@@ -50,3 +52,42 @@ def test_delete_is_logged_and_kept(client, users, user_id):
     # Користувача вже немає, а запис лишився
     r = client.get("/api/audit", params={"action": "user_delete"}, headers=users["owner"])
     assert any(e["target"] == "audit_deleted" and e["username"] == "t_owner" for e in r.json())
+
+    
+
+# ═══════ Фільтр «сервер / сайт» ═══════
+
+def test_scope_server_and_site(client, users, user_id, monkeypatch):
+    """scope=server — лише консоль і чат, scope=site — усе інше."""
+    monkeypatch.setattr(console_module, "send_command", lambda host, command: "")
+    client.post("/api/chat/vanilla", json={"message": "scope test"}, headers=users["owner"])
+
+    _register(client, "scope_target")
+    target = user_id("scope_target")
+    client.patch(f"/api/users/{target}/role", params={"role": "moderator"}, headers=users["owner"])
+
+    server = client.get("/api/audit", params={"scope": "server"}, headers=users["owner"]).json()
+    site = client.get("/api/audit", params={"scope": "site"}, headers=users["owner"]).json()
+
+    assert all(e["action"] in SERVER_ACTIONS for e in server)
+    assert any(e["details"] == "scope test" for e in server)
+
+    assert all(e["action"] not in SERVER_ACTIONS for e in site)
+    assert any(e["target"] == "scope_target" for e in site)
+
+
+def test_filter_by_server(client, users, monkeypatch):
+    """server=… — лише записи цього сервера."""
+    monkeypatch.setattr(console_module, "send_command", lambda host, command: "")
+    client.post("/api/chat/vanilla", json={"message": "only vanilla"}, headers=users["owner"])
+
+    r = client.get("/api/audit", params={"scope": "server", "server": "terrafirmagreg"}, headers=users["owner"])
+    assert all(e["target"] == "terrafirmagreg" for e in r.json())
+
+    r = client.get("/api/audit", params={"scope": "server", "server": "vanilla"}, headers=users["owner"])
+    assert any(e["details"] == "only vanilla" for e in r.json())
+
+
+def test_bad_scope(client, users):
+    r = client.get("/api/audit", params={"scope": "abc"}, headers=users["owner"])
+    assert r.status_code == 422

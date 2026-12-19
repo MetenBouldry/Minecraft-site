@@ -1,0 +1,89 @@
+/* ═══════════════════════════════════════════════════════════
+   OWNER.CSS — журнал дій (сторінка власника)
+   (таблиця, список, картка — у components.css)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Фільтри в один рядок (на телефоні переносяться) ── */
+.audit-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.audit-filters .select {
+    padding: 8px 10px;
+}
+
+/* hidden має ховати, навіть якщо десь задано display */
+.audit-filters [hidden] {
+    display: none;
+}
+
+.audit-search {
+    flex: 1;        /* Пошук займає все вільне місце */
+    min-width: 200px;
+    padding: 8px 12px;
+    background: var(--bg-panel);
+    color: var(--text);
+    border: var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    outline: none;
+}
+
+.audit-search:focus {
+    border-color: var(--accent);
+}
+
+/* ═══════════════════════════════════════ */
+/*          ТАБЛИЦЯ                        */
+/* ═══════════════════════════════════════ */
+.audit-time {
+    white-space: nowrap; /* Дата й час — в один рядок */
+    color: var(--text-dim);
+    font-size: 14px;
+}
+
+.audit-role {
+    color: var(--text-dim);
+}
+
+/* Команди і повідомлення — моноширинним, довгі переносяться */
+.audit-details {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 13px;
+    word-break: break-word;
+}
+
+/* ── Позначка дії: колір за назвою (клас action-… додає owner.js) ── */
+.audit-action {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    white-space: nowrap;
+    background-color: var(--bg-hover);
+}
+
+.action-console         { color: var(--color-info); }
+.action-chat            { color: #55ffff; }
+.action-role_change     { color: var(--color-warning); }
+.action-console_denied,
+.action-user_delete     { color: var(--color-offline); background: rgba(239, 68, 68, 0.15); }
+
+/* ── Під таблицею ── */
+.audit_empty {
+    margin-top: 10px;
+    text-align: center;
+    color: var(--text-dim);
+}
+
+.audit-more {
+    display: block;
+    margin: 20px auto 0;  /* По центру */
+}
+
+.audit-more[hidden] {
+    display: none;
+}

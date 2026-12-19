@@ -63,7 +63,8 @@
         "nobody": "nobody",
         "no_log": "Log unavailable",
         "no_response": "(no response)",
-        "restarted": "— Server restarted —"
+        "restarted": "— Server restarted —",
+        "download": "Download"
     },
 
     "reset": {

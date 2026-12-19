@@ -2,6 +2,9 @@ from sqlalchemy.orm import Session
 
 from .models import AuditLog, User
 
+# Дії на ігрових серверах (усі інші — дії на сайті: ролі, видалення...)
+SERVER_ACTION = ("console", "console_denied", "chat")
+
 
 def log_action(
         db: Session,
