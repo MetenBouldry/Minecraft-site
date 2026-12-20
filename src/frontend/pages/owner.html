@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang = 'uk'>
+<html lang="uk">
 
 <head>
 
@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="../css/pages/owner.css">
 </head>
 
-<body class="page-dark">
+<body>
 
 <div class="content">
     <!-- Перемикач мов (створюється в core.js) -->
@@ -38,6 +38,9 @@
 
             <!-- Видно лише при «Сервери» (пункти додає owner.js) -->
             <select id="auditServer" class="select" hidden></select>
+
+            <!-- Пункти залежать від <<де>> (додає owner.js) -->
+             <select id="auditAction" class="select"></select>
 
             <input type="search" id="auditSearch" class="audit-search" maxlength="100">
         </div>

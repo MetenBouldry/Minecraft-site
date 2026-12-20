@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
-from ..audit import SERVER_ACTION
+from ..audit import SERVER_ACTIONS
 from ..auth import get_current_owner
 from ..database import get_db
 from ..models import AuditLog, User
@@ -32,9 +32,9 @@ def get_audit_log(
     query = select(AuditLog).order_by(AuditLog.id.desc())
 
     if scope == "server":
-        query = query.where(AuditLog.action.in_(SERVER_ACTION))
+        query = query.where(AuditLog.action.in_(SERVER_ACTIONS))
     elif scope == "site":
-        query = query.where(AuditLog.action.not_in(SERVER_ACTION))
+        query = query.where(AuditLog.action.not_in(SERVER_ACTIONS))
 
     # Для дій на сервері target — це назва сервера
     if server:

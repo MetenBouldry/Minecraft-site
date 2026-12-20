@@ -4,7 +4,7 @@ import sqlite3
 # Шлях до бази даних (відносно теки app)
 DB_PATH = os.getenv("DATABASE_URL", "sqlite:///./data/app.db").replace("sqlite:///./", "")
 
-def add_column_if_not_exist(cursor, table, column, col_type):
+def add_column_if_not_exist(cursor: sqlite3.Cursor, table: str, column: str, col_type: str) -> None:
     """Перевіряє, чи існує колонка, і якщо ні — додає її."""
     cursor.execute(f"PRAGMA table_info({table})")
     columns = [info[1] for info in cursor.fetchall()]

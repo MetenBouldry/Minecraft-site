@@ -73,7 +73,7 @@
 .action-user_delete     { color: var(--color-offline); background: rgba(239, 68, 68, 0.15); }
 
 /* ── Під таблицею ── */
-.audit_empty {
+.audit-empty {
     margin-top: 10px;
     text-align: center;
     color: var(--text-dim);

@@ -424,6 +424,15 @@ function onKeyDown(e) {
     }
 }
 
+// Завантажити весь latest.log (GET /api/logs/{server}/latest.log/download)
+function downloadLatestLog() {
+    const url = `${API_BASE_URL}/logs/${consoleServer.id}/latest.log/download`;
+    downloadWithAuth(url, `${consoleServer.id} -latest.log`).catch(error => {
+        console.error(error);
+        showToast(t('alert.unknown_error', 'Невідома помилка'), 'error');
+    });
+}
+
 // ─────────────────────────────────────────────
 //  9. ЗАПУСК
 // ─────────────────────────────────────────────
@@ -448,6 +457,7 @@ async function initConsole() {
     input?.addEventListener('keydown', onKeyDown);
     input?.addEventListener('blur', hideSuggestions);
     document.getElementById('consoleForm')?.addEventListener('submit', onSubmit);
+    document.getElementById('downloadLog')?.addEventListener('click',downloadLatestLog);
     document.getElementById('clearLog')?.addEventListener('click', () => {
         document.getElementById('consoleLog')?.replaceChildren();
     });

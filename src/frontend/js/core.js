@@ -528,7 +528,7 @@ function buildMainMenu() {
 
     // Журнал дій — лише власник
     if (canSee({ role: 'owner'})) {
-        items.push(navLink('👑', 'nav.ovner', pagePath('owner.html')));
+        items.push(navLink('👑', 'nav.owner', pagePath('owner.html')));
     }
 
     items.push(navAction('🚪', 'nav.logout', logoutUser));
