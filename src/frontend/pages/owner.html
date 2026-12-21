@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title.owner"></title>
+
+    <!-- Іконка вкладки -->
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+    <!-- Стилі: спільні → сторінки -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages/owner.css">
+</head>
+
+<body>
+
+<div class="content">
+    <!-- Перемикач мов (створюється в core.js) -->
+    <div class="lang-switch" id="langSwitcher"></div>
+
+    <!-- ═══════ ЖУРНАЛ ДІЙ (лише власник) ═══════ -->
+     <div class="panel panel-wide" id="ownerPage">
+        <h1 data-i18n="owner.title"></h1>
+        <p data-i18n="owner.desc"></p>
+
+        <!-- Фільтри: де → який сервер → яка дія → пошук -->
+        <div class="audit-filters">
+            <select id="auditScope" class="select">
+                <option value="" data-i18n="owner.scope_all"></option>
+                <option value="server" data-i18n="owner.scope_server"></option>
+                <option value="site" data-i18n="owner.scope_site"></option>
+            </select>
+
+            <!-- Видно лише при «Сервери» (пункти додає owner.js) -->
+            <select id="auditServer" class="select" hidden></select>
+
+            <!-- Пункти залежать від <<де>> (додає owner.js) -->
+             <select id="auditAction" class="select"></select>
+
+            <input type="search" id="auditSearch" class="audit-search" maxlength="100">
+        </div>
+
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th data-i18n="owner.time"></th>
+                        <th data-i18n="owner.who"></th>
+                        <th data-i18n="owner.action"></th>
+                        <th data-i18n="owner.target"></th>
+                        <th data-i18n="owner.details"></th>
+                    </tr>
+                </thead>
+                <tbody id="auditBody">
+                    <!-- Рядки додає owner.js -->
+                </tbody>
+            </table>
+        </div>
+
+        <p class="audit-empty" id="auditEmpty" data-i18n="owner.empty" hidden></p>
+        <button type="button" id="auditMore" class="btn-small audit-more" data-i18n="owner.more" hidden></button>
+     </div>
+</div>
+
+<script src="../js/core.js"></script>
+<script src="../js/owner.js"></script>
+</body>
+</html>

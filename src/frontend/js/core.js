@@ -526,12 +526,9 @@ function buildMainMenu() {
         ]));
     }
 
-    // Сторінка власника (поки в роботі)
-    const ownerItem = { role: 'owner', wip: true };
-    if (canSee(ownerItem)) {
-        const owner = navLink('👑', 'nav.owner', pagePath('owner.html'));
-        owner.append(wipBadge());
-        items.push(owner);
+    // Журнал дій — лише власник
+    if (canSee({ role: 'owner'})) {
+        items.push(navLink('👑', 'nav.owner', pagePath('owner.html')));
     }
 
     items.push(navAction('🚪', 'nav.logout', logoutUser));
