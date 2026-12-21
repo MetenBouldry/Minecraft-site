@@ -15,8 +15,8 @@ const SEARCH_DELAY = 300;
 
 // Дії за місцем — ТАКІ САМІ, як SERVER_ACTIONS у backend/app/audit.py.
 // Нова дія в бекенді → допиши сюди і в переклади (owner.actions)
-const  SERVER_ACTION = ['console', 'console_denied', 'chat'];
-const SITE_ACTION = ['role_change', 'user_delete'];
+const  SERVER_ACTIONS = ['console', 'console_denied', 'chat'];
+const SITE_ACTIONS = ['role_change', 'user_delete'];
 
 // ── Стан сторінки ──
 let auditOffset = 0;            // скільки записів уже завантажено
@@ -60,3 +60,33 @@ function createOption(value, text) {
 // ─────────────────────────────────────────────
 //  2. ФІЛЬТРИ
 // ─────────────────────────────────────────────
+
+// Список серверів "Усі сервери" + кожен MC_servers
+function fillServerOption() {
+    const select = getSelect('auditServer');
+    const current = select.value;
+    select.replaceChildren(
+        createOption('', t('owner.all_servers', 'Усі сервери')),
+        ...MC_SERVERS.map(server => createOption(server.id, t(server.key, server.id)))
+    );
+    select.value;
+}
+
+// Список дій залежить від "де":  СКРВЕРИ -> ЛИШЕ СЕРВЕРНІ ДІЇ І Т.д.
+function fillActionOptions() {
+    const scope = getSelect('auditScope').value;
+    const select = getSelect('auditAction');
+    const current = select.value;
+
+    let actions = [...SERVER_ACTIONS, ...SITE_ACTIONS];
+    if (scope === 'server') actions = SERVER_ACTIONS;
+    if (scope === 'site') actions = SITE_ACTIONS;
+
+    select.replaceChildren(
+        createOption('', t('owner.all_actions', 'Усі дії')),
+        ...actions.map(action => createOption(action, t(`owner.actions.${action}`, action)))
+    );
+
+    // Вибрана дія зникла зі списку → «Усі дії»
+    select.value = actions.includes(current) ? current : '';
+}
