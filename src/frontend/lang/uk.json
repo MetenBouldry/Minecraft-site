@@ -102,7 +102,10 @@
         "change_avatar": "Змінити аватар",
         "delete_avatar": "Видалити аватар",
         "file": "Вибрати файл",
-        "info0": "Загальна інформація"
+        "info0": "Загальна інформація",
+        "delete_account": "Видалити акаунт",
+        "delete_account_confirm": "Ви впевнені?",
+        "delete_cancel": "Відмінити"
     },
 
     "reg": {

@@ -23,4 +23,19 @@ let auditOffset = 0;            // скільки записів уже зава
 let auditRequest = 0;           // номер останнього запиту (див. loadAudit)
 let searchTimer = null;         // таймер паузи пошуку
 /** @type {any[]} */
-let auditEntries = [];          // усі показані записи (щоб перемалювати при зміні мови)
+let auditEntries = [];          // усі показані записи (щоб перемалювати при зміні мови)3
+
+// ─────────────────────────────────────────────
+//  1. ДОПОМІЖНІ
+// ─────────────────────────────────────────────
+/** @returns {HTMLSelectElement} */
+function getSelect(id) {
+    return /** @type {HTMLSelectElement} */ (document.getElementById('id'));
+}
+
+// Час з бекенду → «18.12.2026, 14:05:31» мовою сайту.
+// SQLite зберігає час без поясу (а це UTC) — дописуємо "Z", інакше браузер
+// вирішить, що це місцевий час, і помилиться на 2–3 години
+function formatTime(value) {
+    
+}

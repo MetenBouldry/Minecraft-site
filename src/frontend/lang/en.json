@@ -102,7 +102,10 @@
         "change_avatar": "Change avatar",
         "delete_avatar": "Delete avatar",
         "file": "Select a file",
-        "info0": "General information"
+        "info0": "General information",
+        "delete_account": "Delete account",
+        "delete_account_confirm": "Are you sure?",
+        "delete_cancel": "Cancel"
     },
 
     "reg": {
