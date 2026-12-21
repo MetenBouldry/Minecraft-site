@@ -15,8 +15,8 @@ const SEARCH_DELAY = 300;
 
 // Дії за місцем — ТАКІ САМІ, як SERVER_ACTIONS у backend/app/audit.py.
 // Нова дія в бекенді → допиши сюди і в переклади (owner.actions)
-const  SERVER_ACTION = ['console', 'console_denied', 'chat'];
-const SITE_ACTION = ['role_change', 'user_delete'];
+const  SERVER_ACTIONS = ['console', 'console_denied', 'chat'];
+const SITE_ACTIONS = ['role_change', 'user_delete'];
 
 // ── Стан сторінки ──
 let auditOffset = 0;            // скільки записів уже завантажено
@@ -59,4 +59,52 @@ function createOption(value, text) {
 
 // ─────────────────────────────────────────────
 //  2. ФІЛЬТРИ
+// ─────────────────────────────────────────────
+
+// Список серверів: «Усі сервери» + кожен з MC_SERVERS
+function fillServerOption() {
+    const select = getSelect('auditServer');
+    const current = select.value;
+    select.replaceChildren(
+        createOption('', t('owner.all_servers', 'Усі сервери')),
+        ...MC_SERVERS.map(server => createOption(server.id, t(server.key, server.id)))
+    );
+    select.value = current;
+}
+
+// Список дій залежить від «де»: сервери → лише серверні дії і т.д.
+function fillActionOption() {
+    const scope = getSelect('auditScope').value;
+    const select = getSelect('auditAction');
+    const current = select.value;
+
+    let actions = [...SERVER_ACTIONS, ...SITE_ACTIONS];
+    if (scope === 'server') actions = SERVER_ACTIONS;
+    if (scope === 'site') actions = SITE_ACTIONS;
+
+    select.replaceChildren(
+        createOption('', t('owner.all_action', 'Усі дії')),
+        ...actions.map(action => createOption(action, t(`owner.actions/${action}`, action)))
+    );
+    // Вибрана дія зникла зі списку → «Усі дії»
+    select.value = actions.includes(current) ? current : '';
+}
+
+// Параметри запиту з фільтрів: ?scope=server&server=vanilla&search=Steve...
+function buildParams(offset) {
+    const pararms = new URLSearchParams({ limit: String(AUDIT_PAGE_SITE), offset: String(offset) });
+    const scope = getSelect('auditScope').value;
+    const server = getSelect('auditServer').value;
+    const action = getSelect('auditAction').value;
+    const search = /** @type {HTMLInputElement} */ (document.getElementById('auditSearch')).value.trim();
+
+    if (scope) pararms.set('scope', scope);
+    if (scope === 'server' && server) pararms.set('server', server);
+    if (action) pararms.set('action', action);
+    if (search) pararms.set('search', search);
+    return pararms;
+}
+
+// ─────────────────────────────────────────────
+//  3. ТАБЛИЦЯ
 // ─────────────────────────────────────────────
