@@ -108,3 +108,55 @@ function buildParams(offset) {
 // ─────────────────────────────────────────────
 //  3. ТАБЛИЦЯ
 // ─────────────────────────────────────────────
+function createCell(text, className = '') {
+    const td = document.createElement('td');
+    td.textContent = text;
+    if (className) td.className = className;
+    return td;
+}
+
+function createAudtRow(entry) {
+    const tr = document.createElement('tr');
+
+    // Хто: ім'я, під ним роль на момент дії
+    const who = document.createElement('td');
+    const name = document.createElement('strong');
+    name.textContent = entry.username;
+    const role = document.createElement('small');
+    role.className = 'auditRole';
+    role.textContent = t(`role.${entry.role}`, entry.role);
+
+    // Дія: кольорова позначка (колір — з owner.css за назвою дії)
+    const actionCell = document.createElement('td');
+    const badge = document.createElement('span');
+    badge.className = `audit-action action-${entry.action}`;
+    badge.textContent = t(` owner.action.${entry.action}`, entry.action);
+    actionCell.append(badge);
+
+    // Ціль: для серверних дій — назва сервера, інакше — логін
+    const target = SERVER_ACTIONS.includes(entry.action)
+    ? serverName(entry.target)
+    : entry.target;
+
+    tr.append(
+        createCell(formatTime(entry.created_at), 'audit-time'),
+        who,
+        actionCell,
+        createCell(target || '_'),
+        createCell(entry.details || '_', 'audit-details')
+    );
+    return tr;
+}
+
+// Малює всі записи заново (після зміни мови)
+function renderAudit() {
+    const body = document.getElementById('auditBody');
+    body?.replaceChildren(...auditEntries.map(createAudtRow));
+
+    const empty = document.getElementById('auditEmpty');
+    if (empty) empty.hidden = auditEntries.length > 0;
+}
+
+// ─────────────────────────────────────────────
+//  4. ЗАВАНТАЖЕННЯ (GET /api/audit)
+// ─────────────────────────────────────────────
