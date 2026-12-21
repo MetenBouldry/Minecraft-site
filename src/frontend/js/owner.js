@@ -37,5 +37,26 @@ function getSelect(id) {
 // SQLite зберігає час без поясу (а це UTC) — дописуємо "Z", інакше браузер
 // вирішить, що це місцевий час, і помилиться на 2–3 години
 function formatTime(value) {
-    
+    const hasZone = /Z|[+-]\d\d:\d\$/.test(value);
+    const date = new Date(hasZone ? value: `${value}Z`);
+    return date.toLocaleString(document.documentElement.lang || 'uk');
 }
+
+// Назва сервера мовою сайту ("vanilla" → "Vanilla"), або як є
+function serverName(id) {
+    const server = MC_SERVERS.find(s => s.id === id);
+    return server ? t(server.key, id) : id;
+}
+
+
+// <option value="…">текст</option>
+function createOption(value, text) {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = text;
+    return option;
+}
+
+// ─────────────────────────────────────────────
+//  2. ФІЛЬТРИ
+// ─────────────────────────────────────────────
