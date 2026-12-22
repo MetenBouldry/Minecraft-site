@@ -123,15 +123,15 @@ function createAuditRow(entry) {
     const name = document.createElement('strong');
     name.textContent = entry.username;
     const role = document.createElement('small');
-    role.className = 'auditRole';
-    role.textContent = t(`role.${entry.role}`, entry.role);
+    role.className = 'audit-Role';
+    role.textContent = t(`roles.${entry.role}`, entry.role);
     who.append(name, document.createElement('br'), role);
 
     // Дія: кольорова позначка (колір — з owner.css за назвою дії)
     const actionCell = document.createElement('td');
     const badge = document.createElement('span');
     badge.className = `audit-action action-${entry.action}`;
-    badge.textContent = t(`owner.action.${entry.action}`, entry.action);
+    badge.textContent = t(`owner.actions.${entry.action}`, entry.action);
     actionCell.append(badge);
 
     // Ціль: для серверних дій — назва сервера, інакше — логін
