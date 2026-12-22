@@ -30,14 +30,14 @@ let auditEntries = [];          // усі показані записи (щоб 
 // ─────────────────────────────────────────────
 /** @returns {HTMLSelectElement} */
 function getSelect(id) {
-    return /** @type {HTMLSelectElement} */ (document.getElementById('id'));
+    return /** @type {HTMLSelectElement} */ (document.getElementById(id));
 }
 
 // Час з бекенду → «18.12.2026, 14:05:31» мовою сайту.
 // SQLite зберігає час без поясу (а це UTC) — дописуємо "Z", інакше браузер
 // вирішить, що це місцевий час, і помилиться на 2–3 години
 function formatTime(value) {
-    const hasZone = /Z|[+-]\d\d:\d\$/.test(value);
+    const hasZone = /Z|[+-]\d\d:\d\d$/.test(value);
     const date = new Date(hasZone ? value: `${value}Z`);
     return date.toLocaleString(document.documentElement.lang || 'uk');
 }
@@ -83,8 +83,8 @@ function fillActionOptions() {
     if (scope === 'site') actions = SITE_ACTIONS;
 
     select.replaceChildren(
-        createOption('', t('owner.all_action', 'Усі дії')),
-        ...actions.map(action => createOption(action, t(`owner.actions/${action}`, action)))
+        createOption('', t('owner.all_actions', 'Усі дії')),
+        ...actions.map(action => createOption(action, t(`owner.actions.${action}`, action)))
     );
     // Вибрана дія зникла зі списку → «Усі дії»
     select.value = actions.includes(current) ? current : '';
@@ -92,17 +92,17 @@ function fillActionOptions() {
 
 // Параметри запиту з фільтрів: ?scope=server&server=vanilla&search=Steve...
 function buildParams(offset) {
-    const pararms = new URLSearchParams({ limit: String(AUDIT_PAGE_SIZE), offset: String(offset) });
+    const params = new URLSearchParams({ limit: String(AUDIT_PAGE_SIZE), offset: String(offset) });
     const scope = getSelect('auditScope').value;
     const server = getSelect('auditServer').value;
     const action = getSelect('auditAction').value;
     const search = /** @type {HTMLInputElement} */ (document.getElementById('auditSearch')).value.trim();
 
-    if (scope) pararms.set('scope', scope);
-    if (scope === 'server' && server) pararms.set('server', server);
-    if (action) pararms.set('action', action);
-    if (search) pararms.set('search', search);
-    return pararms;
+    if (scope) params.set('scope', scope);
+    if (scope === 'server' && server) params.set('server', server);
+    if (action) params.set('action', action);
+    if (search) params.set('search', search);
+    return params;
 }
 
 // ─────────────────────────────────────────────
@@ -115,7 +115,7 @@ function createCell(text, className = '') {
     return td;
 }
 
-function createAudtRow(entry) {
+function createAuditRow(entry) {
     const tr = document.createElement('tr');
 
     // Хто: ім'я, під ним роль на момент дії
@@ -125,12 +125,13 @@ function createAudtRow(entry) {
     const role = document.createElement('small');
     role.className = 'auditRole';
     role.textContent = t(`role.${entry.role}`, entry.role);
+    who.append(name, document.createElement('br'), role);
 
     // Дія: кольорова позначка (колір — з owner.css за назвою дії)
     const actionCell = document.createElement('td');
     const badge = document.createElement('span');
     badge.className = `audit-action action-${entry.action}`;
-    badge.textContent = t(` owner.action.${entry.action}`, entry.action);
+    badge.textContent = t(`owner.action.${entry.action}`, entry.action);
     actionCell.append(badge);
 
     // Ціль: для серверних дій — назва сервера, інакше — логін
@@ -142,8 +143,8 @@ function createAudtRow(entry) {
         createCell(formatTime(entry.created_at), 'audit-time'),
         who,
         actionCell,
-        createCell(target || '_'),
-        createCell(entry.details || '_', 'audit-details')
+        createCell(target || '—'),
+        createCell(entry.details || '—', 'audit-details')
     );
     return tr;
 }
@@ -151,7 +152,7 @@ function createAudtRow(entry) {
 // Малює всі записи заново (після зміни мови)
 function renderAudit() {
     const body = document.getElementById('auditBody');
-    body?.replaceChildren(...auditEntries.map(createAudtRow));
+    body?.replaceChildren(...auditEntries.map(createAuditRow));
 
     const empty = document.getElementById('auditEmpty');
     if (empty) empty.hidden = auditEntries.length > 0;
