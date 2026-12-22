@@ -8,7 +8,7 @@
 const ownerPage = document.getElementById('ownerPage');
 
 // Скільки записів за раз (далі — кнопка «Показати ще»)
-const AUDIT_PAGE_SITE = 50;
+const AUDIT_PAGE_SIZE = 50;
 
 // Пауза після введення в пошук, перш ніж питати сервер (мс)
 const SEARCH_DELAY = 300;
@@ -62,7 +62,7 @@ function createOption(value, text) {
 // ─────────────────────────────────────────────
 
 // Список серверів: «Усі сервери» + кожен з MC_SERVERS
-function fillServerOption() {
+function fillServerOptions() {
     const select = getSelect('auditServer');
     const current = select.value;
     select.replaceChildren(
@@ -73,7 +73,7 @@ function fillServerOption() {
 }
 
 // Список дій залежить від «де»: сервери → лише серверні дії і т.д.
-function fillActionOption() {
+function fillActionOptions() {
     const scope = getSelect('auditScope').value;
     const select = getSelect('auditAction');
     const current = select.value;
@@ -92,7 +92,7 @@ function fillActionOption() {
 
 // Параметри запиту з фільтрів: ?scope=server&server=vanilla&search=Steve...
 function buildParams(offset) {
-    const pararms = new URLSearchParams({ limit: String(AUDIT_PAGE_SITE), offset: String(offset) });
+    const pararms = new URLSearchParams({ limit: String(AUDIT_PAGE_SIZE), offset: String(offset) });
     const scope = getSelect('auditScope').value;
     const server = getSelect('auditServer').value;
     const action = getSelect('auditAction').value;
@@ -160,3 +160,85 @@ function renderAudit() {
 // ─────────────────────────────────────────────
 //  4. ЗАВАНТАЖЕННЯ (GET /api/audit)
 // ─────────────────────────────────────────────
+
+// reset = true  — фільтри змінились: починаємо з початку
+// reset = false — «Показати ще»: дописуємо наступні записи
+async function loadAudit(reset = true) {
+    if (reset) auditOffset = 0;
+
+    // Кожен запит отримує номер. Якщо, поки чекали відповідь, пішов новий
+    // запит (наприклад, ти ще друкуєш у пошуку) — стару відповідь викидаємо,
+    // інакше вона могла б прийти пізніше і показати застарілі записи
+    const requestId = ++auditRequest;
+
+     try {
+        const response = await fetch(`${API_BASE_URL}/audit?${buildParams(auditOffset)}`, {
+            headers: authHeaders()
+        });
+        if (handleAccessError(response)) return;
+        if (requestId !== auditRequest) return;
+
+        const data = await readJson(response);
+        const entries = Array.isArray(data) ? data : [];
+
+        auditEntries = reset ? entries : [...auditEntries, ...entries];
+        auditOffset += entries.length;
+        renderAudit();
+
+        // Прийшло менше, ніж просили, — більше записів немає
+        const more = document.getElementById('auditMore');
+        if (more) more.hidden = entries.length < AUDIT_PAGE_SIZE;
+     } catch (error) {
+        console.error('Помилка завантаження журналу', error);
+        showToast(t('alert.connection_error', 'Помилка з\'єднання з сервером'), 'error');
+     }
+}
+
+// Пошук: чекаємо паузу у введенні, а не шлемо запит на кожну літеру
+function onSearchInput() {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => loadAudit(), SEARCH_DELAY);
+}
+
+function onScopeChange() {
+    getSelect('auditServer').hidden = getSelect('auditScope').value !== 'server';
+    fillActionOptions();
+    loadAudit();
+}
+
+// Підказка в полі пошуку (перекладається при зміні мови)
+function setSearchPlaceholder() {
+    const input = /** @type {HTMLInputElement | null} */ (document.getElementById('auditSearch'));
+    if (input) input.placeholder = t('owner.search', 'Пошук: ім\'я, ціль, команда…');
+}
+
+// ─────────────────────────────────────────────
+//  5. ЗАПУСК
+// ─────────────────────────────────────────────
+function initOwner() {
+    if (!requireToken()) return;
+
+    fillServerOptions();
+    fillActionOptions();
+    setSearchPlaceholder();
+
+    getSelect('auditScope').addEventListener('change', onScopeChange);
+    getSelect('auditServer').addEventListener('change', () => loadAudit());
+    getSelect('auditAction').addEventListener('change', () => loadAudit());
+    document.getElementById('auditSearch')?.addEventListener('input', onSearchInput);
+    document.getElementById('auditMore')?.addEventListener('click', () => loadAudit(false));
+
+    // Змінилась мова — перекласти списки, підказку і таблицю (без нового запиту)
+    document.addEventListener('languagechange', () => {
+        fillServerOptions();
+        fillActionOptions();
+        setSearchPlaceholder();
+        renderAudit();
+    });
+
+    loadAudit();
+}
+
+if (ownerPage) {
+    initOwner();
+}
