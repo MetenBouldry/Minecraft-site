@@ -88,28 +88,33 @@
         "submit": "Login"
     },
 
+    "map": {
+        "open": "Відкрити на весь екран",
+        "unavailable": "Мапа для цього сервера ще не налаштована"
+    },
+
     "owner": {
-    "title": "Audit log",
-    "desc": "Who did what and when on the site and servers.",
-    "scope_all": "Everything",
-    "scope_server": "Servers",
-    "scope_site": "Site",
-    "all_servers": "All servers",
-    "all_actions": "All actions",
-    "search": "Search: name, target, command…",
-    "time": "Time",
-    "who": "Who",
-    "action": "Action",
-    "target": "Target",
-    "details": "Details",
-    "empty": "No entries",
-    "more": "Show more",
-    "actions": {
-        "console": "Command",
-        "console_denied": "Denied command",
-        "chat": "Chat",
-        "role_change": "Role change",
-        "user_delete": "User deleted"
+        "title": "Audit log",
+        "desc": "Who did what and when on the site and servers.",
+        "scope_all": "Everything",
+        "scope_server": "Servers",
+        "scope_site": "Site",
+        "all_servers": "All servers",
+        "all_actions": "All actions",
+        "search": "Search: name, target, command…",
+        "time": "Time",
+        "who": "Who",
+        "action": "Action",
+        "target": "Target",
+        "details": "Details",
+        "empty": "No entries",
+        "more": "Show more",
+        "actions": {
+            "console": "Command",
+            "console_denied": "Denied command",
+            "chat": "Chat",
+            "role_change": "Role change",
+            "user_delete": "User deleted"
     }
 },
 

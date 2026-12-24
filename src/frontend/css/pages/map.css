@@ -1,0 +1,45 @@
+/* ═══════════════════════════════════════════════════════════
+   MAP.CSS — мапа світу (BlueMap у вікні на всю сторінку)
+   ═══════════════════════════════════════════════════════════ */
+
+/* Сторінка — на всю висоту екрана (мінус відступ .content зверху і знизу) */
+.map-page {
+    display: flex;
+    flex-direction: column;
+    height: calc(100hv-90px);
+}
+
+/* Назва сервера ліворуч, кнопка праворуч */
+.map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+map-header h2 {
+    margin: 0;
+}
+
+/* Мапа займає все місце, що лишилось під заголовком */
+.map-frame {
+    flex: 1;
+    width: 100%;
+    border: var(--border-soft);
+    border-radius: var(--radius);
+    background: #000;
+}
+
+.map-message {
+    margin-top: 40px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 18px;
+}
+
+/* hidden має ховати, навіть якщо десь задано display */
+.map-frame[hidden],
+map-header a[hidden] {
+    display: none;
+}

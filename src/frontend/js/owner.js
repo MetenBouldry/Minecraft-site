@@ -123,7 +123,7 @@ function createAuditRow(entry) {
     const name = document.createElement('strong');
     name.textContent = entry.username;
     const role = document.createElement('small');
-    role.className = 'audit-Role';
+    role.className = 'audit-role';
     role.textContent = t(`roles.${entry.role}`, entry.role);
     who.append(name, document.createElement('br'), role);
 

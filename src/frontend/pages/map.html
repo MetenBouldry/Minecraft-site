@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title.map"></title>
+
+    <!-- Іконка вкладки -->
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+    <!-- Стилі: спільні → сторінки -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages/map.css">
+</head>
+
+<body class="page-dark">
+<div class="content">
+    <div class="lang-switch" id="langSwitcher"></div>
+
+    <!-- ═══════ МАПА ═══════ -->
+    <main class="map-page" id="mapPage">
+        <div class="map-header">
+            <!-- Назву сервера ставить map.js -->
+                <h2 id="mapServer"></h2>
+                <a id="mapOpen" class="btn-small" target="_blank" rel="noopener" data-i18n="map.open"></a>
+        </div>
+
+        <!-- Якщо для сервера немає мапи -->
+        <p class="map-message" id="mapMessage" data-i18n="map.unavaible" hidden></p>
+
+        <!-- Сама мапа (BlueMap) — адресу ставить map.js -->
+            <iframe id="mapFrame" class="map-frame" title="Bluemap" allow="fullscreen"></iframe>
+    </main>
+</div>
+
+<script src="../js/core.js"></script>
+<script src="../js/map.js"></script>
+
+</body>
+</html>
