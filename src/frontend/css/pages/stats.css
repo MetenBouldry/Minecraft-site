@@ -68,17 +68,23 @@
 
 /* Сітка: скільки влізе в ряд, кожен не вужчий за 160px */
 .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    max-width: 520px;
+    margin: 0 auto;
 }
 
+/* Один показник = рядок: назва ліворуч, число праворуч */
 .stat {
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    padding: 12px 4px;
+    border-bottom: 1 px solid rgba(0, 255, 65, 0.15);
 }
 
 .stat-label {
-    margin-top: 8px;
     color: var(--text-dim);
     font-size: 13px;
     text-transform: uppercase;
@@ -87,14 +93,14 @@
 
 .stat-value {
     font-family: var(--font-mono);
-    font-size: 34px;
+    font-size: 22px;
     color: var(--matrix);
-    text-shadow: 0 0 8px var(--matrix-dim);
+    text-shadow: 0 0 6px var(--matrix-dim);
     white-space: nowrap;   /* Число й одиниця — в одному рядку */
 }
 
 .stat-unit {
-    font-size: 16px;
+    font-size: 13px;
     color: var(--matrix-dim);
     text-shadow: none;
 }
@@ -103,15 +109,12 @@
 /*          ТЕЛЕФОН                        */
 /* ═══════════════════════════════════════ */
 @media (max-width: 768px) {
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
 
     .stat-value {
-        font-size: 26px;
+        font-size: 18px;
     }
 
     .stats-name {
-        font-size: 24px;
+        font-size: 20px;
     }
 }
