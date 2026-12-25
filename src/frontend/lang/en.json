@@ -2,15 +2,16 @@
     "title": {
         "index": "Minecraft",
         "admin": "Admin",
+        "console": "Console",
         "forgot_password": "Password recovery",
         "login": "Login",
+        "map": "Map",
+        "owner": "Audit log",
         "profile": "Profile",
         "register": "Register",
         "settings": "Settings",
         "title": "TerraFirmaGreg",
-        "stats": "Stats",
-        "console": "Console",
-        "owner": "Audit log"
+        "stats": "Stats"    
     },
 
     "nav": {
@@ -89,8 +90,8 @@
     },
 
     "map": {
-        "open": "Відкрити на весь екран",
-        "unavailable": "Мапа для цього сервера ще не налаштована"
+        "open": "Open full screen",
+        "unavailable": "The map for this server is not set up yet"
     },
 
     "owner": {
@@ -115,8 +116,8 @@
             "chat": "Chat",
             "role_change": "Role change",
             "user_delete": "User deleted"
-    }
-},
+        }
+    },
 
     "profile": {
         "username": "Username",

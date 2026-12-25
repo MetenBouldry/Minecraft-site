@@ -2,15 +2,16 @@
     "title": {
         "index": "Minecraft",
         "admin": "Адмін",
-        "forgot_password": "Відновлення пароля",
+        "console": "Консоль",
+        "forgot_password": "Забутий пароль",
         "login": "Вхід",
+        "map": "Мапа",
+        "owner": "Журнал дій",
         "profile": "Профіль",
         "register": "Реєстрація",
         "settings": "Налаштування",
         "title": "TerraFirmaGreg",
-        "stats": "Статистика",
-        "console": "Консоль",
-        "owner": "Журнал дій"
+        "stats": "Статистика"
     },
 
     "nav": {
@@ -115,8 +116,8 @@
             "chat": "Чат",
             "role_change": "Зміна ролі",
             "user_delete": "Видалення користувача"
-    }
-},
+        }
+    },
 
     "profile": {
         "username": "Ім'я користувача",

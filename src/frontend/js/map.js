@@ -27,6 +27,7 @@ function initMap() {
         if (frame) frame.hidden = true;
         if (open) open.hidden = true;
         if (message) message.hidden = false;
+        return;
     }
 
     if (frame) frame.src = server.map;

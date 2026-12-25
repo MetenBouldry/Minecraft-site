@@ -6,7 +6,7 @@
 .map-page {
     display: flex;
     flex-direction: column;
-    height: calc(100hv-90px);
+    height: calc(100vh - 90px);
 }
 
 /* Назва сервера ліворуч, кнопка праворуч */
@@ -18,7 +18,7 @@
     margin-bottom: 10px;
 }
 
-map-header h2 {
+.map-header h2 {
     margin: 0;
 }
 
@@ -40,6 +40,6 @@ map-header h2 {
 
 /* hidden має ховати, навіть якщо десь задано display */
 .map-frame[hidden],
-map-header a[hidden] {
+.map-header a[hidden] {
     display: none;
 }
