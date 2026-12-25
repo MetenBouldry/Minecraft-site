@@ -53,10 +53,10 @@
 /* Ім'я гравця — зелене, світиться */
 .stats-name {
     min-height: 1.2em; 
-    margin: 0 0 40px;
+    margin: 0 0 25px;
     text-align: center;
     font-family: var(--font-mono);
-    font-size: 30px;
+    font-size: 24px;
     letter-spacing: 2px;
     color: var(--matrix);
     text-shadow: 0 0 10px var(--matrix);
@@ -66,7 +66,7 @@
 /*          ПОКАЗНИКИ                      */
 /* ═══════════════════════════════════════ */
 
-/* Сітка: скільки влізе в ряд, кожен не вужчий за 160px */
+/* писок: показники один під одним */
 .stats-grid {
     display: flex;
     flex-direction: column;
@@ -81,7 +81,7 @@
     align-items: baseline;
     gap: 20px;
     padding: 12px 4px;
-    border-bottom: 1 px solid rgba(0, 255, 65, 0.15);
+    border-bottom: 1px solid rgba(0, 255, 65, 0.15);
 }
 
 .stat-label {
