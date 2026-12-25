@@ -427,7 +427,7 @@ function onKeyDown(e) {
 // Завантажити весь latest.log (GET /api/logs/{server}/latest.log/download)
 function downloadLatestLog() {
     const url = `${API_BASE_URL}/logs/${consoleServer.id}/latest.log/download`;
-    downloadWithAuth(url, `${consoleServer.id} -latest.log`).catch(error => {
+    downloadWithAuth(url, `${consoleServer.id}-latest.log`).catch(error => {
         console.error(error);
         showToast(t('alert.unknown_error', 'Невідома помилка'), 'error');
     });

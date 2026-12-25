@@ -316,17 +316,17 @@ function homePath() {
 // Сервери Minecraft: id — як у бекенді (mc_server.py), key — переклад назви.
 // Новий сервер = новий рядок тут
 const MC_SERVERS = [
-    { id: 'terrafirmagreg', key: 'index.server.tfg',     icon: '🔧' },
-    { id: 'vanilla',        key: 'index.server.vanilla', icon: '🌳' }
+    { id: 'terrafirmagreg', key: 'index.server.tfg',     icon: '🔧', map: 'https://map-tfg.metlab.pp.ua' },
+    { id: 'vanilla',        key: 'index.server.vanilla', icon: '🌳', map: 'https://map-vanilla.metlab.pp.ua' }
 ];
 
 // Сторінки кожного сервера.
 // role — мінімальна роль (null — усім, навіть гостям)
 // wip  — сторінка ще в роботі: бачить лише власник (з позначкою 🚧)
 const SERVER_PAGES =[
-    { icon: '📊', key: 'nav.stats',   page: 'stats.html',   role: null,},
+    { icon: '📊', key: 'nav.stats',   page: 'stats.html',   role: null},
     { icon: '💻', key: 'nav.console', page: 'console.html', role: 'moderator'},
-    { icon: '🗺️', key: 'nav.map',     page: 'map.html',     role: null,        wip: true}
+    { icon: '🗺️', key: 'nav.map',     page: 'map.html',     role: null}
 ];
 
 // Як часто перевіряти статус серверів (мілісекунди)

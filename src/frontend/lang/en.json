@@ -2,14 +2,16 @@
     "title": {
         "index": "Minecraft",
         "admin": "Admin",
+        "console": "Console",
         "forgot_password": "Password recovery",
         "login": "Login",
+        "map": "Map",
+        "owner": "Audit log",
         "profile": "Profile",
         "register": "Register",
         "settings": "Settings",
         "title": "TerraFirmaGreg",
-        "stats": "Stats",
-        "console": "Console"
+        "stats": "Stats"    
     },
 
     "nav": {
@@ -87,6 +89,36 @@
         "submit": "Login"
     },
 
+    "map": {
+        "open": "Open full screen",
+        "unavailable": "The map for this server is not set up yet"
+    },
+
+    "owner": {
+        "title": "Audit log",
+        "desc": "Who did what and when on the site and servers.",
+        "scope_all": "Everything",
+        "scope_server": "Servers",
+        "scope_site": "Site",
+        "all_servers": "All servers",
+        "all_actions": "All actions",
+        "search": "Search: name, target, command…",
+        "time": "Time",
+        "who": "Who",
+        "action": "Action",
+        "target": "Target",
+        "details": "Details",
+        "empty": "No entries",
+        "more": "Show more",
+        "actions": {
+            "console": "Command",
+            "console_denied": "Denied command",
+            "chat": "Chat",
+            "role_change": "Role change",
+            "user_delete": "User deleted"
+        }
+    },
+
     "profile": {
         "username": "Username",
         "nickname": "Nickname",
@@ -102,7 +134,10 @@
         "change_avatar": "Change avatar",
         "delete_avatar": "Delete avatar",
         "file": "Select a file",
-        "info0": "General information"
+        "info0": "General information",
+        "delete_account": "Delete account",
+        "delete_account_confirm": "Are you sure?",
+        "delete_cancel": "Cancel"
     },
 
     "reg": {

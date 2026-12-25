@@ -2,14 +2,16 @@
     "title": {
         "index": "Minecraft",
         "admin": "Адмін",
-        "forgot_password": "Відновлення пароля",
+        "console": "Консоль",
+        "forgot_password": "Забутий пароль",
         "login": "Вхід",
+        "map": "Мапа",
+        "owner": "Журнал дій",
         "profile": "Профіль",
         "register": "Реєстрація",
         "settings": "Налаштування",
         "title": "TerraFirmaGreg",
-        "stats": "Статистика",
-        "console": "Консоль"
+        "stats": "Статистика"
     },
 
     "nav": {
@@ -87,6 +89,36 @@
         "submit": "Увійти"
     },
 
+    "map": {
+        "open": "Відкрити на весь екран",
+        "unavailable": "Мапа для цього сервера ще не налаштована"
+    },
+
+    "owner": {
+        "title": "Журнал дій",
+        "desc": "Хто, що і коли робив на сайті та серверах.",
+        "scope_all": "Усе",
+        "scope_server": "Сервери",
+        "scope_site": "Сайт",
+        "all_servers": "Усі сервери",
+        "all_actions": "Усі дії",
+        "search": "Пошук: ім'я, ціль, команда…",
+        "time": "Час",
+        "who": "Хто",
+        "action": "Дія",
+        "target": "Ціль",
+        "details": "Подробиці",
+        "empty": "Записів немає",
+        "more": "Показати ще",
+        "actions": {
+            "console": "Команда",
+            "console_denied": "Заборонена команда",
+            "chat": "Чат",
+            "role_change": "Зміна ролі",
+            "user_delete": "Видалення користувача"
+        }
+    },
+
     "profile": {
         "username": "Ім'я користувача",
         "nickname": "Нікнейм",
@@ -102,7 +134,10 @@
         "change_avatar": "Змінити аватар",
         "delete_avatar": "Видалити аватар",
         "file": "Вибрати файл",
-        "info0": "Загальна інформація"
+        "info0": "Загальна інформація",
+        "delete_account": "Видалити акаунт",
+        "delete_account_confirm": "Ви впевнені?",
+        "delete_cancel": "Відмінити"
     },
 
     "reg": {
